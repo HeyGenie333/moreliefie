@@ -88,7 +88,7 @@ summary:focus-visible{outline:2px solid var(--accent);border-radius:8px}
 .prayer{background:linear-gradient(160deg,var(--sky1),var(--sky2));border:0;color:light-dark(#2a1a14,#f8ece2)}
 .prayer p{font-family:Fraunces,serif;font-size:19px;line-height:1.5;margin:0}
 .prayer h2{color:inherit}
-.photo{display:none;margin:6px 0 4px}.photo img{width:100%;height:auto;border-radius:16px;display:block;aspect-ratio:4/3;object-fit:cover;background:var(--bg)}
+.photo{display:none;margin:6px 0 4px}.photo img{width:100%;height:auto;max-height:440px;border-radius:16px;display:block;object-fit:contain;background:var(--bg)}
 .credit{font-size:12px;color:var(--soft);margin:4px 0 8px;line-height:1.35}.credit a{color:inherit}
 .call{display:none;background:var(--bg);border-radius:14px;padding:10px 12px;margin:0 0 10px}.call b{display:block;font-size:15px;margin-bottom:6px}.call audio{width:100%;height:40px}
 .ideas{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ideas li{background:var(--bg);border-radius:14px;padding:10px 12px}.ideas b{display:block}
@@ -197,7 +197,7 @@ summary:focus-visible{outline:2px solid var(--accent);border-radius:8px}
     <ul class="ideas">
       <li><b>Car wash in the shade</b>A basin of soapy water, a sponge and his tractors and cars on the stoep, before it gets too hot. Pouring and scrubbing is serious work at two.</li>
       <li><b>Post office</b>Cut a slot in a shoebox lid and let him "post" old cards or big jar lids. Great for little hands on a hot afternoon indoors.</li>
-      <li><b>Who's calling?</b>Play the fish eagle's call from the bird card and see if he can copy it, or flap his wings like the eagle.</li>
+      <li><b>Fly like an eagle</b>Arms out wide, swoop around the lounge, then "catch a fish" from a basket of socks. Big eagle calls are allowed.</li>
     </ul>
   </div>
   <div class="card o7">
@@ -252,14 +252,14 @@ summary:focus-visible{outline:2px solid var(--accent);border-radius:8px}
         <g stroke="#222" stroke-width="2" stroke-linecap="round"><path d="M14 117 l-3 3M22 117 l3 3M26 117 l-3 3M34 117 l3 3"/></g>
       </g>
     </svg>
-    <figure class="photo" id="bphoto"><img alt="Photo of an African fish eagle" loading="lazy"><figcaption class="credit"></figcaption></figure>
+    <figure class="photo" id="bphoto"><img alt="Photo of an African fish eagle"><figcaption class="credit"></figcaption></figure>
     <h3>African Fish Eagle <em>· Visarend</em></h3>
     <p>With its snow-white head and chest, chestnut belly and black wings, this is the big eagle of the Orange River. Its ringing, gull-like call, often thrown back by its mate in a duet, is called "the voice of Africa". It waits on a high perch, then swoops down and snatches fish from just below the surface with its feet. Pairs usually stay together for many years and use the same nest season after season.</p>
     <div class="call" id="bcall"><b>Hear its call</b><audio controls preload="none"></audio><div class="credit"></div></div>
     <p class="small" style="margin:0">Look on tall dead trees along the river, around Kanoneiland or the riverfront. You'll often hear it before you see it.<br><a class="more" href="https://en.wikipedia.org/wiki/African_fish_eagle">Read more on Wikipedia →</a></p>
   </div>
 
-  <div class="card o5">
+  <div class="card o5" data-file="Termite alates emerging from a log - Flickr - treegrow.jpg">
     <h2>Nature note: flying ants after the rain</h2>
     <svg class="pic" viewBox="0 0 320 110" role="img" aria-label="Winged termites rising from a hole in damp sand into an evening sky" style="background:linear-gradient(180deg,#8c8fa0,#e0b48c)">
       <path d="M0 82 Q160 70 320 82 V110 H0Z" fill="#b5532c"/>
@@ -274,6 +274,7 @@ summary:focus-visible{outline:2px solid var(--accent);border-radius:8px}
       </g>
       <g fill="#f4efe6" opacity=".7"><path d="M60 90 l10 -2 l-8 4z"/><path d="M250 92 l10 -2 l-8 4z"/></g>
     </svg>
+    <figure class="photo"><img alt="Photo of a winged termite leaving its nest"><figcaption class="credit"></figcaption></figure>
     <p style="margin:0">After the first proper summer storm, warm evenings can suddenly fill with "flying ants". They're actually winged termites, the young kings and queens of a colony, all leaving their nests at once. Each flutters only a short way, drops its wings, finds a partner and digs in to start a new colony. Birds, geckos, frogs and jackals all come for the feast, which is why the swifts and swallows go wild at dusk.</p>
     <a class="more" href="https://en.wikipedia.org/wiki/Nuptial_flight">Read more on Wikipedia →</a>
   </div>
@@ -307,38 +308,43 @@ summary:focus-visible{outline:2px solid var(--accent);border-radius:8px}
 <p class="small" style="text-align:center;margin:0">Weather: weather-forecast.com and WeatherBug, checked Thursday 10 December 2026 at 04:45. Sky times calculated for Upington.</p>
 </main>
 <script>
+/* Photos: any element with data-wiki (English Wikipedia article: uses its lead photo) or data-file (an exact Wikimedia Commons file).
+   It must contain <figure class="photo"><img><figcaption class="credit"></figcaption></figure>; a sibling svg.pic is the drawn fallback.
+   Bird call: the .bird card's data-sci (scientific name) is looked up on xeno-canto; if no key or no recording, the player stays hidden. */
+var XC_KEY='512398a5ee6a91774be7f240db8cb26f5ed999c4';
 (function(){
-  var card=document.querySelector('.bird[data-wiki]'); if(!card) return;
-  var title=card.dataset.wiki, sci=card.dataset.sci;
   function strip(h){var d=document.createElement('div');d.innerHTML=h||'';return (d.textContent||'').trim().replace(/\s+/g,' ');}
   function meta(m,k){return m&&m[k]?strip(m[k].value):'';}
-  // Photo: lead image of the Wikipedia article, credit from Wikimedia Commons
-  fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title)).then(function(r){return r.json();}).then(function(j){
-    var t=j.originalimage||j.thumbnail; if(!t) return;
-    var src=t.source, m=src.match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^\/]+)/); if(!m) return;
-    var file=decodeURIComponent(m[1]);
-    var w=1024, thumb=src.indexOf('/thumb/')>-1?src.replace(/\/\d+px-[^\/]+$/,'/'+w+'px-'+m[1]):src;
-    return fetch('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata|url&iiurlwidth=1024&format=json&origin=*&titles=File:'+encodeURIComponent(file)).then(function(r){return r.json();}).then(function(c){
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function showPhoto(box,file){
+    return fetch('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata|url&iiurlwidth=1024&format=json&origin=*&titles=File:'+encodeURIComponent(file))
+    .then(function(r){return r.json();}).then(function(c){
       var p=c.query.pages[Object.keys(c.query.pages)[0]], ii=p.imageinfo&&p.imageinfo[0]; if(!ii) return;
-      var md=ii.extmetadata, img=card.querySelector('#bphoto img');
-      img.onload=function(){card.querySelector('#bphoto').style.display='block';var svg=card.querySelector('svg.pic');if(svg)svg.style.display='none';};
-      img.src=ii.thumburl||thumb;
-      card.querySelector('#bphoto figcaption').innerHTML='Photo: '+(meta(md,'Artist')||'unknown')+', '+(meta(md,'LicenseShortName')||'')+', via <a href="'+ii.descriptionurl+'">Wikimedia Commons</a>';
+      var fig=box.querySelector('figure.photo'), img=fig.querySelector('img'), md=ii.extmetadata;
+      img.onload=function(){fig.style.display='block';var svg=box.querySelector('svg.pic');if(svg)svg.style.display='none';};
+      img.src=ii.thumburl||ii.url;
+      fig.querySelector('figcaption').innerHTML='Photo: '+esc(meta(md,'Artist')||'unknown')+', '+esc(meta(md,'LicenseShortName'))+', via <a href="'+ii.descriptionurl+'">Wikimedia Commons</a>';
     });
-  }).catch(function(){});
-  // Sound: a free recording of the species from Wikimedia Commons, when one exists
-  var q='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch='+encodeURIComponent('"'+sci+'" filetype:audio')+'&prop=imageinfo&iiprop=url|extmetadata|mime&format=json&origin=*';
-  fetch(q).then(function(r){return r.json();}).then(function(c){
-    if(!c.query) return; var a=document.createElement('audio'), best=null;
-    Object.keys(c.query.pages).map(function(k){return c.query.pages[k];}).sort(function(x,y){return x.index-y.index;}).some(function(p){
-      var ii=p.imageinfo&&p.imageinfo[0]; if(!ii) return false;
-      if(a.canPlayType(ii.mime||'')){best=ii;return true;} return false;});
-    if(!best) return;
-    var box=card.querySelector('#bcall'), au=box.querySelector('audio');
-    au.src=best.url;
-    var md=best.extmetadata;
-    box.querySelector('.credit').innerHTML='Recording: '+(meta(md,'Artist')||'unknown')+', '+(meta(md,'LicenseShortName')||'')+', via <a href="'+best.descriptionurl+'">Wikimedia Commons</a>';
-    box.style.display='block';
+  }
+  document.querySelectorAll('[data-wiki],[data-file]').forEach(function(box){
+    if(!box.querySelector('figure.photo')) return;
+    if(box.dataset.file){showPhoto(box,box.dataset.file).catch(function(){});return;}
+    fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(box.dataset.wiki)).then(function(r){return r.json();}).then(function(j){
+      var t=j.originalimage||j.thumbnail; if(!t) return;
+      var m=t.source.match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^\/?#]+)/); if(!m) return;
+      return showPhoto(box,decodeURIComponent(m[1]));
+    }).catch(function(){});
+  });
+  var bird=document.querySelector('.bird[data-sci]'), call=document.getElementById('bcall');
+  if(!bird||!call||!XC_KEY) return;
+  fetch('https://xeno-canto.org/api/3/recordings?per_page=50&key='+XC_KEY+'&query='+encodeURIComponent('sp:"'+bird.dataset.sci+'" q:A'))
+  .then(function(r){return r.json();}).then(function(j){
+    var recs=(j.recordings||[]).filter(function(r){return r.file && /call|song/i.test(r.type||'') && !/^0:0[0-4]$/.test(r.length||'');});
+    var za=recs.filter(function(r){return r.cnt==='South Africa'||r.cnt==='Namibia'||r.cnt==='Botswana';});
+    var rec=(za[0]||recs[0]); if(!rec) return;
+    var au=call.querySelector('audio'); au.src=rec.file;
+    call.querySelector('.credit').innerHTML='Recording: '+esc(rec.rec)+', '+esc(rec.loc||rec.cnt)+', via <a href="https://xeno-canto.org/'+esc(rec.id)+'">xeno-canto</a> (XC'+esc(rec.id)+')';
+    call.style.display='block';
   }).catch(function(){});
 })();
 </script>
