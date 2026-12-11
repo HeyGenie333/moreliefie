@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Môre, Liefie · 11 Des</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="theme-color" content="#e9a06e">
+<meta name="claude:search" content="A personal morning page: Upington weather with a ten-day outlook and tap-to-open time-of-day detail, what to wear, a bird of the day, a nature note, tonight's sky, birthdays and a short prayer, with links to read more. Warm Kalahari colours that follow the day's weather, laid out for a foldable phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, a morning note from a husband; few words, lots of air.
+   IDEA: a postcard from the Kalahari sky, its colours set by today's weather.
+   PICTURE: red Kalahari dunes, a camel thorn holding a sociable weaver nest, weavers flying home, a slate storm cloud over the far hills.
+   COLOUR+TYPE: "heat & storm" mood: apricot sky, slate cloud, river green; Fraunces + Nunito Sans.
+   LAYOUT: one column on the cover screen; two columns on the unfolded inner screen (>=700px). */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf3ea,#1c1716);--card:light-dark(#fffaf4,#29221e);--ink:light-dark(#2f2622,#f3e8de);--soft:light-dark(#76655b,#bfae9f);
+--line:light-dark(#ecdccb,#3d322b);--sky1:light-dark(#f7bd86,#5f3a2c);--sky2:light-dark(#c9a7a0,#2e2d3a);--accent:light-dark(#b9542e,#f09a6b);--storm:light-dark(#5d6b7a,#8fa0b3);--rain:light-dark(#3f7aa8,#8cc0e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:22px;margin-bottom:10px}
+.small{font-size:13px;color:var(--soft)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px) 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 20px 18px;margin-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{position:relative;background:linear-gradient(180deg,var(--sky2),var(--sky1) 70%,var(--bg));color:light-dark(#2a1a14,#f8ece2)}
+.hero svg{display:block;width:100%;height:auto;max-height:46vh}
+.greet{position:absolute;top:0;left:0;right:0;padding:clamp(18px,4vw,36px) max(5vw,16px)}
+.greet p{margin:0;font-size:15px;opacity:.85}
+.greet h1{font-size:clamp(34px,7vw,52px);margin:4px 0 2px}
+.now{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:8px}
+.now .big{font-family:Fraunces,serif;font-size:clamp(44px,10vw,64px);line-height:1}
+.now span{font-size:15px}
+@media(max-width:600px){.greet{position:static;padding-bottom:0}.hero svg{margin-top:-30px}}
+.drift{animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(40px)}}
+.soar{animation:soar 30s ease-in-out infinite alternate}
+@keyframes soar{to{transform:translate(-60px,12px)}}
+
+.note{margin-top:-22px;position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 22px;box-shadow:0 10px 30px -18px rgba(80,30,10,.45)}
+.note p{margin:0;font-family:Caveat,"Segoe Script",cursive;font-size:clamp(26px,6vw,34px);line-height:1.2;color:var(--accent)}
+.note span{display:block;font-family:Caveat,cursive;font-size:22px;color:var(--soft);text-align:right;margin-top:4px}
+
+.grid{display:flex;flex-direction:column}
+.grid>section{display:contents}
+.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}.o9{order:9}.o10{order:10}.o11{order:11}.o12{order:12}.o13{order:13}
+@media(min-width:700px){.grid{display:grid;gap:0 18px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.grid>section{display:block}}
+.today{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.today div{background:var(--bg);border-radius:14px;padding:12px 10px;text-align:center}
+.today b{display:block;font-size:18px;white-space:nowrap}
+.today span{font-size:13px;color:var(--soft)}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:grid;grid-template-columns:4.6em 1.6em minmax(0,1fr) auto;gap:8px;align-items:center;min-height:52px;cursor:pointer;padding:4px 2px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--accent);border-radius:8px}
+.d{font-weight:700}.d small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.ic{font-size:0}
+.ic svg{width:24px;height:24px}
+.t{white-space:nowrap;font-variant-numeric:tabular-nums}.t i{font-style:normal;color:var(--soft)}
+.bar{height:6px;border-radius:6px;background:linear-gradient(90deg,#f0b45e,#d4522a);margin-top:4px}
+.rain{color:var(--rain);font-size:13px;font-weight:700}
+.parts{padding:4px 0 14px 0;display:grid;gap:6px}
+.p{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l t" "x x";gap:2px 12px;font-size:15px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.p b{grid-area:l}.p .t{grid-area:t;font-weight:700}.p>span:not(.t){grid-area:x;color:var(--soft);line-height:1.45}
+.broad{font-size:15px;color:var(--soft);padding:0 0 12px;margin:0}
+
+.wear{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.wear li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.wear svg{width:26px;height:26px}
+.pic{width:100%;height:auto;border-radius:16px;margin:6px 0 10px;display:block}
+.bird h3{font-size:24px}.bird em{color:var(--soft)}
+.sky{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.sky div{background:var(--bg);border-radius:14px;padding:10px}
+.sky b{display:block;font-size:18px;white-space:nowrap}
+.more{display:inline-flex;align-items:center;min-height:36px;font-size:14px;font-weight:700;color:var(--accent);text-decoration:none}.more:hover,.more:focus-visible{text-decoration:underline}
+.bday{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bday li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;background:var(--bg);border-radius:14px;padding:10px 12px}
+.bday b{font-size:17px}.bday .age{font-weight:700;white-space:nowrap}.bday span.w{grid-column:1/-1;color:var(--soft);font-size:15px}.bday a{grid-column:1/-1}
+.prayer{background:linear-gradient(160deg,var(--sky1),var(--sky2));border:0;color:light-dark(#2a1a14,#f8ece2)}
+.prayer p{font-family:Fraunces,serif;font-size:19px;line-height:1.5;margin:0}
+.prayer h2{color:inherit}
+.photo{display:none;margin:6px 0 4px}.photo img{width:100%;height:auto;max-height:440px;border-radius:16px;display:block;object-fit:contain;background:var(--bg)}
+.credit{font-size:12px;color:var(--soft);margin:4px 0 8px;line-height:1.35}.credit a{color:inherit}
+.call{display:none;background:var(--bg);border-radius:14px;padding:10px 12px;margin:0 0 10px}.call b{display:block;font-size:15px;margin-bottom:6px}.call audio{width:100%;height:40px}
+.ideas{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ideas li{background:var(--bg);border-radius:14px;padding:10px 12px}.ideas b{display:block}
+.book{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}.book svg{width:64px;height:auto}
+.foot a{color:var(--accent);font-weight:700}
+.wk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.wk li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;background:var(--bg);border-radius:14px;padding:10px 12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}.btns .sbtn{min-height:42px;font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="greet">
+    <p>Vrydag, 11 Desember · Upington</p>
+    <h1>Goeiemôre, Liefie</h1>
+    <div class="now"><span class="big">37°</span><span>Warm and bright this morning,<br>a thunderstorm likely this afternoon.</span></div>
+  </div>
+  <svg viewBox="0 0 900 420" role="img" aria-label="Red Kalahari dunes under an apricot sky, a camel thorn tree holding a huge sociable weaver nest, a few weavers flying home and a slate storm cloud with rain building over the far hills">
+    <defs>
+      <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6dc"/><stop offset=".5" stop-color="#ffd58e" stop-opacity=".9"/><stop offset="1" stop-color="#ffb46b" stop-opacity="0"/></radialGradient>
+      <linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6d6cf"/><stop offset=".5" stop-color="#8b90a0"/><stop offset="1" stop-color="#4a5262"/></linearGradient>
+      <linearGradient id="dune1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e08a52"/><stop offset="1" stop-color="#c4643a"/></linearGradient>
+      <linearGradient id="dune2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9592f"/><stop offset="1" stop-color="#9c4123"/></linearGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98a8a"/><stop offset="1" stop-color="#c89a82"/></linearGradient>
+    </defs>
+    <circle cx="120" cy="300" r="120" fill="url(#sun)" opacity=".75"/>
+    <path d="M440 290 l40-34 l26 18 l38-42 l44 40 l30-20 l52 38 l40-24 l60 30 l50-18 l80 30 V310 H440Z" fill="url(#hill)" opacity=".85"/>
+    <g transform="translate(470 70)"><g class="drift">
+      <path d="M40 200 q6-54 64-56 q20-56 90-40 q44-52 112-8 q64-6 72 50 q46 14 30 64 Z" fill="url(#cl)"/>
+      <path d="M110 140 q60-38 130-26 q64-8 110 26" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3"/>
+      <path d="M232 200 l-18 36 h15 l-12 30" stroke="#ffd36b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+      <g stroke="#7d98b6" stroke-width="2" opacity=".6"><path d="M90 210 l-8 34M130 212 l-8 34M170 210 l-8 34M290 212 l-8 34M330 210 l-8 34"/></g>
+    </g></g>
+    <path d="M0 318 Q140 270 300 300 T620 296 T900 310 V420 H0Z" fill="url(#dune1)"/>
+    <g stroke="#b85a32" stroke-width="2" opacity=".5" fill="none"><path d="M60 320 q60-14 120-4M380 318 q60-12 120-2M680 322 q50-10 100 0"/></g>
+    <g>
+      <path d="M268 352 q-6-50 4-96" stroke="#4e3324" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M272 268 q-36-20-70-26 M272 262 q40-22 82-24 M266 286 q-30-6-50-2" stroke="#4e3324" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M170 246 q40-34 104-34 q66 0 108 32 q-48-14-108-12 q-60-2-104 14z" fill="#6f7f4a"/>
+      <path d="M200 236 q40-30 76-30 q40 0 74 28" fill="none" stroke="#5c6c3c" stroke-width="5"/>
+      <path d="M226 236 q48 18 96 0 q-6 22-48 24 q-42-2-48-24z" fill="#b99a64"/>
+      <g fill="#6a5130"><circle cx="246" cy="252" r="3.5"/><circle cx="268" cy="256" r="3.5"/><circle cx="292" cy="254" r="3.5"/><circle cx="310" cy="248" r="3"/></g>
+      <g stroke="#a3854f" stroke-width="1.5" opacity=".8"><path d="M232 240 l-4 8M244 244 l-2 8M260 246 l0 8M276 247 l1 8M292 245 l2 8M306 242 l3 7"/></g>
+    </g>
+    <g class="soar" fill="#3d2c22">
+      <path d="M392 196 q-10-8-20-4 q10 0 16 6 q-4 2 0 4 q6-2 8-6 q8-4 18-2 q-10-6-22 2z"/>
+      <path d="M352 214 q-8-6-16-3 q8 0 12 5 q-3 2 0 3 q5-1 6-5 q6-3 14-1 q-8-5-16 1z"/>
+      <path d="M420 228 q-8-6-16-3 q8 0 12 5 q-3 2 0 3 q5-1 6-5 q6-3 14-1 q-8-5-16 1z"/>
+    </g>
+    <path d="M0 360 Q200 322 470 352 T900 344 V420 H0Z" fill="url(#dune2)"/>
+    <g fill="#d8c79a"><path d="M40 366 q8-22 16-2 q8-26 14 0 q8-18 14 4z"/><path d="M560 356 q8-20 14-2 q8-22 14 0 q8-16 12 4z"/><path d="M800 352 q8-20 14-2 q8-22 14 0 q8-16 12 4z"/></g>
+    <g stroke="#7a3219" stroke-width="2" opacity=".4" fill="none"><path d="M120 392 q80-14 160 0M520 384 q70-12 140 0"/></g>
+  </svg>
+</header>
+
+<main class="wrap">
+<div class="note"><p>Vandag is International Mountain Day. Ek sal enige berg uitklim om by jou te kom. Gelukkig is Upington plat, maar ek sal dieselfde sê as ons weer in die Drakensberg is.</p><span>Eugene</span></div>
+
+<div class="grid">
+<section>
+  <div class="card o1">
+    <h2>Today's weather</h2>
+    <div class="today">
+      <div><b>36–37° / 24°</b><span>high / low</span></div>
+      <div><b>40–60%</b><span>storm, afternoon</span></div>
+      <div><b>20–45%</b><span>storm, tonight</span></div>
+      <div><b>10–30</b><span>wind, km/h</span></div>
+    </div>
+    <p style="margin:10px 0 0">A mild, humid start (around 23° at dawn), then a quick climb to the mid-thirties under mostly sunny skies. Clouds build around midday, and a thunderstorm is most likely around 2 to 3 this afternoon, with 1 to 3 mm of rain. It turns partly cloudy this evening, with another storm possible tonight. UV is very high outside the storm.</p>
+  </div>
+
+  <div class="card week o1">
+    <h2>This week</h2>
+    <ul class="wk">
+      <li><b>Sondag</b><span>Esel verjaar 🎂</span></li>
+      <li><b>Dinsdag</b><span>Johan verjaar 🎂</span></li>
+    </ul>
+  </div>
+
+  <div class="card o2">
+    <h2>The next ten days</h2>
+    <p class="small" style="margin-top:-4px">Tap a day. The first three open into parts of the day; after that only the broad picture is reliable.</p>
+
+    <details open>
+      <summary><span class="d">Fri<small>11 Dec</small></span><span class="ic" title="Thunderstorm likely"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4" fill="#f2a43a"/><path d="M6 17h12a4 4 0 0 0-1-8 5 5 0 0 0-9 2 3 3 0 0 0-2 6z" fill="#8d97a6"/><path d="M12 15l-2 5 3-2-1 4" stroke="#e0a21a" stroke-width="1.6" fill="none"/></svg></span><span><span class="t">36–37° <i>/ 24°</i></span><div class="bar" style="width:90%"></div></span><span class="rain">60%</span></summary>
+      <div class="parts">
+        <div class="p"><b>Early hours</b><span>Partly cloudy and humid (about 75%), a light easterly breeze around 10 km/h</span><span class="t">~23°</span></div>
+        <div class="p"><b>Morning</b><span>Mainly sunny and warming fast; only a small chance of a shower (10%)</span><span class="t">23–34°</span></div>
+        <div class="p"><b>Afternoon</b><span>Clouds build from midday; a thunderstorm likely around 2 to 3 pm (about 2 mm), NNW wind around 25 km/h, then sunny breaks</span><span class="t">32–37°</span></div>
+        <div class="p"><b>Evening &amp; night</b><span>Partly cloudy, then cloudier; another storm possible overnight (20–45%), wind dropping to a light westerly</span><span class="t">→ 24°</span></div>
+      </div>
+    </details>
+    <details>
+      <summary><span class="d">Sat<small>12 Dec</small></span><span class="ic" title="Early shower, then sunny and windy"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/><g stroke="#f2a43a" stroke-width="2"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g></svg></span><span><span class="t">37° <i>/ 13–15°</i></span><div class="bar" style="width:90%"></div></span><span class="rain">40%</span></summary>
+      <div class="parts">
+        <div class="p"><b>Early hours</b><span>Partly cloudy and warm; a brief storm possible around 3 am</span><span class="t">25–23°</span></div>
+        <div class="p"><b>Morning</b><span>A passing shower or two early (under 1 mm), then sunny from about 9</span><span class="t">23–33°</span></div>
+        <div class="p"><b>Afternoon</b><span>Sunny, hot and very dry (about 15% humidity), westerly wind around 20–35 km/h with gusts</span><span class="t">35–37°</span></div>
+        <div class="p"><b>Evening &amp; night</b><span>Clear, with a fresh SW to SSW wind (20–30 km/h); a properly cool night</span><span class="t">→ 13–15°</span></div>
+      </div>
+    </details>
+    <details>
+      <summary><span class="d">Sun<small>13 Dec</small></span><span class="ic" title="Sunny"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">32–33° <i>/ 16–20°</i></span><div class="bar" style="width:72%"></div></span><span class="rain">0%</span></summary>
+      <div class="parts">
+        <div class="p"><b>Early hours</b><span>Clear and cooling, the freshest dawn of the week</span><span class="t">21–13°</span></div>
+        <div class="p"><b>Morning</b><span>Sunny and pleasant, light SSW breeze</span><span class="t">13–26°</span></div>
+        <div class="p"><b>Afternoon</b><span>Sunny, SSW wind around 20 km/h, very dry</span><span class="t">29–33°</span></div>
+        <div class="p"><b>Evening &amp; night</b><span>Clear and calm-ish; the two sources differ on how cool it gets</span><span class="t">→ 16–20°</span></div>
+      </div>
+    </details>
+    <details><summary><span class="d">Mon<small>14 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">35–36° <i>/ 17–21°</i></span><div class="bar" style="width:82%"></div></span><span class="rain">0%</span></summary><p class="broad">Sunny with a light SE breeze. Heat building again.</p></details>
+    <details><summary><span class="d">Tue<small>15 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">38° <i>/ 20–23°</i></span><div class="bar" style="width:90%"></div></span><span class="rain">0%</span></summary><p class="broad">Sunny and hot, light breeze.</p></details>
+    <details><summary><span class="d">Wed<small>16 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">39–40° <i>/ 21–28°</i></span><div class="bar" style="width:95%"></div></span><span class="rain">10%</span></summary><p class="broad">Mostly sunny and very hot for the public holiday, northerly breeze.</p></details>
+    <details><summary><span class="d">Thu<small>17 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="#f2a43a"/><path d="M7 18h11a3.5 3.5 0 0 0-1-7 4.5 4.5 0 0 0-8 2 2.5 2.5 0 0 0-2 5z" fill="#b7bfca"/></svg></span><span><span class="t">40–41° <i>/ 19–23°</i></span><div class="bar" style="width:98%"></div></span><span class="rain">40%</span></summary><p class="broad">The hottest day ahead; a shower possible later. Partly cloudy night.</p></details>
+    <details><summary><span class="d">Fri<small>18 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="#f2a43a"/><path d="M7 18h11a3.5 3.5 0 0 0-1-7 4.5 4.5 0 0 0-8 2 2.5 2.5 0 0 0-2 5z" fill="#b7bfca"/></svg></span><span><span class="t">31–36° <i>/ 16–18°</i></span><div class="bar" style="width:78%"></div></span><span class="rain">20%</span></summary><p class="broad">Cloudier and a little cooler, breezy from the south. Low confidence.</p></details>
+    <details><summary><span class="d">Sat<small>19 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="#f2a43a"/><path d="M7 18h11a3.5 3.5 0 0 0-1-7 4.5 4.5 0 0 0-8 2 2.5 2.5 0 0 0-2 5z" fill="#b7bfca"/></svg></span><span><span class="t">34–35° <i>/ 17–22°</i></span><div class="bar" style="width:80%"></div></span><span class="rain">10%</span></summary><p class="broad">Mostly sunny, some cloud around. Low confidence.</p></details>
+    <details><summary><span class="d">Sun<small>20 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">~37° <i>/ 18°</i></span><div class="bar" style="width:88%"></div></span><span class="rain">0%</span></summary><p class="broad">Mostly sunny and hot. Only one source reaches this far: low confidence.</p></details>
+    <p class="small" style="margin:10px 0 0">Forecast from WeatherBug (issued Thursday 14:00) and The Weather Network, checked Friday 11 December at 04:45. Weather-forecast.com was out of date this morning, so it was left out. Where sources disagree by more than 2°, the range is shown.</p>
+  </div>
+  <div class="card o6">
+    <h2>Ideas for Malan</h2>
+    <ul class="ideas">
+      <li><b>Thunder band</b>When the storm rolls in, bring out two pots and a wooden spoon: big bangs for thunder, gentle finger-taps on the lid for rain. He leads, you copy, then swap. Turning a loud storm into music makes it less scary.</li>
+      <li><b>Bullfrog hops</b>Lay cushions on the floor as lily pads and hop from one to the next with a deep "brrrup" like today's bullfrog. Hopping with both feet together is a brand-new trick at two.</li>
+      <li><b>Weaver nest den</b>A blanket over the dining table becomes a weavers' nest for the hot afternoon. Take in a torch and his favourite animal book, and let him decide who gets to come in. Giving him the choice goes a long way in this "I do it myself" phase.</li>
+    </ul>
+  </div>
+  <div class="card prayer o13">
+    <h2>'n Gebed vir vandag</h2>
+    <p>Here, dankie vir die môre en vir die belofte van reën oor die Kalahari. Soos die wolke opbou en die aarde drink, vul ook ons harte met U vrede. Wees ons skaduwee in die hitte en ons skuiling as die storm kom. Seën ons huis, ons tafel en almal wat ons liefhet, en laat ons vanaand dankbaar saam rus. Amen.</p>
+  </div>
+  <div class="card o10">
+    <h2>A moment for you</h2>
+    <p style="margin:0">Before the storm arrives this afternoon, make yourself an iced coffee just the way you like it and sit somewhere cool where you can watch the clouds stack up. When the first drops hit the hot ground, breathe in. That smell is yours alone for a minute.</p>
+  </div>
+  <div class="card o9">
+    <h2>A weekend bake</h2>
+    <div class="book">
+      <svg viewBox="0 0 64 90" role="img" aria-label="A glass of creamy milk tart layered over biscuit crumbs, dusted with cinnamon"><path d="M10 14 h44 l-4 70 h-36z" fill="#f4eee4" stroke="#cdbfae" stroke-width="2"/><path d="M12 60 h40 l-2 22 h-36z" fill="#b9874f"/><path d="M13 28 h38 l-1 32 h-36z" fill="#f6e3b4"/><g fill="#9b5a2c"><circle cx="22" cy="30" r="1.4"/><circle cx="32" cy="29" r="1.4"/><circle cx="42" cy="31" r="1.4"/><circle cx="27" cy="33" r="1"/><circle cx="38" cy="34" r="1"/></g><path d="M14 22 q18-8 36 0" stroke="#e8d7b8" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+      <div><p style="margin:0"><b>Milk tart semifreddo with cinnamon-biscuit crumble</b>. Everything you love about melktert, frozen into a creamy slice for a 40° week, with no oven at all. Cook a quick vanilla-and-cinnamon custard, cool it, fold in softly whipped cream, then freeze in a loaf tin lined with crushed Tennis biscuits and butter. Slice straight from the freezer with an extra dusting of cinnamon.</p>
+      <p class="small" style="margin:6px 0 0">Make it Saturday, serve Sunday · A splash of Amarula in the grown-ups' slices is lovely</p>
+      <a class="more" href="https://en.wikipedia.org/wiki/Melktert">Read more on Wikipedia →</a></div>
+    </div>
+  </div>
+
+  <div class="card good o12">
+    <h2>Good news</h2>
+    <h3 style="font-family:Fraunces,Georgia,serif;font-size:20px;margin:0 0 6px;line-height:1.2">A secret nursery for baby manta rays</h3>
+    <p style="margin:0 0 8px">Researchers from the Manta Trust have confirmed that a quiet lagoon in the Maldives, Maamunagau in Raa Atoll, is a nursery for young reef manta rays. Over four years of underwater filming and photo-ID, they recognised 354 different mantas there, including 42 babies in their first year, and the young ones kept coming back year after year. It is the first manta nursery known in the Maldives and only the sixth anywhere in the world.</p>
+    <p class="small" style="margin:0">Fix The News (from Divernet), 1 December 2026 · <a class="more" href="https://fixthenews.com/s/maldives-confirms-first-manta-ray-nursery-in-critical-7f617d">Read the full story →</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="card o3">
+    <h2>What to wear today</h2>
+    <ul class="wear">
+      <li><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z" fill="#f2c99a" stroke="#a8673a"/></svg><span>Light, loose cotton or linen: it reaches about 37° before the storm.</span></li>
+      <li><svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="10" ry="3" fill="#d9b27c"/><path d="M7 15a5 5 0 0 1 10 0z" fill="#c4955c"/></svg><span>Hat, sunglasses and sunscreen this morning; UV is very high.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z" fill="#5d8fbf"/><path d="M12 12v7a2 2 0 0 0 4 0" stroke="#4a4a4a" stroke-width="2" fill="none"/></svg><span>An umbrella for the afternoon storm, around 2 to 3.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 15c0-3 3-4 6-4h4c3 0 6 1 6 4v2H4z" fill="#b98a64"/><rect x="4" y="17" width="16" height="2" rx="1" fill="#6e4a32"/></svg><span>Sandals that don't mind a puddle; save the leather shoes for Sunday.</span></li>
+      <li><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="3" fill="#9cc7e6"/><rect x="9" y="2" width="6" height="3" rx="1" fill="#5d8fbf"/></svg><span>A full water bottle; the morning feels muggy.</span></li>
+    </ul>
+  </div>
+
+  <div class="card bird o4" data-wiki="Sociable_weaver" data-sci="Philetairus socius">
+    <h2>Bird of the day</h2>
+    <svg class="pic" viewBox="0 0 320 170" role="img" aria-label="A small brown sociable weaver with a black chin and scaly back, perched on a thorny branch below a huge straw nest" style="background:linear-gradient(180deg,#f3d6b0,#e8b98a)">
+      <path d="M30 40 q130-30 260 0 q-10 34-130 38 q-120-4-130-38z" fill="#c9a96c"/>
+      <g stroke="#a6854c" stroke-width="2" opacity=".8"><path d="M60 46 l-4 20M90 50 l-2 22M120 52 l0 24M150 54 l1 24M180 54 l2 22M210 52 l3 22M240 48 l4 20"/></g>
+      <g fill="#5a4026"><ellipse cx="100" cy="72" rx="7" ry="4"/><ellipse cx="160" cy="76" rx="7" ry="4"/><ellipse cx="220" cy="72" rx="7" ry="4"/></g>
+      <path d="M20 132 q120-12 280-2" stroke="#5b3a26" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <g stroke="#5b3a26" stroke-width="2"><path d="M70 128 l-6-8M110 126 l4-8M230 128 l6-8M260 129 l-5-8"/></g>
+      <g transform="translate(150 86)">
+        <path d="M-30 30 l-24 8 l22 2z" fill="#8a6a48"/>
+        <ellipse cx="0" cy="26" rx="32" ry="20" fill="#cdb592"/>
+        <path d="M-26 16 q22-16 50-4 q-6 20-50 4z" fill="#8a6a48"/>
+        <g stroke="#3c2a1c" stroke-width="1.6" opacity=".7" fill="none"><path d="M-18 14 q4 4 8 0M-8 12 q4 4 8 0M2 12 q4 4 8 0M12 13 q4 4 8 0"/></g>
+        <circle cx="26" cy="8" r="15" fill="#a0805c"/>
+        <path d="M30 14 q8 4 12 12 q-12 2-18-4z" fill="#1e1712"/>
+        <path d="M38 6 l12 3 l-12 4z" fill="#b9b2a6"/>
+        <circle cx="30" cy="4" r="2.6" fill="#1e1712"/>
+        <g stroke="#7b6a58" stroke-width="2.4" stroke-linecap="round"><path d="M-4 44 v10M8 44 v10"/></g>
+      </g>
+    </svg>
+    <figure class="photo" id="bphoto"><img alt="Photo of a sociable weaver"><figcaption class="credit"></figcaption></figure>
+    <h3>Sociable Weaver <em>· Versamelvoël</em></h3>
+    <p>A small, sparrow-sized bird with a black chin and a neat, scaly-looking back, but it builds the biggest bird nests on Earth. A whole colony works together on one giant thatched "apartment block" in a camel thorn or on a telephone pole, with dozens of separate chambers opening underneath. The thick straw keeps the rooms cool in summer heat and warm on winter nights, and a big nest can be used for many decades. Pygmy falcons, owls and even snakes sometimes move in as lodgers.</p>
+    <div class="call" id="bcall"><b>Hear its call</b><audio controls preload="none"></audio><div class="credit"></div></div>
+    <p class="small" style="margin:0">Look up at the telephone poles along the N10 and N14 out of Upington, and at big camel thorns toward the Kalahari: the haystack-sized nests are hard to miss, and the birds chatter non-stop.<br><a class="more" href="https://en.wikipedia.org/wiki/Sociable_weaver">Read more on Wikipedia →</a></p>
+  </div>
+
+  <div class="card o5" data-wiki="African_bullfrog">
+    <h2>Nature note: the bullfrogs wait for thunder</h2>
+    <svg class="pic" viewBox="0 0 320 110" role="img" aria-label="A big olive-green bullfrog sitting at the edge of a fresh rain pool under a grey sky" style="background:linear-gradient(180deg,#9aa2b0,#d9b48e)">
+      <path d="M0 80 Q160 68 320 80 V110 H0Z" fill="#b5532c"/>
+      <ellipse cx="200" cy="90" rx="90" ry="10" fill="#7fa0b0" opacity=".8"/>
+      <g stroke="#6f8fb0" stroke-width="2" opacity=".6"><path d="M40 10 l-5 22M80 6 l-5 22M250 8 l-5 22M290 14 l-5 22"/></g>
+      <g transform="translate(110 46)">
+        <ellipse cx="20" cy="30" rx="44" ry="22" fill="#6d7d3c"/>
+        <ellipse cx="22" cy="40" rx="34" ry="12" fill="#e3d6a0"/>
+        <path d="M-18 44 q-10 2-14 8 h20z M52 44 q12 0 16 8 h-20z" fill="#5e6c32"/>
+        <circle cx="4" cy="12" r="8" fill="#5e6c32"/><circle cx="38" cy="12" r="8" fill="#5e6c32"/>
+        <circle cx="4" cy="11" r="4" fill="#d9a43a"/><circle cx="38" cy="11" r="4" fill="#d9a43a"/>
+        <rect x="2" y="10" width="4" height="2" fill="#1e1712"/><rect x="36" y="10" width="4" height="2" fill="#1e1712"/>
+        <path d="M-4 30 q24 8 48 0" stroke="#3d4620" stroke-width="2" fill="none"/>
+      </g>
+    </svg>
+    <figure class="photo"><img alt="Photo of a giant African bullfrog"><figcaption class="credit"></figcaption></figure>
+    <p style="margin:0">Somewhere under the Kalahari sand, giant bullfrogs (brulpaddas) have been sleeping for months, wrapped in a cocoon of shed skin that keeps them from drying out. A good thunderstorm like this afternoon's is their alarm clock: they dig out, head for fresh rain pools and fill the evening with deep, cow-like calls. The big males then guard their tadpoles fiercely, even digging little channels to lead them to deeper water if the pool starts to dry up.</p>
+    <a class="more" href="https://en.wikipedia.org/wiki/African_bullfrog">Read more on Wikipedia →</a>
+  </div>
+
+  <div class="card o7">
+    <h2>Song of the day</h2>
+    <p style="margin:0 0 4px"><b>"Rockin' Around the Christmas Tree"</b>, Brenda Lee (1958)</p>
+    <p style="margin:0 0 10px">A birthday song for Brenda Lee, "Little Miss Dynamite", who turns 82 today. She recorded it at just 13, it only became a hit a couple of years later, and it finally reached number one in America in 2023, 65 years after it came out. A cheerful start to Christmas week.</p>
+    <div class="btns"><a class="sbtn copy" href="https://www.youtube.com/results?search_query=Brenda+Lee+Rockin+Around+the+Christmas+Tree">YouTube</a><a class="sbtn wa" href="https://open.spotify.com/search/Brenda%20Lee%20Rockin%20Around%20the%20Christmas%20Tree">Spotify</a></div>
+    <a class="more" href="https://en.wikipedia.org/wiki/Rockin%27_Around_the_Christmas_Tree">Read more on Wikipedia →</a>
+  </div>
+
+  <div class="card o8">
+    <h2>Born on this day, 11 December</h2>
+    <ul class="bday">
+      <li><b>Rita Moreno</b><span class="age">95</span><span class="w">Anita in <i>West Side Story</i> (1961), and back again in Spielberg's 2021 version. One of the very few with an Emmy, Grammy, Oscar and Tony.</span><a class="more" href="https://en.wikipedia.org/wiki/Rita_Moreno">Read more on Wikipedia →</a></li>
+      <li><b>Donna Mills</b><span class="age">86</span><span class="w">The scheming Abby Cunningham on <i>Knots Landing</i>, a big 80s TV favourite.</span><a class="more" href="https://en.wikipedia.org/wiki/Donna_Mills">Read more on Wikipedia →</a></li>
+      <li><b>Brenda Lee</b><span class="age">82</span><span class="w">"Little Miss Dynamite": "I'm Sorry", "Sweet Nothin's" and today's song.</span><a class="more" href="https://en.wikipedia.org/wiki/Brenda_Lee">Read more on Wikipedia →</a></li>
+      <li><b>Nikki Sixx</b><span class="age">68</span><span class="w">Bass player and main songwriter of Mötley Crüe ("Dr. Feelgood", "Home Sweet Home").</span><a class="more" href="https://en.wikipedia.org/wiki/Nikki_Sixx">Read more on Wikipedia →</a></li>
+      <li><b>Hailee Steinfeld</b><span class="age">30</span><span class="w">Oscar-nominated at 14 for <i>True Grit</i>; later in <i>Pitch Perfect</i> and <i>Hawkeye</i>.</span><a class="more" href="https://en.wikipedia.org/wiki/Hailee_Steinfeld">Read more on Wikipedia →</a></li>
+    </ul>
+  </div>
+
+  <div class="card supper o11">
+    <h2>Supper idea</h2>
+    <h3 style="font-family:Fraunces,Georgia,serif;font-size:20px;margin:0 0 6px;line-height:1.2">Sticky Korean-style beef rice bowls</h3>
+    <p style="margin:0 0 8px">After a 37° day and a storm, this is all stovetop and ready in twenty minutes. Thinly sliced rump marinates this morning in soy, garlic, ginger, a grated pear, a little brown sugar and sesame oil, then sears in batches in a very hot pan until sticky. Serve on rice with quick-pickled cucumber, grated carrot, spring onion and toasted sesame seeds, and let everyone build their own bowl.</p>
+    <p class="small" style="margin:0">Pop the rump in the freezer for 20 minutes and it slices paper-thin · Lettuce cups make it stretch for visitors</p>
+  </div>
+</section>
+</div>
+<style>
+.share{margin-top:22px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.opts label{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:22px;background:var(--bg);font-size:14px;cursor:pointer;user-select:none}
+.opts input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.opts label:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.opts .grp{flex-basis:100%;font-size:13px;color:var(--soft);margin-top:4px}
+.msg{width:100%;min-height:160px;font:15px/1.5 "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;resize:vertical}
+.msg:focus-visible,.sbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:23px;border:0;font:700 16px "Nunito Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.sbtn.copy{background:var(--accent);color:#fff}.sbtn.wa{background:#1f8a4c;color:#fff}
+.sdone{font-size:14px;color:var(--soft);align-self:center}
+</style>
+<div class="card share" id="share">
+  <h2>Share with someone</h2>
+  <p class="small" style="margin:-4px 0 10px">Tick what you'd like to send. The message builds itself below, and you can still change the words before sending.</p>
+  <div class="opts" id="sopts"></div>
+  <textarea class="msg" id="smsg" aria-label="Message to share"></textarea>
+  <div class="sbtns"><button type="button" class="sbtn copy" id="scopy">Copy</button><a class="sbtn wa" id="swa" href="https://wa.me/">Send on WhatsApp</a><span class="sdone" id="sdone" aria-live="polite"></span></div>
+</div>
+<script type="application/json" id="share-data">{"title": "🌅 *Môre uit Upington* · Vrydag 11 Desember", "items": [{"id": "weather", "label": "Today's weather", "on": true, "text": "⛈️ *Weather in Upington today*\nHot, 36 to 37°, tonight's low about 24°. Sunny this morning, then a thunderstorm is likely around 2 to 3 this afternoon (1 to 3 mm), with another storm possible tonight."}, {"id": "days", "label": "The next few days", "text": "📅 *The next few days*\nSat: an early shower, then sunny, hot and windy (37°), cool night of 13 to 15°.\nSun: sunny and pleasant, 32 to 33°.\nMon: sunny, 35 to 36°, heat building again."}, {"id": "wear", "label": "What to wear", "text": "👒 *What to wear*\nLight cotton or linen, a hat and sunscreen for the morning (UV is very high), and an umbrella for the afternoon storm."}, {"id": "bird", "label": "Bird of the day", "text": "🐦 *Bird of the day: Sociable Weaver (Versamelvoël)*\nA little brown bird that builds the biggest nests on Earth: one giant thatched \"apartment block\" shared by the whole colony. Look for them on telephone poles along the roads out of Upington."}, {"id": "nature", "label": "Nature note", "text": "🐸 *Did you know?*\nGiant bullfrogs can sleep underground for months in a cocoon of their own skin. A good thunderstorm wakes them up, and they head straight for the fresh rain pools."}, {"id": "good", "label": "Good news", "text": "🌊 *Good news*\nResearchers have found a nursery for baby manta rays in a lagoon in the Maldives, with 42 youngsters among 354 mantas recognised over four years. It is only the sixth manta nursery known in the world.\nhttps://fixthenews.com/s/maldives-confirms-first-manta-ray-nursery-in-critical-7f617d"}, {"id": "malan", "label": "Toddler idea", "text": "🧒 *Toddler idea for a stormy day*\nThunder band: two pots and a wooden spoon, big bangs for thunder and gentle taps for rain. Let the little one lead and you copy. It makes a loud storm less scary."}, {"id": "supper", "label": "Supper idea", "text": "🍽️ *Supper idea*\nSticky Korean-style beef rice bowls: thin rump marinated in soy, garlic, ginger and grated pear, seared quickly and served on rice with pickled cucumber and sesame. All stovetop, ready in twenty minutes."}, {"id": "song", "label": "Song of the day", "text": "🎵 *Song of the day*\nBrenda Lee, \"Rockin' Around the Christmas Tree\" (1958). She recorded it at 13 and turns 82 today.\nhttps://www.youtube.com/results?search_query=Brenda+Lee+Rockin+Around+the+Christmas+Tree"}, {"id": "b1", "label": "Rita Moreno (95)", "group": "🎂 *Born today*", "text": "Rita Moreno (95): Anita in West Side Story."}, {"id": "b2", "label": "Donna Mills (86)", "group": "🎂 *Born today*", "text": "Donna Mills (86): Abby on Knots Landing."}, {"id": "b3", "label": "Brenda Lee (82)", "group": "🎂 *Born today*", "text": "Brenda Lee (82): \"I'm Sorry\" and \"Rockin' Around the Christmas Tree\"."}, {"id": "b4", "label": "Nikki Sixx (68)", "group": "🎂 *Born today*", "text": "Nikki Sixx (68): bass player of Mötley Crüe."}, {"id": "b5", "label": "Hailee Steinfeld (30)", "group": "🎂 *Born today*", "text": "Hailee Steinfeld (30): True Grit and Pitch Perfect."}, {"id": "bake", "label": "Weekend bake", "text": "🍮 *Weekend bake*\nMilk tart semifreddo: a vanilla-cinnamon custard folded with whipped cream and frozen on a Tennis biscuit base. All the melktert flavour, no oven needed."}, {"id": "prayer", "label": "Prayer", "text": "🙏 *'n Gebed vir vandag*\nHere, dankie vir die môre en vir die belofte van reën oor die Kalahari. Soos die wolke opbou en die aarde drink, vul ook ons harte met U vrede. Wees ons skaduwee in die hitte en ons skuiling as die storm kom. Seën ons huis, ons tafel en almal wat ons liefhet, en laat ons vanaand dankbaar saam rus. Amen."}]}</script>
+<script>{
+const D=JSON.parse(document.getElementById('share-data').textContent),box=document.getElementById('sopts'),ta=document.getElementById('smsg'),wa=document.getElementById('swa'),done=document.getElementById('sdone');
+let lastG=null;
+D.items.forEach(function(it){
+  if(it.group&&it.group!==lastG){const g=document.createElement('div');g.className='grp';g.textContent='Born today (pick any)';box.appendChild(g);}
+  lastG=it.group||null;
+  const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=it.id;c.checked=!!it.on;
+  c.addEventListener('change',build);l.appendChild(c);l.appendChild(document.createTextNode(it.label));box.appendChild(l);
+});
+function build(){
+  const on=new Set([...box.querySelectorAll('input:checked')].map(function(c){return c.value;}));
+  const parts=[];let grp=null,gl=[];
+  D.items.forEach(function(it){if(!on.has(it.id))return;
+    if(it.group){if(grp!==it.group){if(gl.length)parts.push(grp+'\n'+gl.join('\n'));grp=it.group;gl=[];}gl.push(it.text);}
+    else{if(gl.length){parts.push(grp+'\n'+gl.join('\n'));gl=[];grp=null;}parts.push(it.text);}
+  });
+  if(gl.length)parts.push(grp+'\n'+gl.join('\n'));
+  ta.value=parts.length?D.title+'\n\n'+parts.join('\n\n'):'';
+  sync();done.textContent='';
+}
+function sync(){wa.href='https://wa.me/?text='+encodeURIComponent(ta.value);}
+ta.addEventListener('input',sync);
+document.getElementById('scopy').addEventListener('click',function(){
+  const ok=function(){done.textContent='Copied';};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(ok,function(){ta.select();try{document.execCommand('copy');ok();}catch(e){}});}
+  else{ta.select();try{document.execCommand('copy');ok();}catch(e){}}
+});
+build();
+}</script>
+<svg viewBox="54.637 60.307 38.337 38.312" width="56" height="56" role="img" aria-label="Honey badger reading a book" style="display:block;margin:26px auto 0;color:var(--accent)"><path transform="matrix(0.479213 0.000000 0.000000 0.479213 -78.808609 50.228439)" fill="currentColor" d="m 318.49419,21.030492 a 39.973969,39.973969 0 0 0 -39.97382,39.974145 39.973969,39.973969 0 0 0 6.13328,21.222516 c -1.07297,-0.206092 -2.36764,-0.467545 -3.28101,-0.712602 -1.57517,-0.422604 -3.11176,9.8e-5 -2.88125,1.88261 0.23051,1.882512 0.34553,1.306142 4.84051,1.57507 1.37798,0.08248 2.74378,0.450854 3.9746,0.903921 a 39.973969,39.973969 0 0 0 2.0867,2.415107 c -3.18345,-0.0623 -8.94491,-0.09364 -9.90317,0.138662 -1.26781,0.307354 -1.03722,2.189935 -0.27918,3.047319 0.59003,0.667397 9.52403,0.274285 13.54095,0.06328 a 39.973969,39.973969 0 0 0 25.74239,9.43798 39.973969,39.973969 0 0 0 25.76515,-9.455122 c 2.94853,-0.0239 11.28434,-0.09207 12.80343,-0.09877 1.79196,-0.0078 1.30487,-1.459144 0.59855,-2.491451 -0.70631,-1.032308 -5.54181,-0.597656 -8.20408,-0.434663 -0.67713,0.04143 -1.2778,-0.07738 -1.78228,-0.286981 a 39.973969,39.973969 0 0 0 2.5011,-2.995277 c 1.69156,0.04398 3.69129,0.186609 5.58365,0.239924 3.85757,0.108659 2.06458,-3.531839 0.16296,-3.531839 -0.56,0 -1.78047,-0.09797 -3.31685,-0.193191 a 39.973969,39.973969 0 0 0 5.86251,-20.726467 39.973969,39.973969 0 0 0 -39.97414,-39.974144 z m 0,4.672563 a 35.301411,35.301411 0 0 1 35.30158,35.301582 35.301411,35.301411 0 0 1 -6.62901,20.564758 c -2.77498,0.02282 -5.72905,0.241412 -8.19568,0.952515 -6.03086,1.73863 -14.77809,5.487805 -17.92934,6.302787 -3.15127,0.814981 -3.31442,-0.760726 -6.79167,-2.445022 -3.47726,-1.684296 -23.82895,-7.207011 -23.82895,-7.207011 l 1.22672,-1.214567 c 1.22683,-1.214508 6.03082,0.108756 15.21294,3.314346 9.18212,3.2056 10.12588,4.852439 13.04428,5.227821 2.91841,0.375382 5.26481,-1.412714 8.76091,-2.834205 3.49608,-1.421481 15.46748,-4.629559 15.46748,-4.629559 0,0 0.28413,-1.286767 0.16888,-1.709371 -0.11525,-0.422595 -0.0385,-1.152652 -2.53569,-0.730047 -2.4972,0.422614 -20.87478,7.999689 -20.87478,7.999689 0,0 3.12549,-2.851494 5.58426,-4.196141 2.45879,-1.344657 7.14577,-3.496214 9.57134,-3.990813 2.42556,-0.494599 4.98935,-1.695404 4.2594,-3.078478 -0.72996,-1.383064 -4.61034,-0.2688 -11.75619,3.150453 -7.14585,3.419253 -7.37638,6.07015 -9.94336,6.660801 -2.56699,0.590651 -7.11452,-3.356926 -10.30326,-4.816823 -3.18874,-1.459908 -6.60809,-2.343298 -8.68269,-2.91958 -2.07461,-0.576272 -3.61125,-1.652089 -2.81737,-2.605173 0.79387,-0.953074 3.50904,-0.391593 5.58364,0.607283 2.07461,0.998886 16.27078,8.316887 16.27078,8.316887 0,0 -1.28763,-5.281763 2.36214,-9.623068 3.64976,-4.341296 9.42224,-3.476996 12.08272,-3.313729 2.66049,0.163286 6.08923,0.470797 9.85425,-2.276142 3.76503,-2.74692 4.34132,-5.647556 4.22606,-6.915369 -0.11526,-1.267804 -1.2101,-3.342508 -3.11182,-5.282645 -1.90172,-1.940137 -3.76499,-4.840806 -4.05313,-5.551548 -0.28814,-0.710744 -0.21125,-1.200544 -0.21125,-1.200544 0,0 -1.09506,-0.806739 -1.45043,-1.911275 -0.35537,-1.104534 0.25947,-3.246217 0.35551,-5.128724 0.0961,-1.882515 -1.07577,-4.552781 -3.95715,-5.57087 -2.88139,-1.018094 -5.10037,0.869013 -5.10037,0.869013 0,0 -5.61859,-1.310782 -7.7124,-1.464458 -0.26173,-0.01924 -0.49454,-0.02605 -0.7017,-0.02339 -1.45014,0.01888 -1.63989,0.506021 -1.63989,0.506021 0,0 3.26376,0.22796 6.26041,1.687866 2.99665,1.459907 6.95388,5.455717 9.12452,8.221853 2.17065,2.766136 2.51615,5.30155 3.57266,6.434901 1.05651,1.13335 3.60466,4.200039 3.79482,4.784108 0.19016,0.584068 -1.23981,0.767327 -2.39237,1.074662 -1.15255,0.307344 -1.5753,0.422878 -2.38208,0.269211 -0.80679,-0.153677 -4.37952,-5.148265 -6.87673,-8.260174 -2.49721,-3.111908 -9.91205,-12.024901 -18.05679,-12.87011 -8.14473,-0.845208 -11.6215,5.320968 -11.391,7.18427 0.23052,1.863298 -1.2486,2.689139 -3.40004,3.976159 -2.15144,1.287026 -3.27263,2.989188 -3.04171,3.80417 0.23091,0.814983 3.43673,-0.638472 3.76272,-0.04082 0.32599,0.597652 -2.02385,1.575434 -3.80323,3.015232 -1.77938,1.439797 -3.09686,4.007063 -3.09686,5.514781 0,1.507718 2.2375,-0.523466 2.2375,-0.523466 0,0 0.58771,-0.305062 0.12589,1.161908 -0.46183,1.46697 -1.46707,1.494171 -3.71818,5.658428 -2.25111,4.164247 -1.87826,6.64794 -2.74757,8.440894 -0.24751,0.510487 -0.58874,1.083693 -0.94847,1.653598 a 35.301411,35.301411 0 0 1 -3.43152,-15.021313 35.301411,35.301411 0 0 1 35.30127,-35.301586 z m 14.52776,11.345198 c 0.54583,-5.79e-4 0.89977,0.175092 1.32424,0.371416 0.54333,0.251282 1.83377,1.643663 1.50777,2.316022 -0.32599,0.67236 -0.88976,-0.135979 -1.81313,-0.644363 -0.92335,-0.508378 -2.3908,-1.230258 -2.3908,-1.542668 0,-0.312405 0.86247,-0.454914 0.86247,-0.454914 0.18868,-0.03117 0.35661,-0.04534 0.50945,-0.04546 z m -24.62287,2.379591 c 1.13623,0.0024 1.87108,0.389174 1.87108,0.389174 1.11382,0.393906 2.77092,2.350007 2.20044,3.219321 -0.5705,0.869315 -3.00185,-1.222587 -4.2379,-1.113922 -1.23606,0.108658 -1.9286,1.304113 -2.28176,2.852575 -0.35315,1.548469 1.0323,1.955689 -0.0679,2.607673 -1.10022,0.651991 -1.60297,-0.353122 -1.88821,-0.964359 -0.28525,-0.611236 -1.5891,-4.047699 1.18184,-5.935735 1.21229,-0.826024 2.33872,-1.056607 3.22244,-1.054727 z m 16.47175,11.107153 c 0.26794,-0.0024 0.42905,0.09409 0.42905,0.09409 0.92364,0.298826 1.04603,0.984938 0.84908,1.453557 -0.19695,0.468607 -0.84914,1.120312 -1.65734,0.970906 -0.80817,-0.149397 -1.1272,-1.751948 -0.41409,-2.240935 0.31199,-0.213935 0.58491,-0.275745 0.7933,-0.277625 z m -8.10096,3.703207 c 0.78323,-0.0039 1.64086,0.03213 2.58743,0.112802 6.05802,0.516158 16.68299,5.879339 16.68299,5.879339 l 1.02917,1.971413 c 1.02927,1.971501 2.96632,3.091564 2.96632,3.091564 0,0 -2.58596,1.418062 -5.46555,0.820408 -2.87961,-0.597655 -5.32409,-3.036417 -5.32409,-3.036417 l -0.27202,0.482962 c -0.27205,0.482845 0.86928,1.684169 0.59763,1.955839 -0.27166,0.27166 -1.32864,-0.482894 -3.34147,-1.059401 -2.01282,-0.576507 -4.99852,-1.00537 -9.94274,0.977758 -4.94422,1.983119 -5.27006,6.845901 -5.62322,8.149879 -0.35316,1.303967 -1.90172,0.543271 -3.31435,-2.607994 -1.41263,-3.151256 0.86186,-7.710525 0.86186,-7.710525 l -3.5923,1.867957 c 0,0 0.1225,-1.519414 0.39416,-2.633227 0.27166,-1.113803 0.76075,-3.286939 3.31436,-5.324402 2.1546,-1.719098 4.21241,-2.915916 8.44182,-2.937955 z m 10.5033,14.724374 c 0,0 -2.02086,1.035785 -1.40962,3.84747 0.61124,2.811686 2.04518,3.267525 2.58088,3.029257 l 0.53561,-0.238367 c 0,0 -1.37769,-2.179355 -1.59501,-3.659901 -0.21733,-1.480556 -0.11186,-2.978459 -0.11186,-2.978459 z m -11.00775,22.175033 c 0,0 0.52908,0.730859 2.06582,0.654026 1.53674,-0.0768 2.95836,-0.595422 3.477,-0.09599 0.51865,0.499448 0.0166,1.423743 0.20035,2.056475 0.18378,0.632731 0.29908,1.516239 -0.58453,1.689115 -0.88364,0.172885 -1.95925,-0.153501 -3.05419,-0.134292 -1.09492,0.0192 -2.04518,0.428031 -2.1272,-0.784891 -0.082,-1.212911 0.0227,-3.38446 0.0227,-3.38446 z"/></svg>
+<p style="text-align:center;margin:6px 0 2px;font-family:Caveat,cursive;font-size:26px;color:var(--accent)">Met liefde</p>
+<p class="small foot" style="text-align:center;margin:0 0 6px"><a href="/archive/">Earlier mornings</a></p>
+<p class="small upd" style="text-align:center;margin:0 0 6px;line-height:1.6" data-next="2026-12-12T05:00:00+02:00"><span style="display:block">Last updated: Friday 11 December, 04:47</span><span style="display:block" class="nx">Next update: Saturday 12 December, about 05:00</span></p>
+<script>{const u=document.querySelector('.upd');try{const n=new Date(u.dataset.next);if(Date.now()>n.getTime()+90*60000)u.querySelector('.nx').textContent='Next update: due now, check back a little later';}catch(e){}}</script>
+<p class="small" style="text-align:center;margin:0">Weather: WeatherBug and The Weather Network, checked Friday 11 December 2026 at 04:45.</p>
+</main>
+<script>
+/* Photos: any element with data-wiki (English Wikipedia article: uses its lead photo) or data-file (an exact Wikimedia Commons file).
+   It must contain <figure class="photo"><img><figcaption class="credit"></figcaption></figure>; a sibling svg.pic is the drawn fallback.
+   Bird call: the .bird card's data-sci (scientific name) is looked up on xeno-canto; if no key or no recording, the player stays hidden. */
+var XC_KEY='512398a5ee6a91774be7f240db8cb26f5ed999c4';
+(function(){
+  function strip(h){var d=document.createElement('div');d.innerHTML=h||'';return (d.textContent||'').trim().replace(/\s+/g,' ');}
+  function meta(m,k){return m&&m[k]?strip(m[k].value):'';}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function showPhoto(box,file){
+    return fetch('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata|url&iiurlwidth=1024&format=json&origin=*&titles=File:'+encodeURIComponent(file))
+    .then(function(r){return r.json();}).then(function(c){
+      var p=c.query.pages[Object.keys(c.query.pages)[0]], ii=p.imageinfo&&p.imageinfo[0]; if(!ii) return;
+      var fig=box.querySelector('figure.photo'), img=fig.querySelector('img'), md=ii.extmetadata;
+      img.onload=function(){fig.style.display='block';var svg=box.querySelector('svg.pic');if(svg)svg.style.display='none';};
+      img.src=ii.thumburl||ii.url;
+      fig.querySelector('figcaption').innerHTML='Photo: '+esc(meta(md,'Artist')||'unknown')+', '+esc(meta(md,'LicenseShortName'))+', via <a href="'+ii.descriptionurl+'">Wikimedia Commons</a>';
+    });
+  }
+  document.querySelectorAll('[data-wiki],[data-file]').forEach(function(box){
+    if(!box.querySelector('figure.photo')) return;
+    if(box.dataset.file){showPhoto(box,box.dataset.file).catch(function(){});return;}
+    fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(box.dataset.wiki)).then(function(r){return r.json();}).then(function(j){
+      var t=j.originalimage||j.thumbnail; if(!t) return;
+      var m=t.source.match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^\/?#]+)/); if(!m) return;
+      return showPhoto(box,decodeURIComponent(m[1]));
+    }).catch(function(){});
+  });
+  var bird=document.querySelector('.bird[data-sci]'), call=document.getElementById('bcall');
+  if(!bird||!call||!XC_KEY) return;
+  fetch('https://xeno-canto.org/api/3/recordings?per_page=50&key='+XC_KEY+'&query='+encodeURIComponent('sp:"'+bird.dataset.sci+'" q:A'))
+  .then(function(r){return r.json();}).then(function(j){
+    var recs=(j.recordings||[]).filter(function(r){return r.file && /call|song/i.test(r.type||'') && !/^0:0[0-4]$/.test(r.length||'');});
+    var za=recs.filter(function(r){return r.cnt==='South Africa'||r.cnt==='Namibia'||r.cnt==='Botswana';});
+    var rec=(za[0]||recs[0]); if(!rec) return;
+    var au=call.querySelector('audio'); au.src=rec.file;
+    call.querySelector('.credit').innerHTML='Recording: '+esc(rec.rec)+', '+esc(rec.loc||rec.cnt)+', via <a href="https://xeno-canto.org/'+esc(rec.id)+'">xeno-canto</a> (XC'+esc(rec.id)+')';
+    call.style.display='block';
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
