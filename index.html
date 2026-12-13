@@ -8,19 +8,19 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<meta name="theme-color" content="#e8a874">
+<meta name="theme-color" content="#f0a46c">
 <meta name="claude:search" content="A personal morning page: Upington weather with a ten-day outlook and tap-to-open time-of-day detail, what to wear, a bird of the day, a nature note, tonight's sky, birthdays and a short prayer, with links to read more. Warm Kalahari colours that follow the day's weather, laid out for a foldable phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tender, quiet, a morning note from a husband; few words, lots of air.
    IDEA: a postcard from the Kalahari sky, its colours set by today's weather.
-   PICTURE: windy red dunes, a pale chanting goshawk on a roadside pole, swallows riding the wind, bent grass and a shepherd's tree.
-   COLOUR+TYPE: "hot & windy" mood: dusty apricot sky, sand and ochre tones; Fraunces + Nunito Sans.
+   PICTURE: a big apricot sun rising behind a camel thorn, a spotted eagle-owl resting on a low branch, a ground squirrel with its tail as a parasol on red dunes.
+   COLOUR+TYPE: "hot & clear" mood: apricot sky, terracotta sun and dunes; Fraunces + Nunito Sans.
    LAYOUT: one column on the cover screen; two columns on the unfolded inner screen (>=700px). */
 :root{color-scheme:light dark;
 --bg:light-dark(#fbf3ea,#1c1716);--card:light-dark(#fffaf4,#29221e);--ink:light-dark(#2f2622,#f3e8de);--soft:light-dark(#76655b,#bfae9f);
---line:light-dark(#ecdccb,#3d322b);--sky1:light-dark(#f4c38c,#5e3f2a);--sky2:light-dark(#dcb99c,#33292a);--accent:light-dark(#b9542e,#f09a6b);--storm:light-dark(#5d6b7a,#8fa0b3);--rain:light-dark(#3f7aa8,#8cc0e8)}
+--line:light-dark(#ecdccb,#3d322b);--sky1:light-dark(#f6b47c,#643b24);--sky2:light-dark(#f7d9b4,#2f2524);--accent:light-dark(#b9542e,#f09a6b);--storm:light-dark(#5d6b7a,#8fa0b3);--rain:light-dark(#3f7aa8,#8cc0e8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
@@ -102,87 +102,90 @@ summary:focus-visible{outline:2px solid var(--accent);border-radius:8px}
 
 <header class="hero">
   <div class="greet">
-    <p>Saterdag, 12 Desember · Upington</p>
+    <p>Sondag, 13 Desember · Upington</p>
     <h1>Goeiemôre, Liefie</h1>
-    <div class="now"><span class="big">25°</span><span>Sunny and breezy, windy this afternoon,<br>then a clear, fresh night.</span></div>
+    <div class="now"><span class="big">14°</span><span>Clear and fresh now,<br>sunny and 33° by late afternoon.</span></div>
   </div>
-  <svg viewBox="0 0 900 420" role="img" aria-label="A hot, windy Kalahari morning: a dusty apricot sky, a pale chanting goshawk perched on a roadside pole, swallows riding the wind, bent grass and a shepherd's tree on the red dunes">
+  <svg viewBox="0 0 900 420" role="img" aria-label="A hot, clear Kalahari morning: a big apricot sun rising behind a camel thorn tree, a spotted eagle-owl resting on a low branch, and a ground squirrel holding its bushy tail over its back like a parasol on the red dunes">
     <defs>
-      <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6dc"/><stop offset=".45" stop-color="#ffd58e" stop-opacity=".9"/><stop offset="1" stop-color="#f3b070" stop-opacity="0"/></radialGradient>
-      <linearGradient id="dune1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#df9258"/><stop offset="1" stop-color="#c46a3c"/></linearGradient>
-      <linearGradient id="dune2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c75f33"/><stop offset="1" stop-color="#9a4424"/></linearGradient>
-      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a088"/><stop offset="1" stop-color="#d8ac86"/></linearGradient>
+      <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff4d6"/><stop offset=".4" stop-color="#ffc98a" stop-opacity=".95"/><stop offset="1" stop-color="#f29a5c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="dune1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e38a4e"/><stop offset="1" stop-color="#c86034"/></linearGradient>
+      <linearGradient id="dune2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4542a"/><stop offset="1" stop-color="#933a1e"/></linearGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d79a78"/><stop offset="1" stop-color="#e0ab80"/></linearGradient>
     </defs>
-    <circle cx="770" cy="110" r="110" fill="url(#sun)" opacity=".85"/>
-    <circle cx="770" cy="110" r="34" fill="#fff3d6" opacity=".9"/>
-    <g class="drift" fill="none" stroke="#f7e2c4" stroke-linecap="round" opacity=".55">
-      <path d="M560 236 q80-10 160 0 t160 0" stroke-width="5"/>
-      <path d="M600 262 q60-8 120 0 t120 0" stroke-width="3"/>
+    <circle cx="760" cy="150" r="150" fill="url(#sun)" opacity=".9"/>
+    <circle cx="760" cy="150" r="46" fill="#fff0cc" opacity=".95"/>
+    <g fill="none" stroke="#fbe3c2" stroke-linecap="round" opacity=".5">
+      <path d="M520 244 q20-6 40 0 t40 0 t40 0" stroke-width="3"/>
+      <path d="M560 262 q20-6 40 0 t40 0" stroke-width="2"/>
     </g>
-    <path d="M440 292 l50-26 l40 14 l50-30 l50 26 l40-14 l60 24 l50-16 l70 22 l50-10 V312 H440Z" fill="url(#hill)" opacity=".8"/>
-    <path d="M0 318 Q140 276 300 300 T620 296 T900 308 V420 H0Z" fill="url(#dune1)"/>
-    <g stroke="#b85a32" stroke-width="2" opacity=".45" fill="none"><path d="M60 322 q60-14 120-4M380 318 q60-12 120-2M700 320 q50-10 100 0"/></g>
+    <path d="M430 296 l60-22 l50 12 l60-24 l60 20 l50-12 l70 22 l60-12 l60 18 V316 H430Z" fill="url(#hill)" opacity=".75"/>
+    <path d="M0 322 Q160 284 330 304 T640 300 T900 310 V420 H0Z" fill="url(#dune1)"/>
+    <g stroke="#b5532c" stroke-width="2" opacity=".4" fill="none"><path d="M60 330 q60-14 120-4M400 324 q60-12 120-2M720 326 q50-10 100 0"/></g>
     <g>
-      <path d="M200 334 q-4-30 2-58" stroke="#5a4a3a" stroke-width="11" fill="none" stroke-linecap="round"/>
-      <path d="M202 282 q-24-10-46-12 M204 278 q26-12 52-12" stroke="#5a4a3a" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M128 280 q22-26 76-28 q56 0 82 26 q-30 10-82 8 q-52 2-76-6z" fill="#7d8a56"/>
-      <path d="M150 268 q30-14 54-14 q28 0 54 12" fill="none" stroke="#66733f" stroke-width="4"/>
-      <path d="M196 300 l-3-16 M210 300 l2-14" stroke="#e9e2d6" stroke-width="3" opacity=".7"/>
-    </g>
-    <g>
-      <rect x="636" y="150" width="8" height="182" fill="#5d4636"/>
-      <rect x="614" y="170" width="52" height="5" rx="2" fill="#5d4636"/>
-      <circle cx="618" cy="168" r="3" fill="#ddd3c4"/><circle cx="662" cy="168" r="3" fill="#ddd3c4"/>
-      <g transform="translate(640 150)">
-        <path d="M-4 -6 q-6 22-2 40 l10 0 q4-18-2-40z" fill="#c9cdd2"/>
-        <path d="M-6 30 l-6 22 l10-4 l8 4 l-4-22z" fill="#8f949b"/>
-        <g stroke="#e2e2e2" stroke-width="1.4"><path d="M-6 36 h12M-7 42 h12M-8 48 h12"/></g>
-        <ellipse cx="0" cy="8" rx="11" ry="20" fill="#b9bec5"/>
-        <path d="M-10 12 q-4 18 2 26 l12-4 q-2-14-14-22z" fill="#9aa0a8"/>
-        <g stroke="#a3a8ae" stroke-width="1" opacity=".9"><path d="M-6 20 h12M-6 24 h12M-6 28 h12"/></g>
-        <circle cx="2" cy="-12" r="9" fill="#c4c9cf"/>
-        <path d="M9 -14 l9 3 l-8 4z" fill="#e2683a"/>
-        <path d="M14 -11 l3 3 l-4 0z" fill="#2a2420"/>
-        <circle cx="5" cy="-14" r="2" fill="#2a2420"/>
-        <g stroke="#e2683a" stroke-width="3" stroke-linecap="round"><path d="M-3 26 v8M4 26 v8"/></g>
+      <path d="M712 336 q-6-46 -2-104" stroke="#4a372b" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <path d="M710 250 q-40-20-92-24 M712 240 q40-26 96-30 M710 262 q-22-6-50-2" stroke="#4a372b" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M580 226 q50-34 130-36 q92 0 150 34 q-60 14-150 12 q-84 2-130-10z" fill="#5f6e3c"/>
+      <path d="M612 214 q46-18 98-18 q54 0 104 16" fill="none" stroke="#4f5c30" stroke-width="5"/>
+      <g fill="#7d8a50" opacity=".8"><ellipse cx="640" cy="222" rx="30" ry="6"/><ellipse cx="780" cy="220" rx="34" ry="6"/></g>
+      <g transform="translate(662 262)">
+        <ellipse cx="0" cy="0" rx="17" ry="24" fill="#8a7563"/>
+        <g fill="#efe6da" opacity=".85"><circle cx="-6" cy="4" r="2"/><circle cx="4" cy="8" r="2"/><circle cx="-2" cy="14" r="2"/><circle cx="7" cy="-2" r="1.8"/><circle cx="-8" cy="-4" r="1.6"/></g>
+        <g stroke="#6b5848" stroke-width="1.2" opacity=".8"><path d="M-10 6 h20M-11 12 h22M-9 18 h18"/></g>
+        <circle cx="0" cy="-28" r="15" fill="#9a8573"/>
+        <path d="M-12 -40 l-4-12 l9 7z M12 -40 l4-12 l-9 7z" fill="#7a6655"/>
+        <path d="M-12 -30 a12 11 0 0 0 24 0 a12 11 0 0 0 -24 0z" fill="#e8dccd" opacity=".6"/>
+        <circle cx="-6" cy="-30" r="4.6" fill="#f4b81f"/><circle cx="6" cy="-30" r="4.6" fill="#f4b81f"/>
+        <circle cx="-6" cy="-30" r="2.2" fill="#1f1712"/><circle cx="6" cy="-30" r="2.2" fill="#1f1712"/>
+        <path d="M-2 -24 l2 5 l2-5z" fill="#3a2e26"/>
+        <g stroke="#3a2e26" stroke-width="2.4" stroke-linecap="round"><path d="M-5 22 v4M5 22 v4"/></g>
       </g>
     </g>
-    <g class="soar" fill="#3d2c22">
-      <path d="M800 220 q-12-10-24-6 q12 0 18 7 q-4 3 0 4 q7-2 9-7 q10-5 22-3 q-12-7-25 5z"/>
-      <path d="M842 246 q-9-7-18-4 q9 0 13 5 q-3 2 0 3 q5-1 7-5 q7-4 16-2 q-9-5-18 3z"/>
+    <path d="M0 362 Q220 328 480 354 T900 346 V420 H0Z" fill="url(#dune2)"/>
+    <g transform="translate(150 356)">
+      <path d="M6 -2 q22-44 -6-62 q-24-10 -26 10 q14-6 20 6 q8 18 -4 42z" fill="#c9a985" opacity=".95"/>
+      <path d="M6 -2 q18-40 -6-56" fill="none" stroke="#efe2cf" stroke-width="2" opacity=".7"/>
+      <ellipse cx="-6" cy="-8" rx="16" ry="10" fill="#a97f55"/>
+      <path d="M-20 -10 h26" stroke="#f3eadc" stroke-width="2" opacity=".85"/>
+      <circle cx="-22" cy="-15" r="7" fill="#b08860"/>
+      <circle cx="-25" cy="-17" r="1.6" fill="#1f1712"/>
+      <path d="M-24 -21 l-1-4 l3 3z" fill="#9a7550"/>
+      <path d="M-14 0 v4M0 0 v4" stroke="#7a5638" stroke-width="2.4" stroke-linecap="round"/>
     </g>
-    <path d="M0 360 Q200 324 470 352 T900 344 V420 H0Z" fill="url(#dune2)"/>
-    <g fill="none" stroke="#e2cf9c" stroke-width="3" stroke-linecap="round">
-      <path d="M40 368 q4-20 26-30M52 368 q6-18 30-24M62 368 q8-14 34-16"/>
-      <path d="M330 352 q4-20 26-30M342 352 q6-18 30-24M352 352 q8-14 32-16"/>
-      <path d="M560 356 q4-18 24-28M572 356 q6-16 28-22M582 356 q8-12 30-14"/>
-      <path d="M800 350 q4-18 24-28M812 350 q6-16 28-22M822 350 q8-12 30-14"/>
+    <g fill="none" stroke="#e8c98f" stroke-width="3" stroke-linecap="round">
+      <path d="M40 372 q2-18 8-30M50 372 q4-16 14-24M60 372 q6-12 18-16"/>
+      <path d="M360 356 q2-18 8-30M370 356 q4-16 14-24M380 356 q6-12 18-16"/>
+      <path d="M560 360 q2-16 8-26M570 360 q4-14 14-20"/>
+      <path d="M830 352 q2-16 8-26M840 352 q4-14 14-20M850 352 q6-10 16-12"/>
     </g>
-    <g fill="none" stroke="#f1d2a6" stroke-width="2" stroke-linecap="round" opacity=".6"><path d="M90 340 q40-8 90-6M420 336 q40-8 90-6M640 340 q40-8 90-6"/></g>
-    <g stroke="#7a3219" stroke-width="2" opacity=".4" fill="none"><path d="M120 394 q80-14 160 0M520 386 q70-12 140 0"/></g>
+    <g stroke="#6e2b15" stroke-width="2" opacity=".35" fill="none"><path d="M240 396 q80-14 160 0M600 390 q70-12 140 0"/></g>
   </svg>
 </header>
 
 <main class="wrap">
-<div class="note"><p>Ek kyk na alles wat jy in die huis doen vir kersfees. Dis awesome. Dit lyk dalk of dit my nie phase nie. Maar dis awesome. Ek geniet dit. Ek like dat jy dit geniet en Malan gaan n super memorable childhood he.</p><span>Eugene</span></div>
+<div class="note"><p>Die Here is goed. Ek sien dit elke keer as ek na jou kyk. Geminid Meteor Shower being vanaand.</p><span>Eugene</span></div>
+
+<div class="card" style="display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,color-mix(in srgb,var(--sky1) 40%,var(--card)),var(--card))">
+  <span style="font-size:34px;line-height:1" aria-hidden="true">🎂</span>
+  <div><h2 style="margin:0 0 2px">Vandag</h2><p style="margin:0">Vandag verjaar Esel 🎉 Baie geluk vir haar, en 'n mooi dag vir julle almal.</p></div>
+</div>
 
 <div class="grid">
 <section>
   <div class="card o1">
     <h2>Today's weather</h2>
     <div class="today">
-      <div><b>33–37° / 13–18°</b><span>high / tonight's low</span></div>
-      <div><b>20–40</b><span>wind, km/h, gusty afternoon</span></div>
-      <div><b>Early only</b><span>a shower before 6 am</span></div>
+      <div><b>32–33° / 16–20°</b><span>high / tonight's low</span></div>
+      <div><b>10–20</b><span>wind, km/h, south-westerly</span></div>
+      <div><b>0%</b><span>no rain, very dry air</span></div>
       <div><b>05:31 · 19:26</b><span>sunrise · sunset</span></div>
     </div>
-    <p style="margin:10px 0 0">Last night's storm clouds are moving off: a passing shower is possible before about 6, then it turns mainly sunny and sunny from 9. The westerly wind picks up through the morning and blows hardest this afternoon, around 40 km/h from the west-southwest, with the temperature at 33 to 37°. Tonight the wind eases, the sky clears and it cools right down to the mid-teens.</p>
+    <p style="margin:10px 0 0">A clear, fresh start at about 14°, the coolest dawn of the week. Then it is sunny all day and warms steadily, reaching 32 to 33° between about 3 and 5 this afternoon, with a light south-westerly breeze and very dry air. The evening stays warm and clear (still about 25° at 9), and it cools to somewhere between 16 and 20° by dawn.</p>
   </div>
 
   <div class="card week o1">
     <h2>This week</h2>
     <ul class="wk">
-      <li><b>Sondag</b><span>Esel verjaar 🎂</span></li>
       <li><b>Dinsdag</b><span>Johan verjaar 🎂</span></li>
     </ul>
   </div>
@@ -192,74 +195,72 @@ summary:focus-visible{outline:2px solid var(--accent);border-radius:8px}
     <p class="small" style="margin-top:-4px">Tap a day. The first three open into parts of the day; after that only the broad picture is reliable.</p>
 
     <details open>
-      <summary><span class="d">Sat<small>12 Dec</small></span><span class="ic" title="Sunny and windy"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="5" fill="#f2a43a"/><path d="M3 17h13a2.5 2.5 0 1 0-2.5-2.5M3 20.5h16a2 2 0 1 1-2 2" stroke="#9aa3ad" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span><span><span class="t">33–37° <i>/ 13–18°</i></span><div class="bar" style="width:88%"></div></span><span class="rain">10%</span></summary>
+      <summary><span class="d">Sun<small>13 Dec</small></span><span class="ic" title="Sunny"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/><g stroke="#f2a43a" stroke-width="2"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g></svg></span><span><span class="t">32–33° <i>/ 16–20°</i></span><div class="bar" style="width:78%"></div></span><span class="rain">0%</span></summary>
       <div class="parts">
-        <div class="p"><b>Early hours</b><span>Clouds from last night's storm moving off; a brief shower possible around 5 (about 0.1 mm), fairly humid (about 64%), almost calm</span><span class="t">~24°</span></div>
-        <div class="p"><b>Morning</b><span>Mainly sunny, then sunny from about 9; the WNW wind picks up to around 20 km/h</span><span class="t">24–33°</span></div>
-        <div class="p"><b>Afternoon</b><span>Sunny and hot; windy, WSW around 40 km/h with gusts, so expect some dust</span><span class="t">33–37°</span></div>
-        <div class="p"><b>Evening &amp; night</b><span>Clear; the wind turns SSW and eases to about 20 km/h, cooling fast after sunset</span><span class="t">→ 13–18°</span></div>
+        <div class="p"><b>Early hours</b><span>Clear and fresh, a light SW breeze around 10 km/h, fairly humid for once (about 69%)</span><span class="t">~14°</span></div>
+        <div class="p"><b>Morning</b><span>Sunny, warming quickly after 8</span><span class="t">16–26°</span></div>
+        <div class="p"><b>Afternoon</b><span>Sunny and hot, warmest from about 3 to 5; light SW breeze, very dry</span><span class="t">29–33°</span></div>
+        <div class="p"><b>Evening &amp; night</b><span>Clear and warm into the evening, then cooling slowly; a light southerly breeze</span><span class="t">31° → 16–20°</span></div>
       </div>
     </details>
     <details>
-      <summary><span class="d">Sun<small>13 Dec</small></span><span class="ic" title="Sunny"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/><g stroke="#f2a43a" stroke-width="2"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g></svg></span><span><span class="t">33° <i>/ 13–16°</i></span><div class="bar" style="width:74%"></div></span><span class="rain">0%</span></summary>
-      <div class="parts">
-        <div class="p"><b>Early hours</b><span>Clear and cooling steadily: the freshest dawn of the week</span><span class="t">21–13°</span></div>
-        <div class="p"><b>Morning</b><span>Sunny, light SW breeze around 15 km/h</span><span class="t">13–27°</span></div>
-        <div class="p"><b>Afternoon</b><span>Sunny and very dry (humidity about 13%), SW wind 15–20 km/h, gusts to about 23</span><span class="t">29–33°</span></div>
-        <div class="p"><b>Evening &amp; night</b><span>Clear; a southerly wind freshens to about 15–30 km/h overnight</span><span class="t">→ 16°</span></div>
-      </div>
-    </details>
-    <details>
-      <summary><span class="d">Mon<small>14 Dec</small></span><span class="ic" title="Sunny"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">36° <i>/ 16–17°</i></span><div class="bar" style="width:82%"></div></span><span class="rain">0%</span></summary>
+      <summary><span class="d">Mon<small>14 Dec</small></span><span class="ic" title="Sunny"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">35–36° <i>/ 17–21°</i></span><div class="bar" style="width:86%"></div></span><span class="rain">0%</span></summary>
       <div class="parts">
         <div class="p"><b>Early hours</b><span>Clear and quiet</span><span class="t">20–16°</span></div>
-        <div class="p"><b>Morning</b><span>Sunny, light easterly breeze around 10 km/h</span><span class="t">16–31°</span></div>
-        <div class="p"><b>Afternoon</b><span>Sunny and hot, light SSW breeze around 10 km/h</span><span class="t">33–36°</span></div>
-        <div class="p"><b>Evening &amp; night</b><span>Clear and calm</span><span class="t">→ 17°</span></div>
+        <div class="p"><b>Morning</b><span>Sunny, an easterly breeze picking up toward midday</span><span class="t">19–31°</span></div>
+        <div class="p"><b>Afternoon</b><span>Sunny and hot, E wind about 17 km/h with gusts near 26, extremely dry (humidity about 9%)</span><span class="t">33–36°</span></div>
+        <div class="p"><b>Evening &amp; night</b><span>Clear, a light southerly breeze around 9 km/h</span><span class="t">35° → 17–21°</span></div>
       </div>
     </details>
-    <details><summary><span class="d">Tue<small>15 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">38–39° <i>/ 20°</i></span><div class="bar" style="width:90%"></div></span><span class="rain">0%</span></summary><p class="broad">Sunny and hot, clear night.</p></details>
-    <details><summary><span class="d">Wed<small>16 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="#f2a43a"/><path d="M7 18h11a3.5 3.5 0 0 0-1-7 4.5 4.5 0 0 0-8 2 2.5 2.5 0 0 0-2 5z" fill="#b7bfca"/></svg></span><span><span class="t">38–41° <i>/ 21°</i></span><div class="bar" style="width:97%"></div></span><span class="rain">40%</span></summary><p class="broad">Very hot for the public holiday, with a chance of a shower later (about 1 mm).</p></details>
-    <details><summary><span class="d">Thu<small>17 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="#f2a43a"/><path d="M7 18h11a3.5 3.5 0 0 0-1-7 4.5 4.5 0 0 0-8 2 2.5 2.5 0 0 0-2 5z" fill="#b7bfca"/></svg></span><span><span class="t">38–39° <i>/ 19–25°</i></span><div class="bar" style="width:92%"></div></span><span class="rain">20%</span></summary><p class="broad">Mainly sunny and hot, partly cloudy at night. The sources differ a lot on how warm the night stays.</p></details>
-    <details><summary><span class="d">Fri<small>18 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="#f2a43a"/><path d="M7 18h11a3.5 3.5 0 0 0-1-7 4.5 4.5 0 0 0-8 2 2.5 2.5 0 0 0-2 5z" fill="#b7bfca"/></svg></span><span><span class="t">35–38° <i>/ 18°</i></span><div class="bar" style="width:88%"></div></span><span class="rain">20%</span></summary><p class="broad">Mainly sunny, a fresh southerly wind at night.</p></details>
-    <details><summary><span class="d">Sat<small>19 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="#f2a43a"/><path d="M7 18h11a3.5 3.5 0 0 0-1-7 4.5 4.5 0 0 0-8 2 2.5 2.5 0 0 0-2 5z" fill="#b7bfca"/></svg></span><span><span class="t">35–37° <i>/ 17–19°</i></span><div class="bar" style="width:86%"></div></span><span class="rain">10%</span></summary><p class="broad">Mainly sunny, lighter wind. Low confidence.</p></details>
-    <details><summary><span class="d">Sun<small>20 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">35–37° <i>/ 18°</i></span><div class="bar" style="width:86%"></div></span><span class="rain">0%</span></summary><p class="broad">Mainly sunny and hot. Low confidence.</p></details>
-    <details><summary><span class="d">Mon<small>21 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">34–38° <i>/ 18–19°</i></span><div class="bar" style="width:88%"></div></span><span class="rain">10%</span></summary><p class="broad">Mainly sunny, the longest day of the year. Low confidence.</p></details>
-    <p class="small" style="margin:10px 0 0">Forecast from The Weather Network (hourly and 14-day, updated this morning) and Weather-forecast.com (issued 01:00 today), checked Saturday 12 December at 04:55. WeatherBug's forecast was two days old this morning, so it was left out. Where sources disagree by more than 2°, the range is shown.</p>
+    <details>
+      <summary><span class="d">Tue<small>15 Dec</small></span><span class="ic" title="Sunny"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">38–39° <i>/ 20–25°</i></span><div class="bar" style="width:93%"></div></span><span class="rain">0%</span></summary>
+      <div class="parts">
+        <div class="p"><b>Early hours</b><span>Clear and mild</span><span class="t">24–17°</span></div>
+        <div class="p"><b>Morning</b><span>Sunny and heating up fast, almost still</span><span class="t">21–34°</span></div>
+        <div class="p"><b>Afternoon</b><span>Sunny and very hot, light breeze only</span><span class="t">36–39°</span></div>
+        <div class="p"><b>Evening &amp; night</b><span>Clear and warm, staying near 30° until about 9</span><span class="t">37° → 20–25°</span></div>
+      </div>
+    </details>
+    <details><summary><span class="d">Wed<small>16 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="#f2a43a"/><path d="M7 18h11a3.5 3.5 0 0 0-1-7 4.5 4.5 0 0 0-8 2 2.5 2.5 0 0 0-2 5z" fill="#b7bfca"/></svg></span><span><span class="t">40–41° <i>/ 20–25°</i></span><div class="bar" style="width:98%"></div></span><span class="rain">20–40%</span></summary><p class="broad">The hottest day of the week, for the public holiday. Clouds may build in the evening with a small chance of a light shower (under 1 mm).</p></details>
+    <details><summary><span class="d">Thu<small>17 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="#f2a43a"/><path d="M7 18h11a3.5 3.5 0 0 0-1-7 4.5 4.5 0 0 0-8 2 2.5 2.5 0 0 0-2 5z" fill="#b7bfca"/></svg></span><span><span class="t">38–39° <i>/ 19–26°</i></span><div class="bar" style="width:93%"></div></span><span class="rain">10–30%</span></summary><p class="broad">Mainly sunny and hot, some cloud later. The sources differ on how warm the night stays.</p></details>
+    <details><summary><span class="d">Fri<small>18 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">36–39° <i>/ 18–24°</i></span><div class="bar" style="width:91%"></div></span><span class="rain">10%</span></summary><p class="broad">Mainly sunny and hot, partly cloudy at night.</p></details>
+    <details><summary><span class="d">Sat<small>19 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">37–39° <i>/ 18–24°</i></span><div class="bar" style="width:91%"></div></span><span class="rain">10%</span></summary><p class="broad">Mainly sunny, a little afternoon cloud.</p></details>
+    <details><summary><span class="d">Sun<small>20 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">35–37° <i>/ 18–23°</i></span><div class="bar" style="width:87%"></div></span><span class="rain">0%</span></summary><p class="broad">Mainly sunny. Low confidence.</p></details>
+    <details><summary><span class="d">Mon<small>21 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">37–38° <i>/ 19–24°</i></span><div class="bar" style="width:90%"></div></span><span class="rain">0%</span></summary><p class="broad">Sunny, the longest day of the year. Low confidence.</p></details>
+    <details><summary><span class="d">Tue<small>22 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">39° <i>/ 19°</i></span><div class="bar" style="width:93%"></div></span><span class="rain">0%</span></summary><p class="broad">Mainly sunny and hot (one source only). Low confidence.</p></details>
+    <p class="small" style="margin:10px 0 0">Forecast from The Weather Network (hourly and 14-day, updated this morning) and Yr (updated 03:19 today), with the Met Office as a cross-check, checked Sunday 13 December at 04:45. Weather-forecast.com and WeatherBug were out of date this morning, so they were left out. Where sources disagree by more than 2°, the range is shown.</p>
   </div>
 
   <div class="card o6">
     <h2>Ideas for Malan</h2>
     <ul class="ideas">
-      <li><b>Catch the wind</b>Tie a long strip of an old tea towel or ribbon to a wooden spoon and take it outside while the morning breeze is still gentle. Run with it, stand still with it, and watch it fly. "Where is the wind going?" makes a lovely question to point and answer together.</li>
-      <li><b>Farm or river?</b>Two boxes, one for the farm and one for the river. He decides where each toy animal lives, making its sound as it lands: sheep and chickens to the farm, crocodiles and hippos to the river. A hippo on the farm is allowed, and very funny.</li>
-      <li><b>Little braai helper</b>A bowl of water on a towel on the floor, a few baby potatoes and a soft brush: he scrubs, you dry. If he digs in his heels, offer two choices ("the brush or the sponge?") instead of a yes or no. At just over two, having a say is half the fun.</li>
+      <li><b>Who-who is hiding?</b>Two toilet rolls taped side by side make owl binoculars. Look for today's owl in a picture book or on the bird card, then take turns hiding a soft toy under a cushion: "Hoo-hoo, who is hiding?" At two, little copying games like this are where new words pop out.</li>
+      <li><b>Frozen hippo rescue</b>Pop a few big plastic animals into an ice-cream tub of water and freeze it this morning. After his nap, tip the block into a basin in the shade with a jug of warm water, a squeeze bottle and a wooden spoon, and let him set the animals free. A cool, splashy job for a 33° afternoon.</li>
+      <li><b>Tractor tracks</b>A long strip of paper on the stoep, a plate of washable paint, and his toy tractors and motorbikes: dip the wheels and drive. Every vehicle leaves a different track. When it is time to stop, the tractors can "drive to the car wash" (a wet cloth), so finishing becomes part of the game instead of a fight.</li>
     </ul>
   </div>
 
   <div class="card o7">
-    <h2>Song of the day</h2>
-    <p style="margin:0 0 4px"><b>"That's What Friends Are For"</b>, Dionne Warwick &amp; Friends (1985)</p>
-    <p style="margin:0 0 10px">Dionne Warwick turns 86 today, and this is her warmest 80s moment: a Burt Bacharach and Carole Bayer Sager song she shared with Elton John, Gladys Knight and Stevie Wonder. It spent four weeks at number one in America and won the Grammy for Song of the Year. A good one for a Saturday with the people you love.</p>
-    <div class="btns"><a class="sbtn copy" href="https://www.youtube.com/results?search_query=Dionne+Warwick+That%27s+What+Friends+Are+For">YouTube</a><a class="sbtn wa" href="https://open.spotify.com/search/Dionne%20Warwick%20That%27s%20What%20Friends%20Are%20For">Spotify</a></div>
-    <a class="more" href="https://en.wikipedia.org/wiki/That%27s_What_Friends_Are_For">Read more on Wikipedia →</a>
-  </div>
-
-  <div class="card o10">
-    <h2>A moment for you</h2>
-    <p style="margin:0">Tonight the wind drops and the air cools to the mid-teens, the freshest evening in a while. Open the windows wide, pour something cold, and give yourself half an hour on the stoep with the first chapter of a new book while the sky turns pink.</p>
+    <h2>Born on this day, 13 December</h2>
+    <ul class="bday">
+      <li><b>Dick Van Dyke</b><span class="age">101</span><span class="w">Bert the chimney sweep in <i>Mary Poppins</i>, Caractacus Potts in <i>Chitty Chitty Bang Bang</i>, and Rob Petrie on <i>The Dick Van Dyke Show</i>. Still dancing past 100.</span><a class="more" href="https://en.wikipedia.org/wiki/Dick_Van_Dyke">Read more on Wikipedia →</a></li>
+      <li><b>Randy Owen</b><span class="age">77</span><span class="w">Lead singer of Alabama, the 80s country band behind "Feels So Right", "Mountain Music" and "Dixieland Delight".</span><a class="more" href="https://en.wikipedia.org/wiki/Randy_Owen">Read more on Wikipedia →</a></li>
+      <li><b>Steve Buscemi</b><span class="age">69</span><span class="w"><i>Fargo</i>, <i>Armageddon</i>, the drunk best man in <i>The Wedding Singer</i>, and the voice of Randall in <i>Monsters, Inc.</i></span><a class="more" href="https://en.wikipedia.org/wiki/Steve_Buscemi">Read more on Wikipedia →</a></li>
+      <li><b>Jamie Foxx</b><span class="age">59</span><span class="w">Won the Oscar for playing Ray Charles in <i>Ray</i>; also <i>Django Unchained</i> and the voice of Joe in Pixar's <i>Soul</i>.</span><a class="more" href="https://en.wikipedia.org/wiki/Jamie_Foxx">Read more on Wikipedia →</a></li>
+      <li><b>Taylor Swift</b><span class="age">37</span><span class="w">Started out as a teenage country singer with "Tim McGraw" and "Love Story" before becoming the world's biggest pop star.</span><a class="more" href="https://en.wikipedia.org/wiki/Taylor_Swift">Read more on Wikipedia →</a></li>
+    </ul>
   </div>
 
   <div class="card good o12">
     <h2>Good news</h2>
-    <h3 style="font-family:Fraunces,Georgia,serif;font-size:20px;margin:0 0 6px;line-height:1.2">Four new cheetah cubs step into the sunshine</h3>
-    <p style="margin:0 0 8px">At Garden Route Game Lodge near Albertinia in the Western Cape, a cheetah mother has brought four cubs, about four weeks old, out into the open for the first time. They are the reserve's tenth litter, which means 30 cheetah cubs have now been born there in almost twenty years. In 2007 the lodge became the first place in the Western Cape to let cheetahs roam free, and some of its cheetahs have since moved on to start new families elsewhere, including Madikwe in the North West.</p>
-    <p class="small" style="margin:0">Getaway, 7 December 2026 · <a class="more" href="https://www.getaway.co.za/news/four-new-cheetah-cubs-bring-western-cape-conservation-success-to-30/">Read the full story →</a></p>
+    <h3 style="font-family:Fraunces,Georgia,serif;font-size:20px;margin:0 0 6px;line-height:1.2">Sei whales make a big comeback</h3>
+    <p style="margin:0 0 8px">One of the fastest and most elusive of the great whales is doing far better than anyone hoped. The IUCN, which keeps the world's Red List of threatened species, now counts about 45,000 adult sei whales, roughly three times as many as in the mid-1970s. Protection from hunting, which began in the 1970s, gave them room to recover, and the species has moved a step down the list, from Endangered to Vulnerable. Sei whales roam open oceans all over the world, including the deep waters off South Africa.</p>
+    <p class="small" style="margin:0">Baird Maritime (Reuters), 3 December 2026 · <a class="more" href="https://www.bairdmaritime.com/work-boat-world/research-environment-training/population-of-one-of-the-worlds-most-elusive-whales-triple-following-protections">Read the full story →</a></p>
   </div>
 
   <div class="card prayer o13">
     <h2>'n Gebed vir vandag</h2>
-    <p>Here, dankie vir die môre en vir die wind wat vandag oor die Kalahari waai. Soos die wind die stof wegvee, vee ook die bekommernisse uit ons harte weg. Gee ons koelte in die hitte en rus in die koel aand wat kom. Seën ons huis, ons tafel en almal vir wie ons lief is, en laat ons U nabyheid voel in elke briesie. Amen.</p>
+    <p>Here, dankie vir hierdie Sondagmôre en vir die son wat so getrou oor die Kalahari opkom. U is goed, en ons sien U goedheid in die mense wat U langs ons geplaas het. Wanneer ons vanaand na die sterre opkyk, herinner ons dat U elkeen by die naam ken, en ons ook. Gee ons koelte in die hitte en rus vir ons harte, en seën ons huis met vrede en lag. Amen.</p>
   </div>
 </section>
 
@@ -267,54 +268,60 @@ summary:focus-visible{outline:2px solid var(--accent);border-radius:8px}
   <div class="card o3">
     <h2>What to wear today</h2>
     <ul class="wear">
-      <li><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z" fill="#f2c99a" stroke="#a8673a"/></svg><span>Light, loose cotton: it climbs to 33–37° this afternoon.</span></li>
-      <li><svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="10" ry="3" fill="#d9b27c"/><path d="M7 15a5 5 0 0 1 10 0z" fill="#c4955c"/><path d="M5 16q3 5 7 2" stroke="#8a5a34" fill="none"/></svg><span>A hat that stays put, or hair tied back: gusts near 40 km/h this afternoon.</span></li>
-      <li><svg viewBox="0 0 24 24"><circle cx="7" cy="13" r="4" fill="#4a4a4a"/><circle cx="17" cy="13" r="4" fill="#4a4a4a"/><path d="M11 13h2M3 12l-1-3M21 12l1-3" stroke="#4a4a4a" stroke-width="1.6"/></svg><span>Sunglasses and sunscreen: bright sun all day, and the wind carries dust.</span></li>
-      <li><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="3" fill="#9cc7e6"/><rect x="9" y="2" width="6" height="3" rx="1" fill="#5d8fbf"/></svg><span>Water and lip balm: a hot, dry wind dries you out quickly.</span></li>
-      <li><svg viewBox="0 0 24 24"><path d="M7 3h10l3 5-3 2v11H7V10L4 8z" fill="#c9b6d8" stroke="#7d6790"/><path d="M12 6v15" stroke="#7d6790"/></svg><span>A cardigan for tonight: it cools to the mid-teens after dark.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z" fill="#f2c99a" stroke="#a8673a"/></svg><span>Light, loose cotton: 14° at dawn, 33° by late afternoon.</span></li>
+      <li><svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="10" ry="3" fill="#d9b27c"/><path d="M7 15a5 5 0 0 1 10 0z" fill="#c4955c"/><path d="M5 16q3 5 7 2" stroke="#8a5a34" fill="none"/></svg><span>A wide-brimmed hat: not a cloud in the sky all day.</span></li>
+      <li><svg viewBox="0 0 24 24"><circle cx="7" cy="13" r="4" fill="#4a4a4a"/><circle cx="17" cy="13" r="4" fill="#4a4a4a"/><path d="M11 13h2M3 12l-1-3M21 12l1-3" stroke="#4a4a4a" stroke-width="1.6"/></svg><span>Sunscreen and sunglasses: the mid-December sun is at its strongest.</span></li>
+      <li><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="3" fill="#9cc7e6"/><rect x="9" y="2" width="6" height="3" rx="1" fill="#5d8fbf"/></svg><span>Water and lip balm: the air turns very dry this afternoon.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V11l6-5 6 5v9" fill="#f6dfc0" stroke="#a8673a" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="#e6b98c" stroke="#a8673a"/></svg><span>No jersey needed tonight: it is still about 25° at 9.</span></li>
     </ul>
   </div>
 
-  <div class="card bird o4" data-wiki="Pale_chanting_goshawk" data-sci="Melierax canorus">
+  <div class="card bird o4" data-wiki="Spotted_eagle-owl" data-sci="Bubo africanus">
     <h2>Bird of the day</h2>
-    <svg class="pic" viewBox="0 0 320 170" role="img" aria-label="A pale grey chanting goshawk with long orange-red legs, perched upright on top of a wooden pole against a dusty sky" style="background:linear-gradient(180deg,#f3d9b8,#e6b98c)">
-      <path d="M0 140 Q160 126 320 140 V170 H0Z" fill="#c9683c"/>
-      <g fill="none" stroke="#d9ab7a" stroke-width="2" stroke-linecap="round"><path d="M30 150 q4-14 18-20M40 150 q6-12 20-14M250 146 q4-14 18-20M262 146 q6-12 20-14"/></g>
-      <rect x="150" y="112" width="20" height="58" fill="#6a4e3a"/>
-      <rect x="146" y="108" width="28" height="6" rx="2" fill="#5a4030"/>
-      <g transform="translate(160 20)">
-        <path d="M-10 66 l-8 28 l14-4 l10 4 l-6-28z" fill="#7f858c"/>
-        <g stroke="#f4f4f4" stroke-width="2"><path d="M-12 74 h16M-13 81 h16M-14 88 h16"/></g>
-        <ellipse cx="0" cy="40" rx="20" ry="32" fill="#b9bec5"/>
-        <path d="M-18 38 q-8 24 2 36 l18-6 q-4-22-20-30z" fill="#959ba3"/>
-        <g stroke="#9ea4ab" stroke-width="1.4"><path d="M-8 52 h18M-8 58 h18M-8 64 h18"/></g>
-        <circle cx="4" cy="4" r="15" fill="#c3c8ce"/>
-        <path d="M16 0 l14 5 l-13 6z" fill="#e2683a"/>
-        <path d="M25 4 l5 5 l-6 0z" fill="#2a2420"/>
-        <circle cx="10" cy="1" r="3" fill="#2a2420"/><circle cx="11" cy="0" r="1" fill="#fff"/>
-        <g stroke="#e2683a" stroke-width="5" stroke-linecap="round"><path d="M-6 70 v16M6 70 v16"/></g>
+    <svg class="pic" viewBox="0 0 320 170" role="img" aria-label="A grey-brown spotted eagle-owl with ear tufts and big yellow eyes, perched on a fence post at dusk" style="background:linear-gradient(180deg,#f1c79a,#e3a374)">
+      <path d="M0 146 Q160 132 320 146 V170 H0Z" fill="#b95a32"/>
+      <g stroke="#7a5a44" stroke-width="2"><path d="M0 120 H320" opacity=".6"/></g>
+      <rect x="148" y="112" width="24" height="58" fill="#6a4e3a"/>
+      <g transform="translate(160 64)">
+        <ellipse cx="0" cy="12" rx="30" ry="40" fill="#8f7b69"/>
+        <g fill="#f1e8dc" opacity=".85"><circle cx="-12" cy="10" r="3"/><circle cx="8" cy="16" r="3"/><circle cx="-4" cy="28" r="3"/><circle cx="14" cy="0" r="2.6"/><circle cx="-16" cy="-2" r="2.4"/><circle cx="2" cy="40" r="2.4"/></g>
+        <g stroke="#6d5a4a" stroke-width="1.6" opacity=".8"><path d="M-18 18 h36M-20 26 h40M-17 34 h34M-12 42 h24"/></g>
+        <circle cx="0" cy="-30" r="24" fill="#9c8775"/>
+        <path d="M-19 -46 l-6-18 l14 10z M19 -46 l6-18 l-14 10z" fill="#7d6a58"/>
+        <path d="M-20 -30 a20 17 0 0 0 40 0 a20 17 0 0 0 -40 0z" fill="#ebdfcf" opacity=".55"/>
+        <circle cx="-9" cy="-32" r="7.5" fill="#f4b81f"/><circle cx="9" cy="-32" r="7.5" fill="#f4b81f"/>
+        <circle cx="-9" cy="-32" r="3.6" fill="#1f1712"/><circle cx="9" cy="-32" r="3.6" fill="#1f1712"/>
+        <circle cx="-8" cy="-33.5" r="1.2" fill="#fff"/><circle cx="10" cy="-33.5" r="1.2" fill="#fff"/>
+        <path d="M-3 -24 l3 8 l3-8z" fill="#3a2e26"/>
+        <g stroke="#3a2e26" stroke-width="3" stroke-linecap="round"><path d="M-8 50 v6M8 50 v6"/></g>
       </g>
     </svg>
-    <figure class="photo" id="bphoto"><img alt="Photo of a pale chanting goshawk"><figcaption class="credit"></figcaption></figure>
-    <h3>Pale Chanting Goshawk <em>· Bleeksingvalk</em></h3>
-    <p>A tall, elegant grey hawk with a fine-barred belly, a bright orange-red base to its bill and long coral-red legs. It sits bolt upright on poles and dead branches, scanning the veld, and often hunts on foot, striding after lizards and insects. It is famous for following honey badgers and slender mongooses, snatching whatever they flush out. Its name comes from the melodious, piping "chant" the male sings from a high perch in the breeding season.</p>
+    <figure class="photo" id="bphoto"><img alt="Photo of a spotted eagle-owl"><figcaption class="credit"></figcaption></figure>
+    <h3>Spotted Eagle-Owl <em>· Gevlekte Ooruil</em></h3>
+    <p>Southern Africa's most common large owl: soft grey-brown, finely barred and freckled with white, with two feathery "ear" tufts and huge yellow eyes. It is surprisingly at home in towns, nesting on ledges, in big flower pots and even on the ground. At night it often waits near street lights to catch the beetles and moths drawn to them, and it eats mice and rats too. Listen for its soft "hoo-hooo": a pair often calls back and forth as a duet just after dark.</p>
     <div class="call" id="bcall"><b>Hear its call</b><audio controls preload="none"></audio><div class="credit"></div></div>
-    <p class="small" style="margin:0">Watch the telephone poles along the N10 toward Groblershoop and the N14 toward Olifantshoek: a pale grey hawk sitting tall on top is almost always this one.<br><a class="more" href="https://en.wikipedia.org/wiki/Pale_chanting_goshawk">Read more on Wikipedia →</a></p>
+    <p class="small" style="margin:0">At dusk, look along rooftops, fence posts and light poles in town, and the quieter roads near the river at Die Eiland. In headlights it sometimes sits right on the road, so drive slowly after dark.<br><a class="more" href="https://en.wikipedia.org/wiki/Spotted_eagle-owl">Read more on Wikipedia →</a></p>
   </div>
 
-  <div class="card o5" data-wiki="Boscia_albitrunca">
-    <h2>Nature note: the tree with the deepest roots</h2>
-    <svg class="pic" viewBox="0 0 320 130" role="img" aria-label="A shepherd's tree with a pale trunk and a round evergreen crown on red sand, its roots reaching far down through layers of earth" style="background:linear-gradient(180deg,#f2d6b2 0,#f2d6b2 45%,#c56a3e 45%,#9c4a2a 75%,#6e3a24 100%)">
-      <path d="M0 58 Q160 50 320 58 V60 H0Z" fill="#d9874f"/>
-      <path d="M156 58 q-2-18 2-30" stroke="#e6dfd2" stroke-width="9" fill="none" stroke-linecap="round"/>
-      <ellipse cx="158" cy="24" rx="52" ry="20" fill="#6f7f4a"/>
-      <ellipse cx="146" cy="18" rx="26" ry="10" fill="#7f9058"/>
-      <g stroke="#f4e6c8" stroke-width="1.6" fill="none" opacity=".85"><path d="M158 60 q-4 22 4 40 q-6 14 0 28"/><path d="M156 62 q-20 14-36 30"/><path d="M160 62 q24 12 40 26"/><path d="M160 96 q14 10 22 26"/></g>
-      <g stroke="#f7d9a8" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M20 30 h30M240 36 h40M260 20 h24"/></g>
+  <div class="card o5" data-wiki="Cape_ground_squirrel">
+    <h2>Nature note: a squirrel with its own parasol</h2>
+    <svg class="pic" viewBox="0 0 320 130" role="img" aria-label="A Cape ground squirrel standing on red sand under a blazing sun, holding its big bushy tail over its back like a parasol" style="background:linear-gradient(180deg,#f7d8ad,#f0bb84)">
+      <circle cx="270" cy="30" r="18" fill="#fff0c8"/>
+      <path d="M0 100 Q160 90 320 100 V130 H0Z" fill="#cf7342"/>
+      <g transform="translate(160 100)">
+        <path d="M14 -4 q40-60 0-86 q-36-14 -40 12 q20-8 28 8 q12 26 -4 62z" fill="#cdb08b"/>
+        <path d="M14 -4 q34-56 0-80" fill="none" stroke="#f3e8d6" stroke-width="2.4" opacity=".8"/>
+        <ellipse cx="-6" cy="-12" rx="24" ry="14" fill="#a97f55"/>
+        <path d="M-28 -14 h38" stroke="#f3eadc" stroke-width="3" opacity=".9"/>
+        <circle cx="-30" cy="-20" r="10" fill="#b08860"/>
+        <circle cx="-34" cy="-23" r="2.2" fill="#1f1712"/>
+        <path d="M-32 -29 l-1-6 l4 4z" fill="#9a7550"/>
+        <path d="M-18 0 v6M4 0 v6" stroke="#7a5638" stroke-width="3" stroke-linecap="round"/>
+      </g>
     </svg>
-    <figure class="photo"><img alt="Photo of a shepherd's tree"><figcaption class="credit"></figcaption></figure>
-    <p style="margin:0">On a hot, windy Kalahari day, the deepest shade on the dunes often belongs to the shepherd's tree, the witgat, with its pale whitish trunk and dense evergreen crown. Its secret is underground: one of these trees in the central Kalahari had roots found at about 68 metres down, among the deepest roots ever recorded. That is how it stays green through the driest months, which is why antelope, birds and farmers' sheep all gather under it in the heat of the afternoon.</p>
-    <a class="more" href="https://en.wikipedia.org/wiki/Boscia_albitrunca">Read more on Wikipedia →</a>
+    <figure class="photo"><img alt="Photo of a Cape ground squirrel"><figcaption class="credit"></figcaption></figure>
+    <p style="margin:0">On a hot, cloudless afternoon like today, watch for the Cape ground squirrel, the waaierstert-grondeekhoring, out on the open sand. It has a clever trick: it flicks its big, flat, bushy tail up over its back and holds it there like a parasol, making its own patch of shade so it can keep feeding in the heat. These squirrels live in busy colonies in burrows, sometimes sharing them with meerkats and yellow mongooses, and they get most of the water they need from the roots, seeds and bulbs they eat.</p>
+    <a class="more" href="https://en.wikipedia.org/wiki/Cape_ground_squirrel">Read more on Wikipedia →</a>
   </div>
 
   <div class="card o8">
@@ -322,27 +329,32 @@ summary:focus-visible{outline:2px solid var(--accent);border-radius:8px}
     <div class="sky">
       <div><b>05:31</b><span class="small">sunrise</span></div>
       <div><b>19:26</b><span class="small">sunset</span></div>
-      <div><b>Slim crescent</b><span class="small">sets 22:16</span></div>
-      <div><b>Saturn</b><span class="small">high in the north-west after dark</span></div>
+      <div><b>Crescent</b><span class="small">about a fifth lit, sets 22:50</span></div>
+      <div><b>Geminids</b><span class="small">meteor shower peaks tonight</span></div>
     </div>
-    <p style="margin:0">After sunset, look west for a slim young crescent moon, about a tenth lit, sliding down toward the horizon until it sets at 22:16. Saturn is the steady, creamy "star" high in the north-west. With the moon gone and the wind dropping, the sky will be dark and clear: the Geminid meteor shower peaks tomorrow night, so a few early shooting stars are possible after midnight, low in the north-east. Up before dawn? Venus shines low in the east, with Jupiter and Mars high in the north.</p>
-    <a class="more" href="https://en.wikipedia.org/wiki/Saturn">Read more on Wikipedia →</a>
+    <p style="margin:0">Tonight is the peak of the Geminid meteor shower, one of the best of the year. After sunset a thin crescent moon hangs in the west and sets at 22:50, leaving the sky properly dark. The shower's home point rises in the north-east at about 22:00 and is highest, low in the north, around 02:30, so the hours after midnight are best; from here it sits low, so expect a shooting star every few minutes rather than a storm. Saturn is the steady creamy "star" high in the north-west after dark, and Jupiter and Mars rise in the north-east after midnight.</p>
+    <a class="more" href="https://en.wikipedia.org/wiki/Geminids">Read more on Wikipedia →</a>
   </div>
 
   <div class="card o9">
-    <h2>Your next read</h2>
+    <h2>Something to watch</h2>
     <div class="book">
-      <svg viewBox="0 0 64 90" role="img" aria-label="A deep green book with an old gold-edged manuscript and a crescent moon"><rect x="2" y="2" width="60" height="86" rx="4" fill="#1f3a33"/><rect x="14" y="30" width="36" height="40" rx="2" fill="#efe3c6"/><rect x="14" y="30" width="36" height="40" rx="2" fill="none" stroke="#c9a24a" stroke-width="2"/><g stroke="#8a7a5a" stroke-width="1.2"><path d="M19 40h26M19 46h26M19 52h20M19 58h24"/></g><path d="M44 10 a8 8 0 1 0 6 14 a6 6 0 1 1 -6 -14z" fill="#e8d9a8"/><rect x="8" y="76" width="48" height="3" rx="1.5" fill="#c9a24a"/></svg>
-      <div><p style="margin:0"><b><i>A Discovery of Witches</i></b>, Deborah Harkness (2011). Diana Bishop is a historian and a witch who has turned her back on magic, until she calls up a long-lost alchemical manuscript in Oxford's Bodleian Library. Suddenly witches, daemons and vampires are watching her, among them the ancient, brooding vampire Matthew Clairmont. Old libraries, secrets and a slow-burning romance: for the part of you that loved Elizabeth Kostova and Anne Rice. It is the first of a trilogy, and there is a TV series too.</p>
-      <a class="more" href="https://en.wikipedia.org/wiki/A_Discovery_of_Witches">Read more on Wikipedia →</a></div>
+      <svg viewBox="0 0 64 90" role="img" aria-label="A night-blue poster with an open umbrella floating above chimney tops"><rect x="2" y="2" width="60" height="86" rx="4" fill="#24324f"/><g fill="#f3e3b5"><circle cx="14" cy="14" r="1.2"/><circle cx="48" cy="10" r="1"/><circle cx="54" cy="24" r="1.2"/><circle cx="20" cy="30" r="1"/></g><path d="M16 40 a16 12 0 0 1 32 0z" fill="#c9443a"/><path d="M32 40 v20 q0 4 4 4" stroke="#e9d9b4" stroke-width="2" fill="none"/><path d="M2 74 h12 v-8 h6 v8 h10 v-12 h6 v12 h8 v-6 h6 v6 h12 v14 H2z" fill="#121a2c"/></svg>
+      <div><p style="margin:0"><b><i>Mary Poppins</i></b> (1964), on Disney+. For Dick Van Dyke's 101st birthday: the practically perfect nanny, the chalk-pavement outing and "Step in Time" across the London rooftops. Trivia: Van Dyke also played the ancient bank chairman, Mr Dawes Senior, under heavy make-up, credited as "Navckid Keyd". Julie Andrews won the Best Actress Oscar for her very first film, one of the movie's five Oscars. And in <i>Mary Poppins Returns</i> (2018), Van Dyke came back as Dawes Junior and danced on a desk at 92.</p>
+      <a class="more" href="https://en.wikipedia.org/wiki/Mary_Poppins_(film)">Read more on Wikipedia →</a></div>
     </div>
+  </div>
+
+  <div class="card o10">
+    <h2>A moment for you</h2>
+    <p style="margin:0">The evening stays warm and the moon sets before 23:00, so tonight is made for sitting outside. Take a blanket and something cold to sip onto the lawn, lie back, and give the sky a quiet quarter of an hour. No phone, no plan, just stars.</p>
   </div>
 
   <div class="card supper o11">
     <h2>Supper idea</h2>
-    <h3 style="font-family:Fraunces,Georgia,serif;font-size:20px;margin:0 0 6px;line-height:1.2">Lamb and apricot sosaties with yellow rice</h3>
-    <p style="margin:0 0 8px">A breezy Saturday with a cool evening is made for the braai, and these are a proper Cape classic. Cube a deboned leg of lamb this morning and leave it in a gently spiced marinade of fried onion, garlic, mild curry powder, apricot jam, a splash of vinegar and bay leaves, then thread onto skewers with dried apricots and red onion and braai over medium coals. Serve with yellow rice (turmeric, a cinnamon stick and raisins) and a cucumber and mint salad.</p>
-    <p class="small" style="margin:0">Make the rice and salad while the fire burns down · If the wind is still strong at supper time, a hot griddle pan works just as well · Chicken thighs stretch it easily for visitors</p>
+    <h3 style="font-family:Fraunces,Georgia,serif;font-size:20px;margin:0 0 6px;line-height:1.2">Braai-pan paella with chicken, chorizo and prawns</h3>
+    <p style="margin:0 0 8px">A hot Sunday with a warm, starry evening is perfect for cooking outside, and a big paella is a feast that looks impressive and keeps the kitchen cool. Brown chicken thighs and sliced mild chorizo in your widest pan over the coals, add onion, garlic, peppers, sweet smoked paprika and a pinch of saffron or turmeric, then stir in paella or risotto rice and hot chicken stock and leave it alone to simmer. Tuck in prawns and peas for the last ten minutes, and serve with lemon wedges and a crunchy green salad.</p>
+    <p class="small" style="margin:0">Chop everything in the morning while it is cool · No stirring once the stock is in, so a golden crust forms underneath · More rice, stock and thighs stretch it easily for visitors</p>
   </div>
 </section>
 </div>
@@ -368,7 +380,7 @@ summary:focus-visible{outline:2px solid var(--accent);border-radius:8px}
   <textarea class="msg" id="smsg" aria-label="Message to share"></textarea>
   <div class="sbtns"><button type="button" class="sbtn copy" id="scopy">Copy</button><a class="sbtn wa" id="swa" href="https://wa.me/">Send on WhatsApp</a><span class="sdone" id="sdone" aria-live="polite"></span></div>
 </div>
-<script type="application/json" id="share-data">{"title": "🌅 *Môre uit Upington* · Saterdag 12 Desember", "items": [{"id": "weather", "label": "Today's weather", "on": true, "text": "🌬️ *Weather in Upington today*\nSunny and hot, 33 to 37°, with a strong west-southwest wind this afternoon (around 40 km/h). Clear tonight and properly cool, down to about 13 to 18°."}, {"id": "days", "label": "The next few days", "text": "📅 *The next few days*\nSun: sunny and pleasant, 33°, a fresh start of about 13°.\nMon: sunny, 36°.\nTue: sunny and hot, 38 to 39°."}, {"id": "wear", "label": "What to wear", "text": "👒 *What to wear*\nLight cotton, a hat that stays put in the wind, sunglasses and sunscreen, and a cardigan for the cool evening."}, {"id": "bird", "label": "Bird of the day", "text": "🦅 *Bird of the day: Pale Chanting Goshawk (Bleeksingvalk)*\nA tall grey hawk with long coral-red legs that sits upright on roadside poles. It is famous for following honey badgers to catch whatever they flush out."}, {"id": "nature", "label": "Nature note", "text": "🌳 *Did you know?*\nThe shepherd's tree (witgat) has some of the deepest roots ever found: about 68 metres down in the Kalahari. That is how it stays green and shady through the driest months."}, {"id": "good", "label": "Good news", "text": "🐆 *Good news*\nFour cheetah cubs have stepped into the open for the first time at Garden Route Game Lodge in the Western Cape. They bring the number of cubs born there in almost twenty years to 30.\nhttps://www.getaway.co.za/news/four-new-cheetah-cubs-bring-western-cape-conservation-success-to-30/"}, {"id": "malan", "label": "Toddler idea", "text": "🧒 *Toddler idea for a windy day*\nTie a strip of an old tea towel to a wooden spoon and take it outside: run with it, stand still, and watch the wind make it fly. Ask \"Where is the wind going?\" and point together."}, {"id": "supper", "label": "Supper idea", "text": "🍢 *Supper idea*\nLamb and apricot sosaties with yellow rice: lamb in a mild curry, apricot jam and onion marinade, threaded with dried apricots and braaied over medium coals."}, {"id": "sky", "label": "Tonight's sky", "text": "🌙 *Tonight's sky*\nA slim crescent moon in the west after sunset (it sets at 22:16) and Saturn high in the north-west. The Geminid meteor shower peaks tomorrow night, so look for a few early shooting stars after midnight."}, {"id": "song", "label": "Song of the day", "text": "🎵 *Song of the day*\nDionne Warwick & Friends, \"That's What Friends Are For\" (1985). Dionne Warwick turns 86 today.\nhttps://www.youtube.com/results?search_query=Dionne+Warwick+That%27s+What+Friends+Are+For"}, {"id": "book", "label": "Book idea", "text": "📚 *Book idea*\nA Discovery of Witches by Deborah Harkness: a historian who is secretly a witch finds a lost magical manuscript in an old Oxford library, and a brooding vampire takes notice. Romance, magic and old secrets."}, {"id": "prayer", "label": "Prayer", "text": "🙏 *'n Gebed vir vandag*\nHere, dankie vir die môre en vir die wind wat vandag oor die Kalahari waai. Soos die wind die stof wegvee, vee ook die bekommernisse uit ons harte weg. Gee ons koelte in die hitte en rus in die koel aand wat kom. Seën ons huis, ons tafel en almal vir wie ons lief is, en laat ons U nabyheid voel in elke briesie. Amen."}]}</script>
+<script type="application/json" id="share-data">{"title": "🌅 *Môre uit Upington* · Sondag 13 Desember", "items": [{"id": "weather", "label": "Today's weather", "on": true, "text": "☀️ *Weather in Upington today*\nA fresh, clear start of about 14°, then sunny and hot, up to 32 or 33° late this afternoon with a light breeze. No rain, and a warm, clear evening."}, {"id": "days", "label": "The next few days", "text": "📅 *The next few days*\nMon: sunny and hot, 35 to 36°.\nTue: sunny and very hot, 38 to 39°.\nWed: the hottest day, 40 to 41°, with a small chance of an evening shower."}, {"id": "wear", "label": "What to wear", "text": "👒 *What to wear*\nLight cotton, a wide-brimmed hat, sunscreen and sunglasses, and plenty of water. No jersey needed tonight."}, {"id": "bird", "label": "Bird of the day", "text": "🦉 *Bird of the day: Spotted Eagle-Owl (Gevlekte Ooruil)*\nSouthern Africa's most common big owl, freckled grey-brown with ear tufts and huge yellow eyes. It loves towns and often hunts beetles under street lights."}, {"id": "nature", "label": "Nature note", "text": "🐿️ *Did you know?*\nThe Cape ground squirrel holds its big bushy tail over its back like a parasol, making its own shade so it can keep feeding on hot Kalahari afternoons."}, {"id": "good", "label": "Good news", "text": "🐋 *Good news*\nSei whales have made a big comeback: there are now about 45,000 adults, around three times as many as in the mid-1970s. Thanks to protection from hunting, they have moved from Endangered to Vulnerable.\nhttps://www.bairdmaritime.com/work-boat-world/research-environment-training/population-of-one-of-the-worlds-most-elusive-whales-triple-following-protections"}, {"id": "malan", "label": "Toddler idea", "text": "🧊 *Toddler idea for a hot day*\nFreeze a few big plastic animals in an ice-cream tub of water in the morning. In the afternoon, tip the block into a basin in the shade with warm water and a squeeze bottle, and let your little one rescue the animals."}, {"id": "supper", "label": "Supper idea", "text": "🥘 *Supper idea*\nBraai-pan paella with chicken, chorizo and prawns: everything cooks in one big pan over the coals, so the kitchen stays cool."}, {"id": "sky", "label": "Tonight's sky", "text": "🌠 *Tonight's sky*\nThe Geminid meteor shower peaks tonight. The thin moon sets at 22:50, so look up after midnight toward the north and north-east for shooting stars."}, {"id": "bday1", "label": "Dick Van Dyke (101)", "group": "🎂 *Born today*", "text": "Dick Van Dyke (101): Bert the chimney sweep in Mary Poppins and Rob Petrie on The Dick Van Dyke Show."}, {"id": "bday2", "label": "Randy Owen (77)", "group": "🎂 *Born today*", "text": "Randy Owen (77): lead singer of the country band Alabama, of \"Feels So Right\" and \"Mountain Music\"."}, {"id": "bday3", "label": "Steve Buscemi (69)", "group": "🎂 *Born today*", "text": "Steve Buscemi (69): Fargo, Armageddon and the voice of Randall in Monsters, Inc."}, {"id": "bday4", "label": "Jamie Foxx (59)", "group": "🎂 *Born today*", "text": "Jamie Foxx (59): won the Oscar for playing Ray Charles in Ray."}, {"id": "bday5", "label": "Taylor Swift (37)", "group": "🎂 *Born today*", "text": "Taylor Swift (37): started out as a teenage country singer with \"Love Story\"."}, {"id": "watch", "label": "Something to watch", "text": "🎬 *Something to watch*\nMary Poppins (1964) on Disney+, for Dick Van Dyke's 101st birthday. Fun fact: he also played the ancient bank chairman under heavy make-up."}, {"id": "prayer", "label": "Prayer", "text": "🙏 *'n Gebed vir vandag*\nHere, dankie vir hierdie Sondagmôre en vir die son wat so getrou oor die Kalahari opkom. U is goed, en ons sien U goedheid in die mense wat U langs ons geplaas het. Wanneer ons vanaand na die sterre opkyk, herinner ons dat U elkeen by die naam ken, en ons ook. Gee ons koelte in die hitte en rus vir ons harte, en seën ons huis met vrede en lag. Amen."}]}</script>
 <script>{
 const D=JSON.parse(document.getElementById('share-data').textContent),box=document.getElementById('sopts'),ta=document.getElementById('smsg'),wa=document.getElementById('swa'),done=document.getElementById('sdone');
 let lastG=null;
@@ -401,9 +413,9 @@ build();
 <svg viewBox="54.637 60.307 38.337 38.312" width="56" height="56" role="img" aria-label="Honey badger reading a book" style="display:block;margin:26px auto 0;color:var(--accent)"><path transform="matrix(0.479213 0.000000 0.000000 0.479213 -78.808609 50.228439)" fill="currentColor" d="m 318.49419,21.030492 a 39.973969,39.973969 0 0 0 -39.97382,39.974145 39.973969,39.973969 0 0 0 6.13328,21.222516 c -1.07297,-0.206092 -2.36764,-0.467545 -3.28101,-0.712602 -1.57517,-0.422604 -3.11176,9.8e-5 -2.88125,1.88261 0.23051,1.882512 0.34553,1.306142 4.84051,1.57507 1.37798,0.08248 2.74378,0.450854 3.9746,0.903921 a 39.973969,39.973969 0 0 0 2.0867,2.415107 c -3.18345,-0.0623 -8.94491,-0.09364 -9.90317,0.138662 -1.26781,0.307354 -1.03722,2.189935 -0.27918,3.047319 0.59003,0.667397 9.52403,0.274285 13.54095,0.06328 a 39.973969,39.973969 0 0 0 25.74239,9.43798 39.973969,39.973969 0 0 0 25.76515,-9.455122 c 2.94853,-0.0239 11.28434,-0.09207 12.80343,-0.09877 1.79196,-0.0078 1.30487,-1.459144 0.59855,-2.491451 -0.70631,-1.032308 -5.54181,-0.597656 -8.20408,-0.434663 -0.67713,0.04143 -1.2778,-0.07738 -1.78228,-0.286981 a 39.973969,39.973969 0 0 0 2.5011,-2.995277 c 1.69156,0.04398 3.69129,0.186609 5.58365,0.239924 3.85757,0.108659 2.06458,-3.531839 0.16296,-3.531839 -0.56,0 -1.78047,-0.09797 -3.31685,-0.193191 a 39.973969,39.973969 0 0 0 5.86251,-20.726467 39.973969,39.973969 0 0 0 -39.97414,-39.974144 z m 0,4.672563 a 35.301411,35.301411 0 0 1 35.30158,35.301582 35.301411,35.301411 0 0 1 -6.62901,20.564758 c -2.77498,0.02282 -5.72905,0.241412 -8.19568,0.952515 -6.03086,1.73863 -14.77809,5.487805 -17.92934,6.302787 -3.15127,0.814981 -3.31442,-0.760726 -6.79167,-2.445022 -3.47726,-1.684296 -23.82895,-7.207011 -23.82895,-7.207011 l 1.22672,-1.214567 c 1.22683,-1.214508 6.03082,0.108756 15.21294,3.314346 9.18212,3.2056 10.12588,4.852439 13.04428,5.227821 2.91841,0.375382 5.26481,-1.412714 8.76091,-2.834205 3.49608,-1.421481 15.46748,-4.629559 15.46748,-4.629559 0,0 0.28413,-1.286767 0.16888,-1.709371 -0.11525,-0.422595 -0.0385,-1.152652 -2.53569,-0.730047 -2.4972,0.422614 -20.87478,7.999689 -20.87478,7.999689 0,0 3.12549,-2.851494 5.58426,-4.196141 2.45879,-1.344657 7.14577,-3.496214 9.57134,-3.990813 2.42556,-0.494599 4.98935,-1.695404 4.2594,-3.078478 -0.72996,-1.383064 -4.61034,-0.2688 -11.75619,3.150453 -7.14585,3.419253 -7.37638,6.07015 -9.94336,6.660801 -2.56699,0.590651 -7.11452,-3.356926 -10.30326,-4.816823 -3.18874,-1.459908 -6.60809,-2.343298 -8.68269,-2.91958 -2.07461,-0.576272 -3.61125,-1.652089 -2.81737,-2.605173 0.79387,-0.953074 3.50904,-0.391593 5.58364,0.607283 2.07461,0.998886 16.27078,8.316887 16.27078,8.316887 0,0 -1.28763,-5.281763 2.36214,-9.623068 3.64976,-4.341296 9.42224,-3.476996 12.08272,-3.313729 2.66049,0.163286 6.08923,0.470797 9.85425,-2.276142 3.76503,-2.74692 4.34132,-5.647556 4.22606,-6.915369 -0.11526,-1.267804 -1.2101,-3.342508 -3.11182,-5.282645 -1.90172,-1.940137 -3.76499,-4.840806 -4.05313,-5.551548 -0.28814,-0.710744 -0.21125,-1.200544 -0.21125,-1.200544 0,0 -1.09506,-0.806739 -1.45043,-1.911275 -0.35537,-1.104534 0.25947,-3.246217 0.35551,-5.128724 0.0961,-1.882515 -1.07577,-4.552781 -3.95715,-5.57087 -2.88139,-1.018094 -5.10037,0.869013 -5.10037,0.869013 0,0 -5.61859,-1.310782 -7.7124,-1.464458 -0.26173,-0.01924 -0.49454,-0.02605 -0.7017,-0.02339 -1.45014,0.01888 -1.63989,0.506021 -1.63989,0.506021 0,0 3.26376,0.22796 6.26041,1.687866 2.99665,1.459907 6.95388,5.455717 9.12452,8.221853 2.17065,2.766136 2.51615,5.30155 3.57266,6.434901 1.05651,1.13335 3.60466,4.200039 3.79482,4.784108 0.19016,0.584068 -1.23981,0.767327 -2.39237,1.074662 -1.15255,0.307344 -1.5753,0.422878 -2.38208,0.269211 -0.80679,-0.153677 -4.37952,-5.148265 -6.87673,-8.260174 -2.49721,-3.111908 -9.91205,-12.024901 -18.05679,-12.87011 -8.14473,-0.845208 -11.6215,5.320968 -11.391,7.18427 0.23052,1.863298 -1.2486,2.689139 -3.40004,3.976159 -2.15144,1.287026 -3.27263,2.989188 -3.04171,3.80417 0.23091,0.814983 3.43673,-0.638472 3.76272,-0.04082 0.32599,0.597652 -2.02385,1.575434 -3.80323,3.015232 -1.77938,1.439797 -3.09686,4.007063 -3.09686,5.514781 0,1.507718 2.2375,-0.523466 2.2375,-0.523466 0,0 0.58771,-0.305062 0.12589,1.161908 -0.46183,1.46697 -1.46707,1.494171 -3.71818,5.658428 -2.25111,4.164247 -1.87826,6.64794 -2.74757,8.440894 -0.24751,0.510487 -0.58874,1.083693 -0.94847,1.653598 a 35.301411,35.301411 0 0 1 -3.43152,-15.021313 35.301411,35.301411 0 0 1 35.30127,-35.301586 z m 14.52776,11.345198 c 0.54583,-5.79e-4 0.89977,0.175092 1.32424,0.371416 0.54333,0.251282 1.83377,1.643663 1.50777,2.316022 -0.32599,0.67236 -0.88976,-0.135979 -1.81313,-0.644363 -0.92335,-0.508378 -2.3908,-1.230258 -2.3908,-1.542668 0,-0.312405 0.86247,-0.454914 0.86247,-0.454914 0.18868,-0.03117 0.35661,-0.04534 0.50945,-0.04546 z m -24.62287,2.379591 c 1.13623,0.0024 1.87108,0.389174 1.87108,0.389174 1.11382,0.393906 2.77092,2.350007 2.20044,3.219321 -0.5705,0.869315 -3.00185,-1.222587 -4.2379,-1.113922 -1.23606,0.108658 -1.9286,1.304113 -2.28176,2.852575 -0.35315,1.548469 1.0323,1.955689 -0.0679,2.607673 -1.10022,0.651991 -1.60297,-0.353122 -1.88821,-0.964359 -0.28525,-0.611236 -1.5891,-4.047699 1.18184,-5.935735 1.21229,-0.826024 2.33872,-1.056607 3.22244,-1.054727 z m 16.47175,11.107153 c 0.26794,-0.0024 0.42905,0.09409 0.42905,0.09409 0.92364,0.298826 1.04603,0.984938 0.84908,1.453557 -0.19695,0.468607 -0.84914,1.120312 -1.65734,0.970906 -0.80817,-0.149397 -1.1272,-1.751948 -0.41409,-2.240935 0.31199,-0.213935 0.58491,-0.275745 0.7933,-0.277625 z m -8.10096,3.703207 c 0.78323,-0.0039 1.64086,0.03213 2.58743,0.112802 6.05802,0.516158 16.68299,5.879339 16.68299,5.879339 l 1.02917,1.971413 c 1.02927,1.971501 2.96632,3.091564 2.96632,3.091564 0,0 -2.58596,1.418062 -5.46555,0.820408 -2.87961,-0.597655 -5.32409,-3.036417 -5.32409,-3.036417 l -0.27202,0.482962 c -0.27205,0.482845 0.86928,1.684169 0.59763,1.955839 -0.27166,0.27166 -1.32864,-0.482894 -3.34147,-1.059401 -2.01282,-0.576507 -4.99852,-1.00537 -9.94274,0.977758 -4.94422,1.983119 -5.27006,6.845901 -5.62322,8.149879 -0.35316,1.303967 -1.90172,0.543271 -3.31435,-2.607994 -1.41263,-3.151256 0.86186,-7.710525 0.86186,-7.710525 l -3.5923,1.867957 c 0,0 0.1225,-1.519414 0.39416,-2.633227 0.27166,-1.113803 0.76075,-3.286939 3.31436,-5.324402 2.1546,-1.719098 4.21241,-2.915916 8.44182,-2.937955 z m 10.5033,14.724374 c 0,0 -2.02086,1.035785 -1.40962,3.84747 0.61124,2.811686 2.04518,3.267525 2.58088,3.029257 l 0.53561,-0.238367 c 0,0 -1.37769,-2.179355 -1.59501,-3.659901 -0.21733,-1.480556 -0.11186,-2.978459 -0.11186,-2.978459 z m -11.00775,22.175033 c 0,0 0.52908,0.730859 2.06582,0.654026 1.53674,-0.0768 2.95836,-0.595422 3.477,-0.09599 0.51865,0.499448 0.0166,1.423743 0.20035,2.056475 0.18378,0.632731 0.29908,1.516239 -0.58453,1.689115 -0.88364,0.172885 -1.95925,-0.153501 -3.05419,-0.134292 -1.09492,0.0192 -2.04518,0.428031 -2.1272,-0.784891 -0.082,-1.212911 0.0227,-3.38446 0.0227,-3.38446 z"/></svg>
 <p style="text-align:center;margin:6px 0 2px;font-family:Caveat,cursive;font-size:26px;color:var(--accent)">Met liefde</p>
 <p class="small foot" style="text-align:center;margin:0 0 6px"><a href="/archive/">Earlier mornings</a></p>
-<p class="small upd" style="text-align:center;margin:0 0 6px;line-height:1.6" data-next="2026-12-13T05:00:00+02:00"><span style="display:block">Last updated: Saturday 12 December, 04:48</span><span style="display:block" class="nx">Next update: Sunday 13 December, about 05:00</span></p>
+<p class="small upd" style="text-align:center;margin:0 0 6px;line-height:1.6" data-next="2026-12-14T05:00:00+02:00"><span style="display:block">Last updated: Sunday 13 December, 04:50</span><span style="display:block" class="nx">Next update: Monday 14 December, about 05:00</span></p>
 <script>{const u=document.querySelector('.upd');try{const n=new Date(u.dataset.next);if(Date.now()>n.getTime()+90*60000)u.querySelector('.nx').textContent='Next update: due now, check back a little later';}catch(e){}}</script>
-<p class="small" style="text-align:center;margin:0">Weather: The Weather Network and Weather-forecast.com, checked Saturday 12 December 2026 at 04:55.</p>
+<p class="small" style="text-align:center;margin:0">Weather: The Weather Network and Yr, cross-checked with the Met Office, checked Sunday 13 December 2026 at 04:45.</p>
 </main>
 <script>
 /* Photos: any element with data-wiki (English Wikipedia article: uses its lead photo) or data-file (an exact Wikimedia Commons file).
