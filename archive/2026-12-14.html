@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Môre, Liefie · 14 Des</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="theme-color" content="#f0a46c">
+<meta name="claude:search" content="A personal morning page: Upington weather with a ten-day outlook and tap-to-open time-of-day detail, what to wear, a bird of the day, a nature note, tonight's sky, birthdays and a short prayer, with links to read more. Warm Kalahari colours that follow the day's weather, laid out for a foldable phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, a morning note from a husband; few words, lots of air.
+   IDEA: a postcard from the Kalahari sky, its colours set by today's weather.
+   PICTURE: a big apricot sun over red dunes, a gemsbok on a dune crest, a crimson-breasted shrike in a camel thorn.
+   COLOUR+TYPE: "hot & clear" mood: apricot sky, terracotta sun and dunes; Fraunces + Nunito Sans.
+   LAYOUT: one column on the cover screen; two columns on the unfolded inner screen (>=700px). */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf3ea,#1c1716);--card:light-dark(#fffaf4,#29221e);--ink:light-dark(#2f2622,#f3e8de);--soft:light-dark(#76655b,#bfae9f);
+--line:light-dark(#ecdccb,#3d322b);--sky1:light-dark(#f6b47c,#643b24);--sky2:light-dark(#f7d9b4,#2f2524);--accent:light-dark(#b9542e,#f09a6b);--storm:light-dark(#5d6b7a,#8fa0b3);--rain:light-dark(#3f7aa8,#8cc0e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:22px;margin-bottom:10px}
+.small{font-size:13px;color:var(--soft)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px) 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 20px 18px;margin-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{position:relative;background:linear-gradient(180deg,var(--sky2),var(--sky1) 70%,var(--bg));color:light-dark(#2a1a14,#f8ece2)}
+.hero svg{display:block;width:100%;height:auto;max-height:46vh}
+.greet{position:absolute;top:0;left:0;right:0;padding:clamp(18px,4vw,36px) max(5vw,16px)}
+.greet p{margin:0;font-size:15px;opacity:.85}
+.greet h1{font-size:clamp(34px,7vw,52px);margin:4px 0 2px}
+.now{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:8px}
+.now .big{font-family:Fraunces,serif;font-size:clamp(44px,10vw,64px);line-height:1}
+.now span{font-size:15px}
+@media(max-width:600px){.greet{position:static;padding-bottom:0}.hero svg{margin-top:-30px}}
+.drift{animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(40px)}}
+.soar{animation:soar 30s ease-in-out infinite alternate}
+@keyframes soar{to{transform:translate(-60px,12px)}}
+
+.note{margin-top:-22px;position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 22px;box-shadow:0 10px 30px -18px rgba(80,30,10,.45)}
+.note p{margin:0;font-family:Caveat,"Segoe Script",cursive;font-size:clamp(26px,6vw,34px);line-height:1.2;color:var(--accent)}
+.note span{display:block;font-family:Caveat,cursive;font-size:22px;color:var(--soft);text-align:right;margin-top:4px}
+
+.grid{display:flex;flex-direction:column}
+.grid>section{display:contents}
+.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}.o9{order:9}.o10{order:10}.o11{order:11}.o12{order:12}.o13{order:13}
+@media(min-width:700px){.grid{display:grid;gap:0 18px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.grid>section{display:block}}
+.today{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.today div{background:var(--bg);border-radius:14px;padding:12px 10px;text-align:center}
+.today b{display:block;font-size:18px;white-space:nowrap}
+.today span{font-size:13px;color:var(--soft)}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:grid;grid-template-columns:4.6em 1.6em minmax(0,1fr) auto;gap:8px;align-items:center;min-height:52px;cursor:pointer;padding:4px 2px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--accent);border-radius:8px}
+.d{font-weight:700}.d small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.ic{font-size:0}
+.ic svg{width:24px;height:24px}
+.t{white-space:nowrap;font-variant-numeric:tabular-nums}.t i{font-style:normal;color:var(--soft)}
+.bar{height:6px;border-radius:6px;background:linear-gradient(90deg,#f0b45e,#d4522a);margin-top:4px}
+.rain{color:var(--rain);font-size:13px;font-weight:700}
+.parts{padding:4px 0 14px 0;display:grid;gap:6px}
+.p{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l t" "x x";gap:2px 12px;font-size:15px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.p b{grid-area:l}.p .t{grid-area:t;font-weight:700}.p>span:not(.t){grid-area:x;color:var(--soft);line-height:1.45}
+.broad{font-size:15px;color:var(--soft);padding:0 0 12px;margin:0}
+
+.wear{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.wear li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.wear svg{width:26px;height:26px}
+.pic{width:100%;height:auto;border-radius:16px;margin:6px 0 10px;display:block}
+.bird h3{font-size:24px}.bird em{color:var(--soft)}
+.sky{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.sky div{background:var(--bg);border-radius:14px;padding:10px}
+.sky b{display:block;font-size:18px;white-space:nowrap}
+.more{display:inline-flex;align-items:center;min-height:36px;font-size:14px;font-weight:700;color:var(--accent);text-decoration:none}.more:hover,.more:focus-visible{text-decoration:underline}
+.bday{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bday li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;background:var(--bg);border-radius:14px;padding:10px 12px}
+.bday b{font-size:17px}.bday .age{font-weight:700;white-space:nowrap}.bday span.w{grid-column:1/-1;color:var(--soft);font-size:15px}.bday a{grid-column:1/-1}
+.prayer{background:linear-gradient(160deg,var(--sky1),var(--sky2));border:0;color:light-dark(#2a1a14,#f8ece2)}
+.prayer p{font-family:Fraunces,serif;font-size:19px;line-height:1.5;margin:0}
+.prayer h2{color:inherit}
+.photo{display:none;margin:6px 0 4px}.photo img{width:100%;height:auto;max-height:440px;border-radius:16px;display:block;object-fit:contain;background:var(--bg)}
+.credit{font-size:12px;color:var(--soft);margin:4px 0 8px;line-height:1.35}.credit a{color:inherit}
+.call{display:none;background:var(--bg);border-radius:14px;padding:10px 12px;margin:0 0 10px}.call b{display:block;font-size:15px;margin-bottom:6px}.call audio{width:100%;height:40px}
+.ideas{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ideas li{background:var(--bg);border-radius:14px;padding:10px 12px}.ideas b{display:block}
+.book{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}.book svg{width:64px;height:auto}
+.foot a{color:var(--accent);font-weight:700}
+.wk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.wk li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;background:var(--bg);border-radius:14px;padding:10px 12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}.btns .sbtn{min-height:42px;font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="greet">
+    <p>Maandag, 14 Desember · Upington</p>
+    <h1>Goeiemôre, Liefie</h1>
+    <div class="now"><span class="big">16°</span><span>Clear and still now,<br>sunny and 35 to 36° this afternoon.</span></div>
+  </div>
+  <svg viewBox="0 0 900 420" role="img" aria-label="A hot, clear Kalahari morning: a big apricot sun above red dunes, a gemsbok standing on a dune crest, and a crimson-breasted shrike on the branch of a camel thorn">
+    <defs>
+      <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6dc"/><stop offset=".38" stop-color="#ffcf92" stop-opacity=".95"/><stop offset="1" stop-color="#f29a5c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="dune1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8915a"/><stop offset="1" stop-color="#cc6438"/></linearGradient>
+      <linearGradient id="dune2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c85a2e"/><stop offset="1" stop-color="#963c1f"/></linearGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dca07c"/><stop offset="1" stop-color="#e6b386"/></linearGradient>
+    </defs>
+    <circle cx="730" cy="140" r="140" fill="url(#sun)" opacity=".9"/>
+    <circle cx="730" cy="140" r="42" fill="#fff2d0" opacity=".95"/>
+    <g fill="none" stroke="#fbe6c6" stroke-linecap="round" opacity=".45">
+      <path d="M470 262 q20-6 40 0 t40 0 t40 0 t40 0" stroke-width="3"/>
+      <path d="M520 278 q20-6 40 0 t40 0" stroke-width="2"/>
+    </g>
+    <path d="M440 300 l70-18 l60 10 l70-20 l60 16 l60-10 l60 18 l80-8 V318 H440Z" fill="url(#hill)" opacity=".75"/>
+    <path d="M0 326 Q180 286 360 300 Q470 308 560 290 Q640 276 720 296 T900 306 V420 H0Z" fill="url(#dune1)"/>
+    <g stroke="#b5532c" stroke-width="2" opacity=".38" fill="none"><path d="M70 336 q60-14 120-4M380 322 q60-12 120-2M740 322 q50-10 100 0"/></g>
+    <g transform="translate(590 286)">
+      <path d="M-34 -30 q-4 18 -2 32 M-26 -30 q2 18 0 32 M18 -30 q-2 18 0 32 M26 -30 q4 18 2 32" stroke="#3b2c24" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M-40 -34 q4-24 34-26 q30-2 40 0 q12 2 14 20 q-2 10 -20 12 q-30 4 -56 2 q-12-2 -12-8z" fill="#cdb69a"/>
+      <path d="M-30 -48 q30 -8 50 -4" stroke="#2e231d" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M-40 -34 q-6 -4 -8 -10" stroke="#3b2c24" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M44 -50 q8-6 14-8 q8 2 8 12 q-2 8 -10 8 q-8 -2 -12 -12z" fill="#e8dccb"/>
+      <path d="M56 -58 l-18 -46 M62 -58 l-10 -48" stroke="#2e231d" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M58 -50 l6 10" stroke="#2e231d" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g>
+      <path d="M812 334 q-6-44 -2-98" stroke="#4a372b" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M810 256 q-40-18 -88-20 M812 246 q30-22 70-26 M810 270 q-26-6 -54-2" stroke="#4a372b" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M700 232 q50-32 112-34 q70 0 100 28 q-40 14 -100 12 q-70 2 -112-6z" fill="#5f6e3c"/>
+      <g fill="#7d8a50" opacity=".8"><ellipse cx="740" cy="226" rx="30" ry="6"/><ellipse cx="860" cy="224" rx="26" ry="5"/></g>
+      <g transform="translate(768 266)">
+        <path d="M-4 0 q-6 18 -16 26 l6 2 q10-10 14-22z" fill="#1f1a18"/>
+        <ellipse cx="0" cy="-4" rx="12" ry="8" fill="#1f1a18"/>
+        <path d="M-2 -2 q8 10 18 6 q-2 -10 -10 -12z" fill="#d6262a"/>
+        <circle cx="10" cy="-10" r="6" fill="#1f1a18"/>
+        <path d="M15 -11 l6 1 l-6 2z" fill="#3a3330"/>
+        <circle cx="11" cy="-11" r="1.2" fill="#fff"/>
+        <path d="M-8 -8 h10" stroke="#f3efe8" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </g>
+    <path d="M0 366 Q220 330 480 356 T900 348 V420 H0Z" fill="url(#dune2)"/>
+    <g fill="none" stroke="#e8c98f" stroke-width="3" stroke-linecap="round">
+      <path d="M40 374 q2-18 8-30M50 374 q4-16 14-24M60 374 q6-12 18-16"/>
+      <path d="M300 360 q2-18 8-30M310 360 q4-16 14-24M320 360 q6-12 18-16"/>
+      <path d="M520 362 q2-16 8-26M530 362 q4-14 14-20"/>
+      <path d="M690 356 q2-16 8-26M700 356 q4-14 14-20M710 356 q6-10 16-12"/>
+    </g>
+    <g stroke="#6e2b15" stroke-width="2" opacity=".35" fill="none"><path d="M200 398 q80-14 160 0M600 392 q70-12 140 0"/></g>
+  </svg>
+</header>
+
+<main class="wrap">
+<div class="note"><p>Hoeveel slapies nog tot Kersfees? Ek tel saam met jou.</p><span>Eugene</span></div>
+
+<div class="grid">
+<section>
+  <div class="card o1">
+    <h2>Today's weather</h2>
+    <div class="today">
+      <div><b>35–36° / 17–20°</b><span>high / tonight's low</span></div>
+      <div><b>10–20</b><span>wind, km/h, easterly, then SSW</span></div>
+      <div><b>0%</b><span>no rain, very dry air</span></div>
+      <div><b>05:31 · 19:27</b><span>sunrise · sunset</span></div>
+    </div>
+    <p style="margin:10px 0 0">A clear, still start at about 15 to 16°. Then it is sunny all day and heats up quickly: about 30° by 10, and 35 to 36° between 2 and 6 this afternoon, with a light easterly breeze turning south-south-westerly. The evening stays warm and clear (about 28° at 9), and it cools to somewhere between 17 and 20° by dawn. The heat builds all week, peaking at about 40 to 41° on Wednesday.</p>
+  </div>
+
+  <div class="card week o1">
+    <h2>This week</h2>
+    <ul class="wk">
+      <li><b>Dinsdag</b><span>Johan verjaar 🎂</span></li>
+    </ul>
+  </div>
+
+  <div class="card o2">
+    <h2>The next ten days</h2>
+    <p class="small" style="margin-top:-4px">Tap a day. The first three open into parts of the day; after that only the broad picture is reliable.</p>
+
+    <details open>
+      <summary><span class="d">Mon<small>14 Dec</small></span><span class="ic" title="Sunny"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/><g stroke="#f2a43a" stroke-width="2"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g></svg></span><span><span class="t">35–36° <i>/ 17–20°</i></span><div class="bar" style="width:86%"></div></span><span class="rain">0%</span></summary>
+      <div class="parts">
+        <div class="p"><b>Early hours</b><span>Clear and still, a light easterly breeze around 6 to 10 km/h</span><span class="t">15–16°</span></div>
+        <div class="p"><b>Morning</b><span>Sunny and warming fast, about 26° by 9 and 31° by 11; light easterly breeze</span><span class="t">15–31°</span></div>
+        <div class="p"><b>Afternoon</b><span>Sunny and hot, warmest from about 2 to 6; SSW breeze about 15 km/h</span><span class="t">33–36°</span></div>
+        <div class="p"><b>Evening &amp; night</b><span>Clear and warm, cooling slowly; a light south-easterly breeze around 10 km/h</span><span class="t">33° → 17–20°</span></div>
+      </div>
+    </details>
+    <details>
+      <summary><span class="d">Tue<small>15 Dec</small></span><span class="ic" title="Sunny"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">39° <i>/ 21–24°</i></span><div class="bar" style="width:94%"></div></span><span class="rain">0%</span></summary>
+      <div class="parts">
+        <div class="p"><b>Early hours</b><span>Clear and mild, almost still</span><span class="t">23–17°</span></div>
+        <div class="p"><b>Morning</b><span>Sunny and heating up fast, about 30° by 9; light breeze only</span><span class="t">18–35°</span></div>
+        <div class="p"><b>Afternoon</b><span>Sunny and very hot, warmest from 2 to 5; WSW breeze up to about 20 km/h, extremely dry (humidity near 7%)</span><span class="t">36–39°</span></div>
+        <div class="p"><b>Evening &amp; night</b><span>Clear and warm, still about 31° at 9; a light south-westerly breeze</span><span class="t">35° → 21–24°</span></div>
+      </div>
+    </details>
+    <details>
+      <summary><span class="d">Wed<small>16 Dec</small></span><span class="ic" title="Mostly sunny, chance of an evening shower"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="#f2a43a"/><path d="M7 18h11a3.5 3.5 0 0 0-1-7 4.5 4.5 0 0 0-8 2 2.5 2.5 0 0 0-2 5z" fill="#b7bfca"/></svg></span><span><span class="t">40–41° <i>/ 22–25°</i></span><div class="bar" style="width:98%"></div></span><span class="rain">10–40%</span></summary>
+      <div class="parts">
+        <div class="p"><b>Early hours</b><span>Clear and warm all night</span><span class="t">26–21°</span></div>
+        <div class="p"><b>Morning</b><span>Sunny, then mainly sunny; a northerly breeze picking up, the sources differ on how strong (10 to 30 km/h)</span><span class="t">21–37°</span></div>
+        <div class="p"><b>Afternoon</b><span>Mainly sunny and the hottest afternoon of the week, 40 to 41° from about 1 to 5</span><span class="t">38–41°</span></div>
+        <div class="p"><b>Evening &amp; night</b><span>Some cloud, with a chance of a few light showers from about 7 to 10 (under 1 mm); one source keeps it dry</span><span class="t">37° → 22–25°</span></div>
+      </div>
+    </details>
+    <details><summary><span class="d">Thu<small>17 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="#f2a43a"/><path d="M7 18h11a3.5 3.5 0 0 0-1-7 4.5 4.5 0 0 0-8 2 2.5 2.5 0 0 0-2 5z" fill="#b7bfca"/></svg></span><span><span class="t">38–39° <i>/ 19–23°</i></span><div class="bar" style="width:94%"></div></span><span class="rain">20–30%</span></summary><p class="broad">Mainly sunny and hot, some cloud later. A gusty north-westerly wind in the afternoon, up to about 35 km/h.</p></details>
+    <details><summary><span class="d">Fri<small>18 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="#f2a43a"/><path d="M7 18h11a3.5 3.5 0 0 0-1-7 4.5 4.5 0 0 0-8 2 2.5 2.5 0 0 0-2 5z" fill="#b7bfca"/></svg></span><span><span class="t">38–39° <i>/ 19–26°</i></span><div class="bar" style="width:94%"></div></span><span class="rain">10–30%</span></summary><p class="broad">Mainly sunny and breezy, partly cloudy at night. The sources differ a lot on how warm the night stays.</p></details>
+    <details><summary><span class="d">Sat<small>19 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">38–39° <i>/ 18–23°</i></span><div class="bar" style="width:94%"></div></span><span class="rain">10%</span></summary><p class="broad">Mainly sunny, a westerly breeze in the afternoon.</p></details>
+    <details><summary><span class="d">Sun<small>20 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">37° <i>/ 19–26°</i></span><div class="bar" style="width:89%"></div></span><span class="rain">0%</span></summary><p class="broad">Mostly sunny and a little less hot, breezy in the afternoon.</p></details>
+    <details><summary><span class="d">Mon<small>21 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">37–38° <i>/ 19–23°</i></span><div class="bar" style="width:90%"></div></span><span class="rain">0%</span></summary><p class="broad">Sunny, the longest day of the year. Low confidence.</p></details>
+    <details><summary><span class="d">Tue<small>22 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">38–39° <i>/ 19–24°</i></span><div class="bar" style="width:93%"></div></span><span class="rain">0%</span></summary><p class="broad">Mainly sunny and hot. Low confidence.</p></details>
+    <details><summary><span class="d">Wed<small>23 Dec</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f2a43a"/></svg></span><span><span class="t">38° <i>/ 19°</i></span><div class="bar" style="width:91%"></div></span><span class="rain">0%</span></summary><p class="broad">Mainly sunny and hot (one source only). Low confidence.</p></details>
+    <p class="small" style="margin:10px 0 0">Forecast from The Weather Network (hourly and 14-day, updated this morning) and weather-forecast.com (issued 01:00 today, used for wind), with WeatherBug's 10-day forecast (issued yesterday afternoon) as a cross-check, checked Monday 14 December at about 04:50. Where sources disagree by more than 2°, the range is shown.</p>
+  </div>
+
+  <div class="card o6">
+    <h2>Ideas for Malan</h2>
+    <ul class="ideas">
+      <li><b>Red bird hunt</b>Today's bird has a bright red chest, so go on a slow morning hunt for red things around the house and garden while it is still cool: a cup, a sock, a red tractor, a flower. He drops each one in a basket and says "red!" (or roars it). At just over two, naming and fetching games like this are where new words come tumbling out.</li>
+      <li><b>Sock snap</b>Tip a load of clean socks onto the bed and look for pairs together. When he finds a match, he gets to "score a goal" by throwing the pair into the washing basket. Big socks for Pappa, small socks for Malan: matching and sorting, and a real job that makes him feel big.</li>
+      <li><b>Tractor band</b>Two big plastic bottles with a handful of dry pasta inside and the lids taped down tight make the best shakers. Play "tractor": shake slowly to start the engine, faster to drive, and freeze when someone calls "stop!" A stop-and-go game like this is a gentle way to practise listening, which helps on the stubborn days too.</li>
+    </ul>
+  </div>
+
+  <div class="card o7">
+    <h2>Born on this day, 14 December</h2>
+    <ul class="bday">
+      <li><b>Dee Wallace</b><span class="age">78</span><span class="w">Elliott's mom, Mary, in <i>E.T. the Extra-Terrestrial</i>, and the brave mother in Stephen King's <i>Cujo</i>.</span><a class="more" href="https://en.wikipedia.org/wiki/Dee_Wallace">Read more on Wikipedia →</a></li>
+      <li><b>Cliff Williams</b><span class="age">77</span><span class="w">AC/DC's bass player through the <i>Back in Black</i> years, the steady thump under "Highway to Hell" and "Thunderstruck".</span><a class="more" href="https://en.wikipedia.org/wiki/Cliff_Williams">Read more on Wikipedia →</a></li>
+      <li><b>Miranda Hart</b><span class="age">54</span><span class="w">Lovable Chummy in <i>Call the Midwife</i> and the star of her own sitcom, <i>Miranda</i>.</span><a class="more" href="https://en.wikipedia.org/wiki/Miranda_Hart">Read more on Wikipedia →</a></li>
+      <li><b>Vanessa Hudgens</b><span class="age">38</span><span class="w">Gabriella in <i>High School Musical</i>, and both royals in Netflix's Christmas comedy <i>The Princess Switch</i>.</span><a class="more" href="https://en.wikipedia.org/wiki/Vanessa_Hudgens">Read more on Wikipedia →</a></li>
+    </ul>
+  </div>
+
+  <div class="card o8">
+    <h2>Song of the day</h2>
+    <p style="margin:0 0 4px"><b>"You Shook Me All Night Long"</b>, AC/DC (1980)</p>
+    <p style="margin:0 0 10px">For Cliff Williams's 77th birthday, the song many fans call AC/DC's signature: the first single with Brian Johnson singing, from the <i>Back in Black</i> album. It has been a dance-floor and braai-playlist favourite for more than 45 years. Turn it up loud while the kitchen is still cool.</p>
+    <div class="btns"><a class="sbtn copy" href="https://www.youtube.com/results?search_query=AC%2FDC+You+Shook+Me+All+Night+Long">YouTube</a><a class="sbtn wa" href="https://open.spotify.com/search/AC%2FDC%20You%20Shook%20Me%20All%20Night%20Long">Spotify</a></div>
+    <a class="more" href="https://en.wikipedia.org/wiki/You_Shook_Me_All_Night_Long">Read more on Wikipedia →</a>
+  </div>
+
+  <div class="card good o12">
+    <h2>Good news</h2>
+    <h3 style="font-family:Fraunces,Georgia,serif;font-size:20px;margin:0 0 6px;line-height:1.2">Tiger cubs in a Thai forest again</h3>
+    <p style="margin:0 0 8px">Camera traps in Salak Phra Wildlife Sanctuary in western Thailand have photographed tigers raising cubs there, two youngsters and three adults. It is the reward for ten patient years of work: conservationists first brought back the deer and wild cattle that tigers hunt, and once the food returned, the big cats followed from neighbouring forests. Across the wider Western Forest Complex, tiger numbers have grown from about 40 to more than 140. Researchers say the forest could now become a new tiger stronghold.</p>
+    <p class="small" style="margin:0">Mongabay, 30 November 2026 · <a class="more" href="https://news.mongabay.com/2026/11/tigers-reclaim-lost-territory-in-thailand-as-conservation-efforts-start-to-pay-off/">Read the full story →</a></p>
+  </div>
+
+  <div class="card prayer o13">
+    <h2>'n Gebed vir vandag</h2>
+    <p>Here, dankie vir hierdie nuwe week en vir die koelte van die oggend voordat die hitte kom. Gaan saam met ons deur elke gewone taak, en maak ons huis 'n plek van rus, lag en vriendelikheid. Gee ons geduld met mekaar op die warm middae, en oë wat die klein vreugdes van Desember raaksien. Dankie dat U getrou is, elke dag, en dat U ons elkeen by die naam ken. Amen.</p>
+  </div>
+</section>
+
+<section>
+  <div class="card o3">
+    <h2>What to wear today</h2>
+    <ul class="wear">
+      <li><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z" fill="#f2c99a" stroke="#a8673a"/></svg><span>Light, loose cotton or linen: 16° at dawn, 36° this afternoon.</span></li>
+      <li><svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="10" ry="3" fill="#d9b27c"/><path d="M7 15a5 5 0 0 1 10 0z" fill="#c4955c"/><path d="M5 16q3 5 7 2" stroke="#8a5a34" fill="none"/></svg><span>A wide-brimmed hat: cloudless sky all day.</span></li>
+      <li><svg viewBox="0 0 24 24"><circle cx="7" cy="13" r="4" fill="#4a4a4a"/><circle cx="17" cy="13" r="4" fill="#4a4a4a"/><path d="M11 13h2M3 12l-1-3M21 12l1-3" stroke="#4a4a4a" stroke-width="1.6"/></svg><span>Sunscreen and sunglasses: the sun is near its strongest of the year.</span></li>
+      <li><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="3" fill="#9cc7e6"/><rect x="9" y="2" width="6" height="3" rx="1" fill="#5d8fbf"/></svg><span>A cold water bottle and lip balm: the afternoon air is very dry.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V11l6-5 6 5v9" fill="#f6dfc0" stroke="#a8673a" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="#e6b98c" stroke="#a8673a"/></svg><span>No jersey tonight: still about 28° at 9.</span></li>
+    </ul>
+  </div>
+
+  <div class="card bird o4" data-wiki="Crimson-breasted_shrike" data-sci="Laniarius atrococcineus">
+    <h2>Bird of the day</h2>
+    <svg class="pic" viewBox="0 0 320 170" role="img" aria-label="A crimson-breasted shrike, black above with a white wing stripe and a vivid scarlet breast, perched on a thorny branch" style="background:linear-gradient(180deg,#f6d2a4,#eeb07c)">
+      <path d="M0 150 Q160 136 320 150 V170 H0Z" fill="#c4683a"/>
+      <path d="M20 120 Q120 104 300 112" stroke="#5a4232" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g stroke="#5a4232" stroke-width="2.4" stroke-linecap="round"><path d="M70 112 l-6-12M110 108 l4-13M230 108 l-4-12M270 111 l6-11"/></g>
+      <g fill="#6c7a42"><ellipse cx="60" cy="96" rx="22" ry="7"/><ellipse cx="262" cy="96" rx="24" ry="7"/></g>
+      <g transform="translate(160 78)">
+        <path d="M-20 10 q-26 22 -44 34 l8 4 q22-10 42-26z" fill="#1e1a19"/>
+        <ellipse cx="0" cy="4" rx="26" ry="18" fill="#1e1a19"/>
+        <path d="M-6 6 q14 22 36 12 q2-22 -14-28 q-14 2 -22 16z" fill="#d8242b"/>
+        <path d="M-22 -2 q12 -6 26 -4" stroke="#f4f0ea" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="20" cy="-14" r="13" fill="#1e1a19"/>
+        <path d="M31 -16 l12 3 l-12 4z" fill="#3c3533"/>
+        <circle cx="23" cy="-17" r="2.6" fill="#e8e2d6"/><circle cx="23.4" cy="-17" r="1.3" fill="#1e1a19"/>
+        <g stroke="#3c3533" stroke-width="2.6" stroke-linecap="round"><path d="M-2 20 v12M8 20 v12"/></g>
+      </g>
+    </svg>
+    <figure class="photo" id="bphoto"><img alt="Photo of a crimson-breasted shrike"><figcaption class="credit"></figcaption></figure>
+    <h3>Crimson-breasted Shrike <em>· Rooiborslaksman</em></h3>
+    <p>Few Kalahari birds are as startling as this one: jet black above with a clean white stripe on each wing, and a breast of the brightest scarlet. It lives in dry thornveld, hopping through the lower branches and dropping to the ground to snatch beetles, caterpillars and other insects. Pairs stay together all year and keep in touch with a quick duet: one calls a sharp whistle and the other answers so fast that it sounds like a single bird. Now and then a rare golden-yellow one turns up instead of red.</p>
+    <div class="call" id="bcall"><b>Hear its call</b><audio controls preload="none"></audio><div class="credit"></div></div>
+    <p class="small" style="margin:0">Listen first, then look low: they keep to thick camel thorn and acacia scrub, such as along the river at Die Eiland or out on the road towards Kgalagadi. A flash of red deep in a thorn bush is usually the giveaway.<br><a class="more" href="https://en.wikipedia.org/wiki/Crimson-breasted_shrike">Read more on Wikipedia →</a></p>
+  </div>
+
+  <div class="card o5" data-wiki="Ptenopus_garrulus">
+    <h2>Nature note: the gecko that barks at dusk</h2>
+    <svg class="pic" viewBox="0 0 320 130" role="img" aria-label="A small sandy-coloured barking gecko with a big head, calling from the mouth of its burrow in red sand at dusk" style="background:linear-gradient(180deg,#e7a98a,#f2c79a)">
+      <circle cx="262" cy="30" r="10" fill="#fff3d8" opacity=".9"/>
+      <path d="M0 96 Q160 84 320 96 V130 H0Z" fill="#c86e40"/>
+      <ellipse cx="128" cy="102" rx="26" ry="9" fill="#7a3a1e"/>
+      <g transform="translate(150 96)">
+        <path d="M-8 2 q20-14 46-8 q12 4 12 10 q-10 6 -26 4 q-20 0 -32 -6z" fill="#d9b48a"/>
+        <path d="M40 -2 q14-4 20 2 q-4 6 -14 6z" fill="#d9b48a"/>
+        <circle cx="48" cy="-1" r="3.2" fill="#1f1712"/>
+        <path d="M54 4 q4 2 6 0" stroke="#6b4a32" stroke-width="1.4" fill="none"/>
+        <g fill="#b78d62" opacity=".7"><circle cx="10" cy="-2" r="2"/><circle cx="20" cy="-4" r="2"/><circle cx="30" cy="-3" r="2"/></g>
+        <path d="M2 6 l-6 6M28 6 l2 7" stroke="#b78d62" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g fill="none" stroke="#fff6e6" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M218 82 q6 6 0 12M226 78 q10 10 0 20"/></g>
+    </svg>
+    <figure class="photo"><img alt="Photo of a common barking gecko"><figcaption class="credit"></figcaption></figure>
+    <p style="margin:0">On warm, still December evenings like tonight's, listen out at sunset for a chorus of sharp "tik-tik-tik" clicks rising from the sand. That is the common barking gecko, the blafgeitjie, a little ground gecko only about 5 cm long without its tail. It spends the hot day deep in its burrow, and at dusk the males sit in the entrance and call to claim their patch and attract a mate, with dozens answering each other across the dunes. You hear hundreds of them, but seeing one is hard: step closer and it simply slips backwards into its hole.</p>
+    <a class="more" href="https://en.wikipedia.org/wiki/Ptenopus_garrulus">Read more on Wikipedia →</a>
+  </div>
+
+  <div class="card o9">
+    <h2>Monday planner</h2>
+    <p style="margin:0 0 10px"><b>The week at a glance:</b> hot and dry all week. 36° today, 39° Tuesday, the peak of 40 to 41° on Wednesday with a small chance of an evening shower, then 38 to 39° and breezy from Thursday to Saturday. So: cool, quick dinners and one easy braai.</p>
+    <ul class="wk">
+      <li><b>Maandag</b><span>Lemongrass chicken noodle bowls with herbs and peanut crunch</span></li>
+      <li><b>Dinsdag</b><span>Crispy hake tacos with mango-lime slaw and avocado cream</span></li>
+      <li><b>Woensdag</b><span>Braai: honey-mustard pork neck steaks, charred mielies and a creamy baby-potato salad</span></li>
+      <li><b>Donderdag</b><span>Big pasta niçoise with tuna, green beans, eggs and olives</span></li>
+      <li><b>Vrydag</b><span>Smash burgers with sticky onions and crunchy coleslaw</span></li>
+    </ul>
+    <h3 style="font-family:Fraunces,Georgia,serif;font-size:18px;margin:14px 0 6px">Shopping list</h3>
+    <p class="small" style="margin:0 0 6px;font-size:14px;line-height:1.5"><b>Meat &amp; fish:</b> 1.5 kg chicken thigh fillets, 1.2 kg hake fillets, 1.5 kg pork neck steaks, 4 tins tuna, 1.5 kg beef mince</p>
+    <p class="small" style="margin:0 0 6px;font-size:14px;line-height:1.5"><b>Fruit &amp; veg:</b> lemongrass (or a tube of paste), garlic, ginger, mint, coriander, 2 cucumbers, carrots, 2 lettuces, red and green cabbage, 2 ripe mangoes, 3 avocados, limes, lemons, 6 mielies, 2 kg baby potatoes, 400 g green beans, baby tomatoes, onions, spring onions</p>
+    <p class="small" style="margin:0 0 6px;font-size:14px;line-height:1.5"><b>Dairy &amp; eggs:</b> 18 eggs, Greek yoghurt or sour cream, cheddar slices, butter</p>
+    <p class="small" style="margin:0;font-size:14px;line-height:1.5"><b>Pantry:</b> rice vermicelli, fish sauce, honey, roasted peanuts, 2 packs tortillas, cornflakes or panko, wholegrain mustard, mayonnaise, 1 kg penne, olives, burger buns, gherkins</p>
+  </div>
+
+  <div class="card o10">
+    <h2>A moment for you</h2>
+    <p style="margin:0">Somewhere in the hottest hour this afternoon, claim ten minutes in the coolest corner of the house: a tall glass of iced water with lime and a sprig of mint, feet up, curtains half drawn, and a few pages of your book. The heat can wait outside.</p>
+  </div>
+
+  <div class="card supper o11">
+    <h2>Supper idea</h2>
+    <h3 style="font-family:Fraunces,Georgia,serif;font-size:20px;margin:0 0 6px;line-height:1.2">Lemongrass chicken noodle bowls with herbs and peanut crunch</h3>
+    <p style="margin:0 0 8px">A 36° day calls for something fresh and cool, and these Vietnamese-style bowls need only a pan and a kettle. Marinate chicken thighs in lemongrass, garlic, ginger, a splash of fish sauce and honey, then sear them in a hot pan until sticky and golden. Pile them onto cold rinsed rice noodles with lettuce, cucumber, grated carrot, mint and coriander, and pour over a sweet-sour lime and fish-sauce dressing with crushed peanuts on top.</p>
+    <p class="small" style="margin:0">Marinate the chicken this morning and keep the noodles and veg cold in the fridge until supper · Serve the peanuts in a bowl on the side, so little bowls can go without · More noodles and thighs stretch it easily for visitors</p>
+  </div>
+</section>
+</div>
+
+<style>
+.share{margin-top:22px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.opts label{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:22px;background:var(--bg);font-size:14px;cursor:pointer;user-select:none}
+.opts input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.opts label:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.opts .grp{flex-basis:100%;font-size:13px;color:var(--soft);margin-top:4px}
+.msg{width:100%;min-height:160px;font:15px/1.5 "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;resize:vertical}
+.msg:focus-visible,.sbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:23px;border:0;font:700 16px "Nunito Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.sbtn.copy{background:var(--accent);color:#fff}.sbtn.wa{background:#1f8a4c;color:#fff}
+.sdone{font-size:14px;color:var(--soft);align-self:center}
+</style>
+<div class="card share" id="share">
+  <h2>Share with someone</h2>
+  <p class="small" style="margin:-4px 0 10px">Tick what you'd like to send. The message builds itself below, and you can still change the words before sending.</p>
+  <div class="opts" id="sopts"></div>
+  <textarea class="msg" id="smsg" aria-label="Message to share"></textarea>
+  <div class="sbtns"><button type="button" class="sbtn copy" id="scopy">Copy</button><a class="sbtn wa" id="swa" href="https://wa.me/">Send on WhatsApp</a><span class="sdone" id="sdone" aria-live="polite"></span></div>
+</div>
+<script type="application/json" id="share-data">{"title": "🌅 *Môre, Liefie* · Maandag 14 Desember", "items": [{"id": "weather", "label": "Upington weather", "on": true, "text": "☀️ *Weather in Upington today*\nA clear, still start of about 16°, then sunny and hot, up to 35 or 36° this afternoon with a light breeze. No rain, and a warm, clear evening."}, {"id": "days", "label": "The next few days", "text": "📅 *The next few days in Upington*\nTue: sunny and very hot, about 39°.\nWed: the hottest day, 40 to 41°, with a small chance of an evening shower.\nThu: mainly sunny, 38 to 39°, with a gusty afternoon wind."}, {"id": "wear", "label": "What to wear", "text": "👒 *What to wear*\nLight cotton or linen, a wide-brimmed hat, sunscreen and sunglasses, and a cold water bottle. No jersey needed tonight."}, {"id": "bird", "label": "Bird of the day", "text": "🐦 *Bird of the day: Crimson-breasted Shrike (Rooiborslaksman)*\nJet black above with a bright scarlet breast, it lives in dry thornveld. Pairs duet so quickly that it sounds like one bird calling."}, {"id": "nature", "label": "Nature note", "text": "🦎 *Did you know?*\nThe clicking chorus you hear from the Kalahari sand at sunset is the common barking gecko, a tiny gecko that calls from the mouth of its burrow at dusk."}, {"id": "good", "label": "Good news", "text": "🐯 *Good news*\nTigers are raising cubs again in a forest in western Thailand, ten years after conservationists brought back the deer they hunt. Across the wider region, tiger numbers have grown from about 40 to more than 140.\nhttps://news.mongabay.com/2026/11/tigers-reclaim-lost-territory-in-thailand-as-conservation-efforts-start-to-pay-off/"}, {"id": "malan", "label": "Toddler idea", "text": "🔴 *Toddler idea*\nGo on a red-things hunt around the house and garden while it is still cool: a cup, a sock, a toy tractor. Your little one drops each find in a basket and shouts \"red!\". Great for new words."}, {"id": "supper", "label": "Supper idea", "text": "🍜 *Supper idea*\nLemongrass chicken noodle bowls: sticky seared chicken on cold rice noodles with lots of fresh herbs, cucumber and a lime dressing. Perfect for a hot evening."}, {"id": "song", "label": "Song of the day", "text": "🎸 *Song of the day*\nAC/DC, \"You Shook Me All Night Long\" (1980), for bassist Cliff Williams's 77th birthday.\nhttps://www.youtube.com/results?search_query=AC%2FDC+You+Shook+Me+All+Night+Long"}, {"id": "bday1", "label": "Dee Wallace (78)", "group": "🎂 *Born today*", "text": "Dee Wallace (78): Elliott's mom in E.T. the Extra-Terrestrial."}, {"id": "bday2", "label": "Cliff Williams (77)", "group": "🎂 *Born today*", "text": "Cliff Williams (77): AC/DC's bass player on Back in Black and Thunderstruck."}, {"id": "bday3", "label": "Miranda Hart (54)", "group": "🎂 *Born today*", "text": "Miranda Hart (54): Chummy in Call the Midwife."}, {"id": "bday4", "label": "Vanessa Hudgens (38)", "group": "🎂 *Born today*", "text": "Vanessa Hudgens (38): Gabriella in High School Musical and The Princess Switch."}, {"id": "planner", "label": "This week's dinners", "text": "🛒 *This week's dinners*\nMon: lemongrass chicken noodle bowls. Tue: crispy hake tacos with mango slaw. Wed: braai with honey-mustard pork neck and mielies. Thu: pasta niçoise with tuna. Fri: smash burgers with coleslaw."}, {"id": "prayer", "label": "Prayer", "text": "🙏 *'n Gebed vir vandag*\nHere, dankie vir hierdie nuwe week en vir die koelte van die oggend voordat die hitte kom. Gaan saam met ons deur elke gewone taak, en maak ons huis 'n plek van rus, lag en vriendelikheid. Gee ons geduld met mekaar op die warm middae, en oë wat die klein vreugdes van Desember raaksien. Dankie dat U getrou is, elke dag, en dat U ons elkeen by die naam ken. Amen."}]}</script>
+<script>{
+const D=JSON.parse(document.getElementById('share-data').textContent),box=document.getElementById('sopts'),ta=document.getElementById('smsg'),wa=document.getElementById('swa'),done=document.getElementById('sdone');
+let lastG=null;
+D.items.forEach(function(it){
+  if(it.group&&it.group!==lastG){const g=document.createElement('div');g.className='grp';g.textContent='Born today (pick any)';box.appendChild(g);}
+  lastG=it.group||null;
+  const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=it.id;c.checked=!!it.on;
+  c.addEventListener('change',build);l.appendChild(c);l.appendChild(document.createTextNode(it.label));box.appendChild(l);
+});
+function build(){
+  const on=new Set([...box.querySelectorAll('input:checked')].map(function(c){return c.value;}));
+  const parts=[];let grp=null,gl=[];
+  D.items.forEach(function(it){if(!on.has(it.id))return;
+    if(it.group){if(grp!==it.group){if(gl.length)parts.push(grp+'\n'+gl.join('\n'));grp=it.group;gl=[];}gl.push(it.text);}
+    else{if(gl.length){parts.push(grp+'\n'+gl.join('\n'));gl=[];grp=null;}parts.push(it.text);}
+  });
+  if(gl.length)parts.push(grp+'\n'+gl.join('\n'));
+  ta.value=parts.length?D.title+'\n\n'+parts.join('\n\n'):'';
+  sync();done.textContent='';
+}
+function sync(){wa.href='https://wa.me/?text='+encodeURIComponent(ta.value);}
+ta.addEventListener('input',sync);
+document.getElementById('scopy').addEventListener('click',function(){
+  const ok=function(){done.textContent='Copied';};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(ok,function(){ta.select();try{document.execCommand('copy');ok();}catch(e){}});}
+  else{ta.select();try{document.execCommand('copy');ok();}catch(e){}}
+});
+build();
+}</script>
+<svg viewBox="54.637 60.307 38.337 38.312" width="56" height="56" role="img" aria-label="Honey badger reading a book" style="display:block;margin:26px auto 0;color:var(--accent)"><path transform="matrix(0.479213 0.000000 0.000000 0.479213 -78.808609 50.228439)" fill="currentColor" d="m 318.49419,21.030492 a 39.973969,39.973969 0 0 0 -39.97382,39.974145 39.973969,39.973969 0 0 0 6.13328,21.222516 c -1.07297,-0.206092 -2.36764,-0.467545 -3.28101,-0.712602 -1.57517,-0.422604 -3.11176,9.8e-5 -2.88125,1.88261 0.23051,1.882512 0.34553,1.306142 4.84051,1.57507 1.37798,0.08248 2.74378,0.450854 3.9746,0.903921 a 39.973969,39.973969 0 0 0 2.0867,2.415107 c -3.18345,-0.0623 -8.94491,-0.09364 -9.90317,0.138662 -1.26781,0.307354 -1.03722,2.189935 -0.27918,3.047319 0.59003,0.667397 9.52403,0.274285 13.54095,0.06328 a 39.973969,39.973969 0 0 0 25.74239,9.43798 39.973969,39.973969 0 0 0 25.76515,-9.455122 c 2.94853,-0.0239 11.28434,-0.09207 12.80343,-0.09877 1.79196,-0.0078 1.30487,-1.459144 0.59855,-2.491451 -0.70631,-1.032308 -5.54181,-0.597656 -8.20408,-0.434663 -0.67713,0.04143 -1.2778,-0.07738 -1.78228,-0.286981 a 39.973969,39.973969 0 0 0 2.5011,-2.995277 c 1.69156,0.04398 3.69129,0.186609 5.58365,0.239924 3.85757,0.108659 2.06458,-3.531839 0.16296,-3.531839 -0.56,0 -1.78047,-0.09797 -3.31685,-0.193191 a 39.973969,39.973969 0 0 0 5.86251,-20.726467 39.973969,39.973969 0 0 0 -39.97414,-39.974144 z m 0,4.672563 a 35.301411,35.301411 0 0 1 35.30158,35.301582 35.301411,35.301411 0 0 1 -6.62901,20.564758 c -2.77498,0.02282 -5.72905,0.241412 -8.19568,0.952515 -6.03086,1.73863 -14.77809,5.487805 -17.92934,6.302787 -3.15127,0.814981 -3.31442,-0.760726 -6.79167,-2.445022 -3.47726,-1.684296 -23.82895,-7.207011 -23.82895,-7.207011 l 1.22672,-1.214567 c 1.22683,-1.214508 6.03082,0.108756 15.21294,3.314346 9.18212,3.2056 10.12588,4.852439 13.04428,5.227821 2.91841,0.375382 5.26481,-1.412714 8.76091,-2.834205 3.49608,-1.421481 15.46748,-4.629559 15.46748,-4.629559 0,0 0.28413,-1.286767 0.16888,-1.709371 -0.11525,-0.422595 -0.0385,-1.152652 -2.53569,-0.730047 -2.4972,0.422614 -20.87478,7.999689 -20.87478,7.999689 0,0 3.12549,-2.851494 5.58426,-4.196141 2.45879,-1.344657 7.14577,-3.496214 9.57134,-3.990813 2.42556,-0.494599 4.98935,-1.695404 4.2594,-3.078478 -0.72996,-1.383064 -4.61034,-0.2688 -11.75619,3.150453 -7.14585,3.419253 -7.37638,6.07015 -9.94336,6.660801 -2.56699,0.590651 -7.11452,-3.356926 -10.30326,-4.816823 -3.18874,-1.459908 -6.60809,-2.343298 -8.68269,-2.91958 -2.07461,-0.576272 -3.61125,-1.652089 -2.81737,-2.605173 0.79387,-0.953074 3.50904,-0.391593 5.58364,0.607283 2.07461,0.998886 16.27078,8.316887 16.27078,8.316887 0,0 -1.28763,-5.281763 2.36214,-9.623068 3.64976,-4.341296 9.42224,-3.476996 12.08272,-3.313729 2.66049,0.163286 6.08923,0.470797 9.85425,-2.276142 3.76503,-2.74692 4.34132,-5.647556 4.22606,-6.915369 -0.11526,-1.267804 -1.2101,-3.342508 -3.11182,-5.282645 -1.90172,-1.940137 -3.76499,-4.840806 -4.05313,-5.551548 -0.28814,-0.710744 -0.21125,-1.200544 -0.21125,-1.200544 0,0 -1.09506,-0.806739 -1.45043,-1.911275 -0.35537,-1.104534 0.25947,-3.246217 0.35551,-5.128724 0.0961,-1.882515 -1.07577,-4.552781 -3.95715,-5.57087 -2.88139,-1.018094 -5.10037,0.869013 -5.10037,0.869013 0,0 -5.61859,-1.310782 -7.7124,-1.464458 -0.26173,-0.01924 -0.49454,-0.02605 -0.7017,-0.02339 -1.45014,0.01888 -1.63989,0.506021 -1.63989,0.506021 0,0 3.26376,0.22796 6.26041,1.687866 2.99665,1.459907 6.95388,5.455717 9.12452,8.221853 2.17065,2.766136 2.51615,5.30155 3.57266,6.434901 1.05651,1.13335 3.60466,4.200039 3.79482,4.784108 0.19016,0.584068 -1.23981,0.767327 -2.39237,1.074662 -1.15255,0.307344 -1.5753,0.422878 -2.38208,0.269211 -0.80679,-0.153677 -4.37952,-5.148265 -6.87673,-8.260174 -2.49721,-3.111908 -9.91205,-12.024901 -18.05679,-12.87011 -8.14473,-0.845208 -11.6215,5.320968 -11.391,7.18427 0.23052,1.863298 -1.2486,2.689139 -3.40004,3.976159 -2.15144,1.287026 -3.27263,2.989188 -3.04171,3.80417 0.23091,0.814983 3.43673,-0.638472 3.76272,-0.04082 0.32599,0.597652 -2.02385,1.575434 -3.80323,3.015232 -1.77938,1.439797 -3.09686,4.007063 -3.09686,5.514781 0,1.507718 2.2375,-0.523466 2.2375,-0.523466 0,0 0.58771,-0.305062 0.12589,1.161908 -0.46183,1.46697 -1.46707,1.494171 -3.71818,5.658428 -2.25111,4.164247 -1.87826,6.64794 -2.74757,8.440894 -0.24751,0.510487 -0.58874,1.083693 -0.94847,1.653598 a 35.301411,35.301411 0 0 1 -3.43152,-15.021313 35.301411,35.301411 0 0 1 35.30127,-35.301586 z m 14.52776,11.345198 c 0.54583,-5.79e-4 0.89977,0.175092 1.32424,0.371416 0.54333,0.251282 1.83377,1.643663 1.50777,2.316022 -0.32599,0.67236 -0.88976,-0.135979 -1.81313,-0.644363 -0.92335,-0.508378 -2.3908,-1.230258 -2.3908,-1.542668 0,-0.312405 0.86247,-0.454914 0.86247,-0.454914 0.18868,-0.03117 0.35661,-0.04534 0.50945,-0.04546 z m -24.62287,2.379591 c 1.13623,0.0024 1.87108,0.389174 1.87108,0.389174 1.11382,0.393906 2.77092,2.350007 2.20044,3.219321 -0.5705,0.869315 -3.00185,-1.222587 -4.2379,-1.113922 -1.23606,0.108658 -1.9286,1.304113 -2.28176,2.852575 -0.35315,1.548469 1.0323,1.955689 -0.0679,2.607673 -1.10022,0.651991 -1.60297,-0.353122 -1.88821,-0.964359 -0.28525,-0.611236 -1.5891,-4.047699 1.18184,-5.935735 1.21229,-0.826024 2.33872,-1.056607 3.22244,-1.054727 z m 16.47175,11.107153 c 0.26794,-0.0024 0.42905,0.09409 0.42905,0.09409 0.92364,0.298826 1.04603,0.984938 0.84908,1.453557 -0.19695,0.468607 -0.84914,1.120312 -1.65734,0.970906 -0.80817,-0.149397 -1.1272,-1.751948 -0.41409,-2.240935 0.31199,-0.213935 0.58491,-0.275745 0.7933,-0.277625 z m -8.10096,3.703207 c 0.78323,-0.0039 1.64086,0.03213 2.58743,0.112802 6.05802,0.516158 16.68299,5.879339 16.68299,5.879339 l 1.02917,1.971413 c 1.02927,1.971501 2.96632,3.091564 2.96632,3.091564 0,0 -2.58596,1.418062 -5.46555,0.820408 -2.87961,-0.597655 -5.32409,-3.036417 -5.32409,-3.036417 l -0.27202,0.482962 c -0.27205,0.482845 0.86928,1.684169 0.59763,1.955839 -0.27166,0.27166 -1.32864,-0.482894 -3.34147,-1.059401 -2.01282,-0.576507 -4.99852,-1.00537 -9.94274,0.977758 -4.94422,1.983119 -5.27006,6.845901 -5.62322,8.149879 -0.35316,1.303967 -1.90172,0.543271 -3.31435,-2.607994 -1.41263,-3.151256 0.86186,-7.710525 0.86186,-7.710525 l -3.5923,1.867957 c 0,0 0.1225,-1.519414 0.39416,-2.633227 0.27166,-1.113803 0.76075,-3.286939 3.31436,-5.324402 2.1546,-1.719098 4.21241,-2.915916 8.44182,-2.937955 z m 10.5033,14.724374 c 0,0 -2.02086,1.035785 -1.40962,3.84747 0.61124,2.811686 2.04518,3.267525 2.58088,3.029257 l 0.53561,-0.238367 c 0,0 -1.37769,-2.179355 -1.59501,-3.659901 -0.21733,-1.480556 -0.11186,-2.978459 -0.11186,-2.978459 z m -11.00775,22.175033 c 0,0 0.52908,0.730859 2.06582,0.654026 1.53674,-0.0768 2.95836,-0.595422 3.477,-0.09599 0.51865,0.499448 0.0166,1.423743 0.20035,2.056475 0.18378,0.632731 0.29908,1.516239 -0.58453,1.689115 -0.88364,0.172885 -1.95925,-0.153501 -3.05419,-0.134292 -1.09492,0.0192 -2.04518,0.428031 -2.1272,-0.784891 -0.082,-1.212911 0.0227,-3.38446 0.0227,-3.38446 z"/></svg>
+<p style="text-align:center;margin:6px 0 2px;font-family:Caveat,cursive;font-size:26px;color:var(--accent)">Met liefde</p>
+<p class="small foot" style="text-align:center;margin:0 0 6px"><a href="/archive/">Earlier mornings</a></p>
+<p class="small upd" style="text-align:center;margin:0 0 6px;line-height:1.6" data-next="2026-12-15T05:00:00+02:00"><span style="display:block">Last updated: Monday 14 December, 04:50</span><span style="display:block" class="nx">Next update: Tuesday 15 December, about 05:00</span></p>
+<script>{const u=document.querySelector('.upd');try{const n=new Date(u.dataset.next);if(Date.now()>n.getTime()+90*60000)u.querySelector('.nx').textContent='Next update: due now, check back a little later';}catch(e){}}</script>
+<p class="small" style="text-align:center;margin:0">Weather: The Weather Network and weather-forecast.com, cross-checked with WeatherBug, checked Monday 14 December 2026 at about 04:50.</p>
+</main>
+<script>
+/* Photos: any element with data-wiki (English Wikipedia article: uses its lead photo) or data-file (an exact Wikimedia Commons file).
+   It must contain <figure class="photo"><img><figcaption class="credit"></figcaption></figure>; a sibling svg.pic is the drawn fallback.
+   Bird call: the .bird card's data-sci (scientific name) is looked up on xeno-canto; if no key or no recording, the player stays hidden. */
+var XC_KEY='512398a5ee6a91774be7f240db8cb26f5ed999c4';
+(function(){
+  function strip(h){var d=document.createElement('div');d.innerHTML=h||'';return (d.textContent||'').trim().replace(/\s+/g,' ');}
+  function meta(m,k){return m&&m[k]?strip(m[k].value):'';}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function showPhoto(box,file){
+    return fetch('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata|url&iiurlwidth=1024&format=json&origin=*&titles=File:'+encodeURIComponent(file))
+    .then(function(r){return r.json();}).then(function(c){
+      var p=c.query.pages[Object.keys(c.query.pages)[0]], ii=p.imageinfo&&p.imageinfo[0]; if(!ii) return;
+      var fig=box.querySelector('figure.photo'), img=fig.querySelector('img'), md=ii.extmetadata;
+      img.onload=function(){fig.style.display='block';var svg=box.querySelector('svg.pic');if(svg)svg.style.display='none';};
+      img.src=ii.thumburl||ii.url;
+      fig.querySelector('figcaption').innerHTML='Photo: '+esc(meta(md,'Artist')||'unknown')+', '+esc(meta(md,'LicenseShortName'))+', via <a href="'+ii.descriptionurl+'">Wikimedia Commons</a>';
+    });
+  }
+  document.querySelectorAll('[data-wiki],[data-file]').forEach(function(box){
+    if(!box.querySelector('figure.photo')) return;
+    if(box.dataset.file){showPhoto(box,box.dataset.file).catch(function(){});return;}
+    fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(box.dataset.wiki)).then(function(r){return r.json();}).then(function(j){
+      var t=j.originalimage||j.thumbnail; if(!t) return;
+      var m=t.source.match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^\/?#]+)/); if(!m) return;
+      return showPhoto(box,decodeURIComponent(m[1]));
+    }).catch(function(){});
+  });
+  var bird=document.querySelector('.bird[data-sci]'), call=document.getElementById('bcall');
+  if(!bird||!call||!XC_KEY) return;
+  fetch('https://xeno-canto.org/api/3/recordings?per_page=50&key='+XC_KEY+'&query='+encodeURIComponent('sp:"'+bird.dataset.sci+'" q:A'))
+  .then(function(r){return r.json();}).then(function(j){
+    var recs=(j.recordings||[]).filter(function(r){return r.file && /call|song/i.test(r.type||'') && !/^0:0[0-4]$/.test(r.length||'');});
+    var za=recs.filter(function(r){return r.cnt==='South Africa'||r.cnt==='Namibia'||r.cnt==='Botswana';});
+    var rec=(za[0]||recs[0]); if(!rec) return;
+    var au=call.querySelector('audio'); au.src=rec.file;
+    call.querySelector('.credit').innerHTML='Recording: '+esc(rec.rec)+', '+esc(rec.loc||rec.cnt)+', via <a href="https://xeno-canto.org/'+esc(rec.id)+'">xeno-canto</a> (XC'+esc(rec.id)+')';
+    call.style.display='block';
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
