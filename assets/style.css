@@ -163,3 +163,27 @@ a{color:var(--forest)}
 .wx .wxr .btn{margin:0;padding:0 16px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .wx .wxr .btn:disabled{opacity:.6}
 .wx .wxs-st{font-size:13px;color:var(--soft)}
+[hidden]{display:none!important}
+/* Movie quote flip card */
+.quote .qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.quote .qhead svg{width:30px;height:30px;flex:none}
+.quote .qhead h2{margin:0}
+.quote .flip{display:grid;perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:16px}
+.quote .flip:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.quote .face{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;min-height:170px;padding:22px 20px 16px;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+.quote .front{background:var(--ivory);border:1px solid var(--linen);border-left:4px solid var(--brass)}
+.quote .back{background:var(--forest);color:var(--sel-ink);transform:rotateY(180deg);text-align:center;border:2px solid var(--brass)}
+.quote .flip.on .front{transform:rotateY(-180deg)}
+.quote .flip.on .back{transform:rotateY(0)}
+.quote .qt{font:italic 600 22px/1.4 Lora,serif;color:var(--ink);margin:0;position:relative;padding-top:18px}
+.quote .qt::before{content:"\201C";position:absolute;top:-14px;left:-4px;font:600 54px/1 Lora,serif;color:var(--brass)}
+.quote .tap{margin:14px 0 0;font-size:14px;color:var(--soft);font-weight:600}
+.quote .back .tap{color:var(--sel-ink);opacity:.75}
+.quote .mv{font:600 23px/1.25 Lora,serif;margin:0}
+.quote .yr{margin:2px 0 8px;font-size:15px;color:#E2DCCB}
+.quote .who{margin:0;font-size:16px}
+.quote .tv{margin:10px 0 0;font-size:15px;font-style:italic;color:#E2DCCB}
+.quote .qfoot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;min-height:28px}
+.quote .hint{background:none;border:0;padding:4px 0;font:inherit;font-weight:600;font-size:15px;color:var(--forest);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:3px;cursor:pointer}
+.quote .hinttxt{font-size:15px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.quote .face{transition:none}}

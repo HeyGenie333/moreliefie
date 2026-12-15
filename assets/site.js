@@ -133,12 +133,17 @@ try{
 {
 const D=JSON.parse(document.getElementById('share-data').textContent),box=document.getElementById('sopts'),ta=document.getElementById('smsg'),wa=document.getElementById('swa'),done=document.getElementById('sdone');
 let lastG=null;
+function mk(it){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=it.id;c.checked=!!it.on;
+  c.addEventListener('change',build);l.appendChild(c);l.appendChild(document.createTextNode(it.label));return l;}
 D.items.forEach(function(it){
   if(it.group&&it.group!==lastG){const g=document.createElement('div');g.className='grp';g.textContent='Born today (pick any)';box.appendChild(g);}
-  lastG=it.group||null;
-  const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=it.id;c.checked=!!it.on;
-  c.addEventListener('change',build);l.appendChild(c);l.appendChild(document.createTextNode(it.label));box.appendChild(l);
+  lastG=it.group||null; box.appendChild(mk(it));
 });
+/* lets other parts of the page add an item (the movie quote) just before the prayer */
+window.mlAddShare=function(it){if(D.items.some(function(x){return x.id===it.id;}))return;
+  var pi=D.items.findIndex(function(x){return x.id==='prayer';}); var ref=pi<0?null:box.querySelector('input[value="prayer"]');
+  if(pi<0)D.items.push(it);else D.items.splice(pi,0,it);
+  var l=mk(it); if(ref)box.insertBefore(l,ref.parentNode);else box.appendChild(l); build();};
 function build(){
   const on=new Set([...box.querySelectorAll('input:checked')].map(function(c){return c.value;}));
   const parts=[];let grp=null,gl=[];
@@ -160,6 +165,32 @@ document.getElementById('scopy').addEventListener('click',function(){
 build();
 }
 }catch(e){}
+
+
+/* Movie quote of the day: a flip card. The list is /assets/quotes.json (day 1 = 16 Dec 2026, then one a day, in order).
+   site.js adds the card itself at the top of the right-hand column (after What to wear on the phone). */
+(function(){
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var ds=document.body.dataset.date, right=document.querySelectorAll('.grid>section')[1]; if(!ds||!right) return;
+  var CLAP='<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="24" height="15" rx="2" fill="#354B39"/><path d="M4 9.5 26.5 4l1.2 5L5.2 14.5z" fill="#302D26"/><path d="M8.5 8.4l3.6 4.4M14.3 7l3.6 4.4M20.1 5.6l3.6 4.4" stroke="#E2DCCB" stroke-width="2"/><path d="M8 18h16M8 22.5h11" stroke="#B29460" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  fetch('/assets/quotes.json').then(function(r){return r.json();}).then(function(L){
+    if(!L||!L.length) return;
+    var day=Math.round((new Date(ds+'T12:00:00')-new Date('2026-12-16T12:00:00'))/864e5), q=L[((Math.max(0,day))%L.length)];
+    var wiki='https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(q.m+' '+q.y+' film');
+    var card=document.createElement('div'); card.className='card quote o3';
+    card.innerHTML='<div class="qhead">'+CLAP+'<h2>Who said it?</h2></div>'+
+      '<div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Movie quote. Tap to see which movie it is from.">'+
+        '<div class="face front"><p class="qt">'+esc(q.q)+'</p><p class="tap">Tap to find out</p></div>'+
+        '<div class="face back"><p class="mv">'+esc(q.m)+'</p><p class="yr">'+esc(q.y)+'</p><p class="who">'+esc(q.c)+', played by '+esc(q.a)+'</p>'+(q.t?'<p class="tv">'+esc(q.t)+'</p>':'')+'<p class="tap">Tap to see the quote again</p></div>'+
+      '</div><div class="qfoot"><button type="button" class="hint">Need a hint?</button><span class="hinttxt" hidden>It came out in '+esc(q.y)+'.</span><a class="more" href="'+wiki+'" hidden>Read more on Wikipedia →</a></div>';
+    right.insertBefore(card,right.firstChild);
+    var f=card.querySelector('.flip'),h=card.querySelector('.hint'),ht=card.querySelector('.hinttxt'),mo=card.querySelector('.more');
+    function flip(){var on=!f.classList.contains('on'); f.classList.toggle('on',on); f.setAttribute('aria-pressed',String(on)); mo.hidden=!on; if(on){h.hidden=true;ht.hidden=true;} else {h.hidden=false;}}
+    f.addEventListener('click',flip); f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+    h.addEventListener('click',function(){h.hidden=true;ht.hidden=false;});
+    if(window.mlAddShare) window.mlAddShare({id:'quote',label:'Guess the movie',text:'🎬 *Guess the movie*\n"'+q.q+'"\nWhich movie is it from? No googling!'});
+  }).catch(function(){});
+})();
 
 /* Photos and bird call */
 /* Photos: any element with data-wiki (English Wikipedia article: uses its lead photo) or data-file (an exact Wikimedia Commons file).
