@@ -1,0 +1,165 @@
+/* Môre, Liefie: permanent design ("Contemporary Botanical Almanac").
+   The daily page only supplies content; all looks live here. Do not edit from the daily run. */
+:root{color-scheme:light;
+--forest:#354B39;--sage:#75866B;--euc:#A6B29A;--linen:#E2DCCB;--ivory:#F8F5EC;--card:#FBF8F1;--brass:#B29460;--ink:#302D26;--soft:#6C665A;--rain:#3F6F8F;--sel-ink:#F8F5EC}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;background:var(--ivory);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:Lora,Georgia,serif;color:var(--forest);font-weight:600;margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:24px;margin-bottom:8px}
+h3{font-size:20px;margin:4px 0 6px}
+h3 em{font-weight:400;color:var(--sage)}
+p{margin:0 0 10px}
+a{color:var(--forest)}
+.small{font-size:14px;color:var(--soft)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px) 10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Header */
+.hero{position:relative;padding:16px max(4vw,14px) 6px;text-align:center}
+.hero .word{font:600 clamp(36px,9.5vw,54px)/1 Lora,serif;color:var(--forest);margin:4px 0 0}
+.hero .flourish{display:block;width:min(46vw,220px);height:auto;margin:6px auto 0}
+.hero .scene{position:relative;max-width:760px;margin:4px auto 0}
+.hero .land{display:block;width:100%;height:auto;
+ -webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 55%,transparent 100%)}
+.hero .bird{position:absolute;left:-2%;bottom:-6%;width:24%;max-width:170px;height:auto}
+.hero .aloe{position:absolute;right:-2%;bottom:-8%;width:21%;max-width:150px;height:auto}
+.hero .greet{font:italic 600 clamp(27px,7vw,38px)/1.15 Lora,serif;color:var(--ink);margin:10px 0 4px}
+.hero .rule{width:110px;height:2px;background:var(--brass);border:0;margin:8px auto 8px;opacity:.85}
+.hero .date{display:inline-flex;align-items:center;gap:8px;font-size:17px;color:var(--soft)}
+.hero .date svg{width:20px;height:20px}
+@media(min-width:700px){.hero .bird{left:4%}.hero .aloe{right:4%}}
+
+/* Cards */
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--linen);border-radius:18px;padding:20px 18px;box-shadow:0 8px 24px -22px rgba(48,45,38,.45)}
+.card > *{position:relative}
+.more{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:var(--forest);text-decoration:none;border-bottom:1px solid var(--brass)}
+.more:focus-visible,.btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin:6px 8px 0 0;border-radius:22px;background:var(--forest);color:var(--sel-ink);font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:var(--forest);border:1px solid var(--brass)}
+.src{font-size:13px;color:var(--soft);margin:8px 0 0}
+.pattern{position:absolute;top:0;left:0;width:150px;height:auto;opacity:.32;pointer-events:none}
+.pattern.br{left:auto;top:auto;right:0;bottom:0;transform:rotate(180deg)}
+
+/* Note from Eugene */
+.note{margin:12px auto 0;max-width:680px;background:var(--linen);border:0;text-align:center;padding:22px 20px}
+.note p{margin:0;font:600 clamp(25px,6.4vw,31px)/1.25 Caveat,"Segoe Script",cursive;color:var(--forest)}
+.note .sig{display:block;margin-top:6px;font:italic 16px Lora,serif;color:var(--soft)}
+
+/* Today strip (birthdays, water reading) */
+.vandag{margin:12px auto 0;max-width:680px;text-align:center;background:var(--card);border-color:var(--brass)}
+.vandag p{margin:2px 0;font:italic 600 20px/1.35 Lora,serif;color:var(--forest)}
+.vandag .small{font:15px "Source Sans 3",sans-serif;color:var(--soft)}
+
+/* Layout: one column on the phone, two columns from 700px */
+.grid{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.grid>section{display:contents}
+.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}.o9{order:9}.o10{order:10}.o11{order:11}.o12{order:12}.o13{order:13}
+@media(min-width:700px){.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.grid>section{display:flex;flex-direction:column;gap:16px}}
+
+/* Weather sections */
+.wxs{display:flex;flex-direction:column;gap:16px}
+.wx .skyimg{position:absolute;right:0;top:0;width:62%;height:190px;object-fit:cover;object-position:right top;pointer-events:none;opacity:.9;
+ -webkit-mask-image:linear-gradient(to left,#000 35%,transparent),linear-gradient(to top,transparent,#000 45%);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to left,#000 35%,transparent),linear-gradient(to top,transparent,#000 45%);mask-composite:intersect}
+.wx .eyebrow{font-weight:600;font-size:14px;color:var(--sage);margin:0}
+.wx h2{margin:0}
+.wx .sub{font-size:14px;color:var(--soft);margin:2px 0 8px}
+.wx .now{display:flex;align-items:center;gap:20px;margin:6px 0 8px}
+.wx .big{font:600 58px/1 Lora,serif;color:var(--ink);padding-right:8px}
+.wx .lbl{font-size:16px;border-left:2px solid var(--brass);padding-left:12px;text-shadow:0 0 6px var(--card),0 0 10px var(--card)}
+.wx .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.wx .tiles div{background:var(--ivory);border:1px solid var(--linen);border-radius:12px;padding:8px 10px;text-align:center}
+.wx .tiles b{display:block;font:600 18px Lora,serif;color:var(--forest);white-space:nowrap}
+.wx .tiles span{font-size:13px;color:var(--soft)}
+.wx .days,.wx .parts{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.wx .days::-webkit-scrollbar,.wx .parts::-webkit-scrollbar{display:none}
+.wx .days{padding:8px 2px 12px}
+.wx .chip{flex:none;width:84px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;border:1px solid var(--linen);background:var(--ivory);border-radius:14px;padding:9px 4px 8px;cursor:pointer;font:inherit;color:inherit}
+.wx .chip b{font:600 19px Lora,serif;color:var(--forest)}
+.wx .chip .dt{font-size:13px;color:var(--soft)}
+.wx .chip svg{width:32px;height:32px;margin:4px 0 2px}
+.wx .chip .t{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wx .chip .t i{font-style:normal;color:var(--soft)}
+.wx .chip[aria-selected=true]{background:var(--forest);border:2px solid var(--brass);padding:8px 3px 7px;color:var(--sel-ink)}
+.wx .chip[aria-selected=true] b,.wx .chip[aria-selected=true] .dt,.wx .chip[aria-selected=true] .t i{color:var(--sel-ink)}
+.wx .chip:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.wx .parts{padding:2px 2px 8px}
+.wx .part{flex:1 0 100px;scroll-snap-align:start;background:var(--ivory);border:1px solid var(--linen);border-radius:14px;padding:10px 6px;text-align:center}
+.wx .part .when{font:600 15px Lora,serif;color:var(--forest)}
+.wx .part svg{width:36px;height:36px;display:block;margin:4px auto}
+.wx .part .tt{font:600 24px/1.1 Lora,serif}
+.wx .part .rn{font-size:14px;color:var(--rain);font-weight:600;white-space:nowrap}
+.wx .part .wd{font-size:13px;color:var(--soft);white-space:nowrap}
+.wx .desc{margin:6px 0 0;font-size:16px}
+.wx .extra{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--ivory);border-left:3px solid var(--brass);font-size:15px}
+
+/* Lists */
+.wear{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wear li{position:relative;padding-left:22px}
+.wear li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50% 0;background:var(--sage);transform:rotate(45deg)}
+.ideas{display:grid;gap:12px}
+.ideas h3{font-size:18px;margin:0 0 2px}
+.ideas p{margin:0}
+.bday{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bday li{background:var(--ivory);border:1px solid var(--linen);border-radius:14px;padding:10px 12px}
+.bday b{font:600 18px Lora,serif;color:var(--forest)}
+.bday .age{float:right;font-weight:600;color:var(--brass)}
+.bday p{margin:4px 0 0;font-size:15px}
+.skyrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+.skyrow div{background:var(--ivory);border:1px solid var(--linen);border-radius:12px;padding:8px 10px}
+.skyrow b{display:block;font:600 17px Lora,serif;color:var(--forest)}
+.skyrow span{font-size:13px;color:var(--soft)}
+.card .banner{display:block;width:calc(100% + 36px);height:110px;object-fit:cover;margin:-20px -18px 12px;
+ -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+
+/* Photos and bird call (filled in by site.js) */
+.photo{display:none;margin:6px 0 10px}
+.photo img{width:100%;height:auto;max-height:440px;border-radius:12px;display:block;object-fit:contain;background:var(--ivory)}
+.credit{font-size:12px;color:var(--soft);margin-top:4px}
+.credit a{color:var(--soft)}
+.call{display:none;background:var(--ivory);border:1px solid var(--linen);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.call b{display:block;font:600 15px Lora,serif;color:var(--forest);margin-bottom:6px}
+.call audio{width:100%;height:40px}
+
+/* Feature cards */
+.supper h3,.good h3,.pick h3{font-size:20px}
+.moment p{font:italic 18px/1.5 Lora,serif;margin:0}
+.prayer{background:var(--forest);border-color:var(--forest);color:var(--sel-ink)}
+.prayer h2{color:var(--sel-ink)}
+.prayer p{font:italic 19px/1.55 Lora,serif;margin:0}
+.prayer .orn{position:absolute;right:-24px;bottom:-24px;width:160px;opacity:.16}
+
+/* Share panel */
+.share{margin-top:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.opts label{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 12px;border:1px solid var(--linen);border-radius:22px;background:var(--ivory);font-size:15px;cursor:pointer;user-select:none}
+.opts input{width:18px;height:18px;accent-color:var(--forest);margin:0}
+.opts label:has(input:checked){border-color:var(--brass);background:#eef0e6}
+.opts .grp{flex-basis:100%;font-size:13px;color:var(--soft);margin-top:4px}
+.msg{width:100%;min-height:160px;font:16px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--ivory);border:1px solid var(--linen);border-radius:14px;padding:12px;resize:vertical}
+.msg:focus-visible,.sbtn:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.sbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:23px;border:0;font:600 16px "Source Sans 3",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.sbtn.copy{background:var(--forest);color:var(--sel-ink)}.sbtn.wa{background:#2f7a4a;color:#fff}
+.sdone{font-size:14px;color:var(--soft);align-self:center}
+
+/* Footer */
+.foot{position:relative;text-align:center;margin-top:26px;padding:0 0 24px}
+.foot .grass{display:block;width:100%;max-width:1100px;height:auto;margin:0 auto -4px}
+.foot .love{font:italic 600 22px Lora,serif;color:var(--forest);margin:12px 0 4px}
+.foot p{margin:0 auto 6px;padding:0 16px;max-width:760px}
+.upd span{display:block}
+
+/* The hidden honey badger (placed by site.js) */
+.badger{position:absolute;pointer-events:none;height:auto;z-index:2}
+.badger.walk{width:96px;bottom:2px;left:62%}
+.badger.peek{width:90px;right:10px;bottom:-4px}
+.badger.in-grass{bottom:auto;top:calc(min(100vw,1100px)*0.244 - 46px);left:58%}
+.badger.sleep{width:92px;right:8px;bottom:-2px}
+.has-badger{padding-bottom:86px}
+.wx .wxr{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:12px}
+.wx .wxr .btn{margin:0;padding:0 16px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.wx .wxr .btn:disabled{opacity:.6}
+.wx .wxs-st{font-size:13px;color:var(--soft)}

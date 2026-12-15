@@ -1,0 +1,175 @@
+<!-- PAGE SKELETON for moreliefie.co.za (Botanical Almanac design, from 16 Dec 2026)
+     The daily run writes ONLY content into this structure. All styling is in /assets/style.css and all behaviour in /assets/site.js.
+     Never add <style> blocks, inline colours, fonts or drawn SVG pictures to the page, and never edit /assets.
+     Copy <head> exactly. Set body data-date to today (YYYY-MM-DD). Keep class names exactly as below.
+     Optional cards: leave them out completely when they don't apply (no empty cards).
+     Every card has one order class (o1...o13) for the phone reading order; on the wide screen cards sit in the two <section> columns:
+     put cards in the left or right section so both columns end at about the same height. -->
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Môre, Liefie</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F8F5EC">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Source+Sans+3:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="preload" as="image" href="/assets/img/header-landscape.webp">
+</head>
+<body data-date="YYYY-MM-DD">
+
+<!-- HEADER: fixed art. Only change the greeting (special days) and the Afrikaans date line. -->
+<header class="hero">
+  <div class="word">Môre, Liefie</div>
+  <img class="flourish" src="/assets/img/flourish.webp" alt="">
+  <div class="scene">
+    <img class="land" src="/assets/img/header-landscape.webp" alt="A Kalahari sunrise with camel thorn trees on red sand">
+    <img class="bird" src="/assets/img/hornbill.webp" alt="">
+    <img class="aloe" src="/assets/img/aloe.webp" alt="">
+  </div>
+  <div class="greet">Goeiemôre, Liefie</div>
+  <hr class="rule">
+  <div class="date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Woensdag, 16 Desember</div>
+</header>
+
+<main class="wrap">
+<!-- NOTE (only when Eugene's notas doc has a line for today) -->
+<div class="card note"><img class="pattern" src="/assets/img/pattern-corner.webp" alt=""><p>NOTE TEXT</p><span class="sig">Eugene</span></div>
+
+<!-- VANDAG (only when a birthday, anniversary or the Waterlesing falls today, or for the "This week" line) -->
+<div class="card vandag"><p>Vandag verjaar Esel</p><p class="small">This week: Thu Johan · Sat Ilse</p></div>
+
+<div class="grid">
+<section>
+  <!-- WEATHER: an empty container; site.js draws the sections from #wx-data at the end of the page -->
+  <div class="wxs o1" id="wx"></div>
+
+  <div class="card o3">
+    <h2>What to wear today</h2>
+    <ul class="wear"><li>…</li><li>…</li><li>…</li><li>…</li></ul>
+  </div>
+
+  <div class="card malan o6">
+    <h2>Ideas for Malan</h2>
+    <div class="ideas">
+      <div><h3>Idea title</h3><p>…</p></div>
+      <div><h3>Idea title</h3><p>…</p></div>
+    </div>
+  </div>
+
+  <div class="card moment o10"><h2>A moment for you</h2><p>…</p></div>
+
+  <div class="card supper o11">
+    <h2>Supper idea</h2>
+    <h3>Dish name</h3>
+    <p>…</p>
+    <p class="small" style="margin:0">Practical note · practical note</p>
+  </div>
+
+  <div class="card good o12">
+    <h2>Good news</h2>
+    <h3>Headline</h3>
+    <p>…</p>
+    <p class="small" style="margin:0">Source, 14 December 2026 · <a class="more" href="URL">Read the full story →</a></p>
+  </div>
+
+  <div class="card prayer o13">
+    <img class="orn" src="/assets/img/pattern-corner.webp" alt="" style="filter:brightness(4)">
+    <h2>'n Gebed vir vandag</h2>
+    <p>…Amen.</p>
+  </div>
+</section>
+
+<section>
+  <!-- BIRD: data-wiki = exact English Wikipedia title, data-sci = scientific name. Photo and call are filled in by site.js. -->
+  <div class="card bird o4" data-wiki="Swallow-tailed_bee-eater" data-sci="Merops hirundineus">
+    <h2>Bird of the day</h2>
+    <figure class="photo"><img alt="Photo of a …"><figcaption class="credit"></figcaption></figure>
+    <h3>English name <em>· Afrikaanse naam</em></h3>
+    <p>…</p>
+    <div class="call" id="bcall"><b>Hear its call</b><audio controls preload="none"></audio><div class="credit"></div></div>
+    <p class="small">Where to spot it…</p>
+    <a class="more" href="https://en.wikipedia.org/wiki/…">Read more on Wikipedia →</a>
+  </div>
+
+  <!-- NATURE: data-wiki and the figure only when the article's lead photo really shows the subject -->
+  <div class="card nature o5" data-wiki="Vachellia_erioloba">
+    <h2>Nature note</h2>
+    <figure class="photo"><img alt="Photo of …"><figcaption class="credit"></figcaption></figure>
+    <h3>Topic title</h3>
+    <p>…</p>
+    <a class="more" href="https://en.wikipedia.org/wiki/…">Read more on Wikipedia →</a>
+  </div>
+
+  <!-- ROTATING EXTRAS: exactly two of these three per day -->
+  <div class="card o8">
+    <img class="banner" src="/assets/img/sky-night.webp" alt="" loading="lazy">
+    <h2>Tonight's sky</h2>
+    <div class="skyrow">
+      <div><b>05:32</b><span>sunrise</span></div><div><b>19:28</b><span>sunset</span></div>
+      <div><b>Crescent</b><span>…</span></div><div><b>Saturn</b><span>…</span></div>
+    </div>
+    <p>…</p>
+    <a class="more" href="https://en.wikipedia.org/wiki/…">Read more on Wikipedia →</a>
+  </div>
+
+  <div class="card song o7">
+    <h2>Song of the day</h2>
+    <h3>"Title" <em>· Artist (Year)</em></h3>
+    <p>…</p>
+    <a class="btn" href="https://www.youtube.com/results?search_query=…">YouTube</a><a class="btn alt" href="https://open.spotify.com/search/…">Spotify</a><br>
+    <a class="more" href="https://en.wikipedia.org/wiki/…">Read more on Wikipedia →</a>
+  </div>
+
+  <div class="card o7">
+    <h2>Born on this day</h2>
+    <ul class="bday">
+      <li><b>Name</b><span class="age">66</span><p>Why she'd know them. <a class="more" href="…">Read more on Wikipedia →</a></p></li>
+    </ul>
+  </div>
+
+  <!-- WEEKDAY PICK: heading is "Your next read", "Something to watch", "Make something", "A weekend bake" or "Monday planner" -->
+  <div class="card pick o9">
+    <h2>Your next read</h2>
+    <h3>Title <em>· Author (Year)</em></h3>
+    <p>…</p>
+    <a class="more" href="…">Read more on Wikipedia →</a>
+  </div>
+  <!-- Monday planner variant: <div class="card pick o9"><h2>Monday planner</h2><p>week at a glance</p><div class="ideas"><div><h3>Mon: dish</h3><p>…</p></div>…</div><h3>Shopping list</h3><ul class="wear"><li>Group: items</li>…</ul></div> -->
+</section>
+</div>
+
+<!-- SHARE PANEL: copy exactly; only the JSON in #share-data changes daily -->
+<div class="card share" id="share">
+  <img class="pattern br" src="/assets/img/pattern-corner.webp" alt="" loading="lazy">
+  <h2>Share with someone</h2>
+  <p class="small" style="margin:-2px 0 10px">Tick what you'd like to send. The message builds itself below, and you can still change the words before sending.</p>
+  <div class="opts" id="sopts"></div>
+  <textarea class="msg" id="smsg" aria-label="Message to share"></textarea>
+  <div class="sbtns"><button type="button" class="sbtn copy" id="scopy">Copy</button><a class="sbtn wa" id="swa" href="https://wa.me/">Send on WhatsApp</a><span class="sdone" id="sdone" aria-live="polite"></span></div>
+</div>
+<script type="application/json" id="share-data">{"title":"🌅 *Môre, Liefie* · Woensdag 16 Desember","items":[]}</script>
+</main>
+
+<footer class="foot">
+  <img class="grass" src="/assets/img/grass.webp" alt="" loading="lazy">
+  <p class="love">Met liefde</p>
+  <p class="small"><a href="/archive/">Earlier mornings</a></p>
+  <p class="small upd" data-next="YYYY-MM-DDT05:00:00+02:00"><span>Last updated: Wednesday 16 December, 04:52</span><span class="nx">Next update: Thursday 17 December, about 05:00</span></p>
+  <p class="small">Weather: sources and check time.</p>
+</footer>
+
+<!-- WEATHER DATA: one entry per place, Upington first. "sky" picks the card picture: clear, partly, storm, rain or night.
+     lat, lon: the town's coordinates (used by the Refresh weather button; Upington -28.45, 21.25).
+     sel: only for a "Môre" (tomorrow) place: 1, so its card opens on tomorrow's chip. Leave it out otherwise.
+     days: 10 days from today; days 1-3 have four parts (Early hours, Morning, Afternoon, Evening), days 4-10 have Day and Night.
+     part = [label, icon, temp, rain %, wind like "NW 25", "light", "calm" or "gusts 45"]; icons: sun, part, cloud, rain, storm, wind, moon, mstorm. -->
+<script type="application/json" id="wx-data">{"places":[{"name":"Upington","lat":-28.45,"lon":21.25,"eyebrow":"Vandag","heading":"Upington","now":18,"line":"…","sky":"clear","tiles":[["38° / 20°","high / low"],["0%","rain"],["5–20","wind, km/h"],["05:32 · 19:28","sunrise · sunset"]],"extra":"","source":"…","days":[{"d":"Wed","dt":"16 Dec","ic":"sun","hi":38,"lo":20,"desc":"…","parts":[["Early hours","moon",17,0,"light"],["Morning","sun",30,0,"N 10"],["Afternoon","sun",38,0,"NW 20"],["Evening","moon",30,0,"SW 10"]]}]}]}</script>
+<script src="/assets/site.js"></script>
+</body>
+</html>
