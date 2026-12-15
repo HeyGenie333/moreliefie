@@ -167,7 +167,7 @@ build();
 }catch(e){}
 
 
-/* Movie quote of the day: a flip card. The list is /assets/quotes.json (day 1 = 16 Dec 2026, then one a day, in order).
+/* Movie quote of the day: a flip card. The list is /assets/quotes.json (day 1 = 15 Dec 2026, then one a day, in order).
    site.js adds the card itself at the top of the right-hand column (after What to wear on the phone). */
 (function(){
   function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -175,7 +175,7 @@ build();
   var CLAP='<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="24" height="15" rx="2" fill="#354B39"/><path d="M4 9.5 26.5 4l1.2 5L5.2 14.5z" fill="#302D26"/><path d="M8.5 8.4l3.6 4.4M14.3 7l3.6 4.4M20.1 5.6l3.6 4.4" stroke="#E2DCCB" stroke-width="2"/><path d="M8 18h16M8 22.5h11" stroke="#B29460" stroke-width="1.6" stroke-linecap="round"/></svg>';
   fetch('/assets/quotes.json').then(function(r){return r.json();}).then(function(L){
     if(!L||!L.length) return;
-    var day=Math.round((new Date(ds+'T12:00:00')-new Date('2026-12-16T12:00:00'))/864e5), q=L[((Math.max(0,day))%L.length)];
+    var day=Math.round((new Date(ds+'T12:00:00')-new Date('2026-12-15T12:00:00'))/864e5), q=L[((Math.max(0,day))%L.length)];
     var wiki='https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(q.m+' '+q.y+' film');
     var card=document.createElement('div'); card.className='card quote o3';
     card.innerHTML='<div class="qhead">'+CLAP+'<h2>Who said it?</h2></div>'+
