@@ -1,0 +1,69 @@
+/* Môre, Liefie: Raaisel van die dag (19 to 24 Dec 2026). Uses the site's colour variables from /assets/style.css. */
+.raaisel{border-color:var(--brass)}
+.raaisel .rs-eye{margin:0;font-weight:600;font-size:14px;color:var(--sage);letter-spacing:.04em}
+.raaisel h2{margin:0 0 8px}
+.raaisel .rs-gister{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:12px;background:var(--ivory);border-left:3px solid var(--brass);font-size:15px}
+.raaisel .rs-gister b{font:600 18px Lora,serif;color:var(--forest)}
+.raaisel .rs-ask{font-weight:600;margin:14px 0 8px}
+.raaisel .rs-tip{margin:6px 0 0}
+.raaisel .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* number grids */
+.rs-board{display:grid;margin:10px auto 0;width:max-content;max-width:100%}
+.rs-cell{position:relative;display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;margin:0;
+ background:#fff;border:1px solid var(--linen);border-radius:0;font:600 22px Lora,serif;color:var(--rain);cursor:pointer}
+.rs-n4 .rs-cell{width:64px;height:64px}
+.rs-cell.given{color:var(--ink);cursor:default}
+.rs-cell.bt{border-top:3px solid var(--forest)}.rs-cell.bl{border-left:3px solid var(--forest)}
+.rs-cell.bb{border-bottom:3px solid var(--forest)}.rs-cell.br{border-right:3px solid var(--forest)}
+.rs-cell.star{background:#F3E7CF}.rs-cell.shade{background:#E3EADB}
+.rs-cell.sel{outline:3px solid var(--brass);outline-offset:-3px;z-index:1}
+.rs-cell:focus-visible{outline:3px solid var(--forest);outline-offset:-3px;z-index:1}
+.rs-star{position:absolute;top:2px;left:4px;font-size:12px;color:#8A6A2E}
+.rs-lab{position:absolute;top:3px;left:5px;font:600 13px "Source Sans 3",sans-serif;color:var(--ink)}
+.rs-fut .rs-cell{border:2px solid var(--forest);border-radius:8px;width:44px;height:44px}
+.rs-sign{display:flex;align-items:center;justify-content:center;min-width:18px;font-weight:600;font-size:19px;color:#8A6A2E}
+.rs-sign.v{min-height:20px}
+.rs-keys{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
+.rs-key{min-width:46px;height:46px;border-radius:12px;border:1px solid var(--brass);background:var(--ivory);font:600 20px Lora,serif;color:var(--forest);cursor:pointer}
+.rs-key.wide{padding:0 14px;font:600 15px "Source Sans 3",sans-serif}
+.rs-key:active{background:var(--linen)}
+
+/* cipher */
+.rs-cipher{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px 20px;margin:12px 0 4px}
+.rs-word{display:flex;gap:4px}
+.rs-let{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rs-let input{width:30px;height:38px;padding:0;text-align:center;border:0;border-bottom:2px solid var(--ink);background:transparent;font:600 20px Lora,serif;color:var(--rain);border-radius:0}
+.rs-let input:focus{outline:none;border-bottom-color:var(--brass);background:var(--ivory)}
+.rs-let span{font-size:13px;font-weight:600;color:var(--forest)}
+.rs-q{font:600 30px/38px Lora,serif;color:var(--forest)}
+
+/* hens */
+.rs-hens{grid-template-columns:18px repeat(6,44px) 26px}
+.rs-hd{text-align:center;font-size:13px;font-weight:600;color:var(--sage);padding-bottom:2px}
+.rs-hcell{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;margin:0;background:#fff;border:1px solid var(--linen);cursor:pointer}
+.rs-hcell.nest{background:var(--ivory);cursor:default}
+.rs-hcell svg{width:32px;height:32px}
+.rs-hcell:focus-visible{outline:3px solid var(--forest);outline-offset:-3px}
+.rs-x{font-size:22px;color:var(--soft)}
+.rs-cnt{display:flex;align-items:center;justify-content:center;font:600 18px Lora,serif;color:var(--ink);min-height:30px}
+
+/* logic */
+.rs-clues{margin:6px 0 10px;padding-left:24px;font-size:16px}
+.rs-clues li{margin:0 0 3px}
+.rs-tablewrap{overflow-x:auto;margin:4px 0 0}
+.rs-table{border-collapse:collapse;min-width:560px;font-size:14px}
+.rs-table th{font:600 14px "Source Sans 3",sans-serif;color:var(--forest);padding:4px 6px;text-align:left}
+.rs-table td{padding:3px}
+.rs-table select{width:100%;min-height:40px;font:14px "Source Sans 3",sans-serif;color:var(--ink);background:#fff;border:1px solid var(--linen);border-radius:8px;padding:0 4px}
+
+/* answer */
+.rs-answer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 0}
+.rs-answer label{font-weight:600;color:var(--forest)}
+.rs-answer input{width:90px;height:46px;border:1.5px solid var(--forest);border-radius:12px;background:#fff;font:600 22px Lora,serif;text-align:center;color:var(--ink)}
+.rs-answer .btn{margin:0;border:0;font:600 17px "Source Sans 3",sans-serif;cursor:pointer}
+.rs-fb{min-height:24px;margin:10px 0 0;font-weight:600}
+.rs-fb.ok{color:var(--forest)}
+.rs-fb.no{color:#9B4A32}
+.raaisel.done{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--brass),var(--sage)) border-box;border:2px solid transparent}
+@media(max-width:380px){.rs-cell{width:42px;height:42px}.rs-hens{grid-template-columns:16px repeat(6,40px) 24px}.rs-hcell{width:40px;height:40px}.rs-fut .rs-cell{width:40px;height:40px}}
