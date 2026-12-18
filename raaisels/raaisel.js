@@ -25,11 +25,19 @@
   var wx=document.getElementById('wx');
   if(wx&&wx.parentNode===left) left.insertBefore(card,wx.nextSibling); else left.insertBefore(card,left.firstChild);
 
+  /* Christmas birds strip at the bottom of the card: /raaisels/kersvoels.png. Hidden until that file exists. */
+  function addBirds(){
+    var im=document.createElement('img'); im.className='rs-birds'; im.alt=''; im.decoding='async';
+    im.addEventListener('error',function(){im.remove();});
+    im.src='/raaisels/kersvoels.png'; card.appendChild(im);
+  }
+
   var yesterday=idx>0?'<p class="rs-gister">Gister se antwoord: <b>'+(YA[idx-1]^0x5a)+'</b></p>':'';
 
   /* Christmas Day: only yesterday's answer */
   if(idx===6){
     card.innerHTML='<p class="rs-eye">Raaisel VI van VI</p>'+yesterday;
+    addBirds();
     return;
   }
 
@@ -181,6 +189,7 @@
     '<button type="submit" class="btn">Kyk</button></form>'+
     '<p class="rs-fb" aria-live="polite"></p>';
 
+  addBirds();
   var fb=card.querySelector('.rs-fb');
   function showOk(){fb.className='rs-fb ok';fb.textContent='Reg! Mooi so, Liefie. Onthou hierdie getal.';card.classList.add('done');}
   if(solved) showOk();

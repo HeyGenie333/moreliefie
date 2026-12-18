@@ -67,3 +67,8 @@
 .rs-fb.no{color:#9B4A32}
 .raaisel.done{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--brass),var(--sage)) border-box;border:2px solid transparent}
 @media(max-width:380px){.rs-cell{width:42px;height:42px}.rs-hens{grid-template-columns:16px repeat(6,40px) 24px}.rs-hcell{width:40px;height:40px}.rs-fut .rs-cell{width:40px;height:40px}}
+
+/* Christmas birds strip (kersvoels.png), full width at the foot of the card */
+.raaisel .rs-birds{display:block;width:calc(100% + 36px);max-width:none;height:auto;margin:14px -18px -20px;
+ -webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+.raaisel.done .rs-birds{width:calc(100% + 38px);margin:14px -19px -21px}
