@@ -192,6 +192,16 @@
     '<button type="submit" class="btn">Kyk</button></form>'+
     '<p class="rs-fb" aria-live="polite"></p>';
 
+  if(!SHARE){
+    var sb=document.createElement('button'); sb.type='button'; sb.className='btn alt rs-share'; sb.textContent='Deel hierdie raaisel';
+    sb.addEventListener('click',function(){
+      var url=location.origin+'/raaisels/deel.html#'+ds;
+      var data={title:'Raaisel van die dag',text:'Kan jy hierdie een oplos?',url:url};
+      if(navigator.share){ navigator.share(data).catch(function(){}); }
+      else { window.open('https://wa.me/?text='+encodeURIComponent(data.text+' '+url),'_blank'); }
+    });
+    card.appendChild(sb);
+  }
   addBirds();
   var fb=card.querySelector('.rs-fb');
   function showOk(){fb.className='rs-fb ok';fb.textContent=SHARE?'Reg! Mooi so.':'Reg! Mooi so, Liefie. Onthou hierdie getal.';card.classList.add('done');}

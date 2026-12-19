@@ -72,3 +72,6 @@
 .raaisel .rs-birds{display:block;width:calc(100% + 36px);max-width:none;height:auto;margin:14px -18px -20px;
  -webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
 .raaisel.done .rs-birds{width:calc(100% + 38px);margin:14px -19px -21px}
+
+/* share button on her main page */
+.raaisel .rs-share{display:inline-flex;margin:14px 0 0;font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
