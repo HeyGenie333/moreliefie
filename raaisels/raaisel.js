@@ -12,7 +12,8 @@
 
   function fnv(s){var h=0x811c9dc5;var b=unescape(encodeURIComponent(s));for(var i=0;i<b.length;i++){h^=b.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return ('0000000'+h.toString(16)).slice(-8);}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  var KEY='raaisel-'+ds;
+  var SHARE=document.body.dataset.share==='1'; /* standalone page /raaisels/deel.html */
+  var KEY=(SHARE?'raaisel-deel-':'raaisel-')+ds;
   function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
   function save(st){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
   var st=load();
@@ -20,10 +21,12 @@
 
   var css=document.createElement('link'); css.rel='stylesheet'; css.href='/raaisels/raaisel.css'; document.head.appendChild(css);
 
-  var left=document.querySelectorAll('.grid>section')[0]; if(!left) return;
+  var host=document.getElementById('raaisel-host');
+  var left=host||document.querySelectorAll('.grid>section')[0]; if(!left) return;
   var card=document.createElement('div'); card.className='card raaisel o2';
   var wx=document.getElementById('wx');
-  if(wx&&wx.parentNode===left) left.insertBefore(card,wx.nextSibling); else left.insertBefore(card,left.firstChild);
+  if(host) host.appendChild(card);
+  else if(wx&&wx.parentNode===left) left.insertBefore(card,wx.nextSibling); else left.insertBefore(card,left.firstChild);
 
   /* Christmas birds strip at the bottom of the card: /raaisels/kersvoels.png. Hidden until that file exists. */
   function addBirds(){
@@ -32,7 +35,7 @@
     im.src='/raaisels/kersvoels.png'; card.appendChild(im);
   }
 
-  var yesterday=idx>0?'<p class="rs-gister">Gister se antwoord: <b>'+(YA[idx-1]^0x5a)+'</b></p>':'';
+  var yesterday=(idx>0&&!SHARE)?'<p class="rs-gister">Gister se antwoord: <b>'+(YA[idx-1]^0x5a)+'</b></p>':'';
 
   /* Christmas Day: only yesterday's answer */
   if(idx===6){
@@ -191,7 +194,7 @@
 
   addBirds();
   var fb=card.querySelector('.rs-fb');
-  function showOk(){fb.className='rs-fb ok';fb.textContent='Reg! Mooi so, Liefie. Onthou hierdie getal.';card.classList.add('done');}
+  function showOk(){fb.className='rs-fb ok';fb.textContent=SHARE?'Reg! Mooi so.':'Reg! Mooi so, Liefie. Onthou hierdie getal.';card.classList.add('done');}
   if(solved) showOk();
   card.querySelector('.rs-answer').addEventListener('submit',function(e){
     e.preventDefault();

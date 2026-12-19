@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raaisel van die dag · Môre, Liefie</title>
+<meta name="description" content="'n Kersraaisel van moreliefie.co.za">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/raaisels/raaisel.css">
+<style>
+.deel{max-width:600px;margin:0 auto;padding:22px max(4vw,14px) 40px}
+.deel-top{text-align:center;margin:0 0 16px}
+.deel-top h1{margin:0;font:600 30px/1.2 Lora,serif;color:var(--forest)}
+.deel-top p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.deel-days{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 16px}
+.deel-days a,.deel-days span{min-width:44px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font:600 16px Lora,serif;text-decoration:none}
+.deel-days a{border:1px solid var(--brass);background:var(--ivory);color:var(--forest)}
+.deel-days a[aria-current]{background:var(--forest);color:#fff;border-color:var(--forest)}
+.deel-days span{border:1px dashed var(--linen);color:var(--soft)}
+.deel-wait{text-align:center;padding:30px 18px}
+.deel-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:18px 0 0}
+.deel-foot a{color:var(--forest)}
+.deel-foot .btn{font:600 16px "Source Sans 3",sans-serif;border:0;cursor:pointer}
+</style>
+</head>
+<body data-share="1">
+<main class="deel">
+  <div class="deel-top">
+    <h1>Raaisel van die dag</h1>
+    <p>Ses oggende, ses raaisels, van 19 tot 24 Desember.</p>
+  </div>
+  <nav class="deel-days" id="deel-days" aria-label="Kies 'n raaisel"></nav>
+  <div id="raaisel-host"></div>
+  <div class="deel-foot">
+    <button type="button" class="btn" id="deel-share">Deel hierdie raaisel</button>
+    <a href="/">moreliefie.co.za</a>
+  </div>
+</main>
+<script>
+(function(){
+  /* Today in Upington, so a puzzle can't be opened before its own morning. */
+  var today;
+  try{ today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Johannesburg'}).format(new Date()); }
+  catch(e){ var d=new Date(); today=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  var DAYS=['2026-12-19','2026-12-20','2026-12-21','2026-12-22','2026-12-23','2026-12-24'];
+  var R=['I','II','III','IV','V','VI'];
+  var open=DAYS.filter(function(x){return x<=today;});
+  var want=(location.hash||'').slice(1);
+  var day=open.indexOf(want)>=0?want:open[open.length-1];
+  var nav=document.getElementById('deel-days');
+  DAYS.forEach(function(x,i){
+    if(x<=today){ var a=document.createElement('a'); a.href='#'+x; a.textContent=R[i]; a.setAttribute('aria-label','Raaisel '+R[i]);
+      if(x===day) a.setAttribute('aria-current','page');
+      a.addEventListener('click',function(e){e.preventDefault(); location.hash=x; location.reload();});
+      nav.appendChild(a); }
+    else { var s=document.createElement('span'); s.textContent=R[i]; s.title='Nog nie oop nie'; nav.appendChild(s); }
+  });
+  if(!day){
+    document.getElementById('raaisel-host').innerHTML='<div class="card deel-wait"><h2>Nog \'n bietjie geduld</h2><p>Die eerste raaisel verskyn op Saterdag 19 Desember.</p></div>';
+    document.getElementById('deel-share').hidden=true;
+    return;
+  }
+  document.body.dataset.date=day;
+  var btn=document.getElementById('deel-share');
+  btn.addEventListener('click',function(){
+    var url=location.origin+'/raaisels/deel.html#'+day;
+    var data={title:'Raaisel van die dag',text:'Kan jy hierdie een oplos?',url:url};
+    if(navigator.share){ navigator.share(data).catch(function(){}); }
+    else { window.open('https://wa.me/?text='+encodeURIComponent(data.text+' '+url),'_blank'); }
+  });
+})();
+</script>
+<script src="/raaisels/raaisel.js"></script>
+</body>
+</html>
